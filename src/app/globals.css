@@ -522,6 +522,9 @@
   /* Encostado no canto, o contorno de fora cairia no degradê vermelho do
      cabeçalho e sumiria: aqui ele vai por dentro, em papel sobre tinta. */
   .skip-link:focus-visible { outline-color: var(--color-paper); outline-offset: -6px; }
+  /* Destino do foco programático (pular para o conteúdo, resposta ao banner): o
+     contorno no <main> inteiro não indica nada e só polui. */
+  #conteudo:focus { outline: none; }
 }
 
 /* Impressão da grade de numeração. Só vale quando o botão "Imprimir" da

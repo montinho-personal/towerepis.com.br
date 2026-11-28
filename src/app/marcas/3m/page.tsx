@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Trilha, CabecalhoPagina, Secao, LinksIrmaos } from '@/components/Blocos'
 import { Retrato } from '@/components/Retrato'
 import { FechamentoCta } from '@/components/WhatsAppCta'
+import { destinoDaRota } from '@/lib/contexto-rota'
 
 export const metadata: Metadata = {
   title: { absolute: 'A 3M e a origem da Tower, em 1995' },
@@ -144,6 +145,7 @@ export default function Marca3M() {
 
       <FechamentoCta
         contexto="marcas"
+        mensagem={destinoDaRota('/marcas/3m/').mensagem}
         secao="3m-fechamento"
         titulo="Precisa de proteção respiratória?"
         texto="Conte a que a equipe fica exposta — poeira, névoa, vapor. É essa informação que define o equipamento adequado, e a gente ajuda a verificar."

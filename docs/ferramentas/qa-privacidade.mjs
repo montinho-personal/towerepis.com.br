@@ -41,7 +41,8 @@
  * configurado não existe banner.
  */
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
-const B = 'http://localhost:3000';
+// BASE muda o servidor (ex.: BASE=http://localhost:3001 para o build com medição).
+const B = process.env.BASE || 'http://localhost:3000';
 const ROTAS = [
   '/',
   '/orcamento/',
@@ -149,12 +150,40 @@ const clicar = (rotulo) => async (p) => {
   await p.waitForTimeout(600);
 };
 
+/**
+ * 4. Aceitar e depois recusar na política de cookies, SEM recarregar.
+ * Existe pela QA de 28/11/2026: o gtag.js ficava na página com o consentimento
+ * concedido, porque a recusa só apagava os cookies. Confere que a recusa manda
+ * `consent update` negado e liga `ga-disable-<id>`.
+ */
+async function revogar() {
+  console.log(`\n── 4. aceitar e depois recusar, sem recarregar ${'─'.repeat(13)}`);
+  const ctx = await navegador.newContext();
+  const p = await ctx.newPage();
+  await p.goto(B + '/politica-de-cookies/', { waitUntil: 'networkidle' });
+  await clicar('Aceitar')(p);
+  await p.getByRole('button', { name: 'Recusar a medição', exact: true }).click();
+  await p.waitForTimeout(300);
+  const r = await p.evaluate(() => {
+    const updates = (window.dataLayer || []).filter((x) => x && x[0] === 'consent' && x[1] === 'update');
+    const ultimo = updates.at(-1)?.[2]?.analytics_storage;
+    const desligado = Object.keys(window).some((k) => k.startsWith('ga-disable-') && window[k] === true);
+    return { ultimo, desligado };
+  });
+  await ctx.close();
+  console.log(`último consent update: ${r.ultimo} | ga-disable ligado: ${r.desligado ? 'sim' : 'não'}`);
+  const ok = r.ultimo === 'denied' && r.desligado;
+  console.log(ok ? 'RESULTADO: OK' : 'RESULTADO: FALHOU — a recusa não revogou o consentimento na página aberta');
+  return ok;
+}
+
 const semResposta = await medir('1. sem responder ao banner', null);
 let tudoOk = relatar(semResposta, 'limpo');
 
 if (semResposta.temBanner) {
   tudoOk = relatar(await medir('2. depois de recusar', clicar('Recusar')), 'limpo') && tudoOk;
   tudoOk = relatar(await medir('3. depois de aceitar', clicar('Aceitar')), 'medindo') && tudoOk;
+  tudoOk = (await revogar()) && tudoOk;
 } else {
   console.log(
     '\nSem banner: `NEXT_PUBLIC_GA_ID` não está configurada neste build, então não há',

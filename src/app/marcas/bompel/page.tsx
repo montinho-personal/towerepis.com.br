@@ -12,6 +12,7 @@ import {
 } from '@/components/Blocos'
 import { Retrato } from '@/components/Retrato'
 import { FechamentoCta } from '@/components/WhatsAppCta'
+import { destinoDaRota } from '@/lib/contexto-rota'
 import { JsonLd, schemaFaq } from '@/lib/schema'
 
 const PERGUNTAS = [
@@ -251,6 +252,7 @@ export default function MarcaBompel() {
 
       <FechamentoCta
         contexto="marcas"
+        mensagem={destinoDaRota('/marcas/bompel/').mensagem}
         secao="bompel-fechamento"
         titulo="Diga o que você faz que a gente indica o modelo."
         texto="Tipo de piso, se há queda de material sobre o pé, quantas horas em pé e se é para você ou para uma equipe. Com isso a gente já consegue apontar o modelo e passar prazo."

@@ -59,6 +59,8 @@ export default function Privacidade() {
         <div className="prose-tower min-w-0 max-w-2xl">
           <SumarioLegal itens={SECOES} />
 
+          <AvisoMedicaoInativa />
+
           <h2 id="resumo">O resumo honesto</h2>
           <p>
             A maior parte das políticas de privacidade descreve coisas que o site não faz.
@@ -307,6 +309,10 @@ export default function Privacidade() {
               quando você fecha a página.
             </li>
             <li>
+              <strong>Sua resposta ao banner de medição:</strong> fica só no seu navegador,
+              até você apagá-la na política de cookies ou limpando os dados do navegador.
+            </li>
+            <li>
               <strong>Conversa de WhatsApp:</strong> permanece no aparelho e na conta de
               quem atende, pelo tempo em que for útil ao relacionamento comercial. Você
               pode pedir a exclusão.
@@ -391,13 +397,13 @@ export default function Privacidade() {
 
           <h2 id="alteracoes">Alterações</h2>
           <p>
-            Esta política pode mudar — principalmente se o site passar a usar alguma
-            ferramenta de medição. Quando isso acontecer, a mudança aparece aqui antes de a
-            ferramenta entrar no ar, e a data abaixo é atualizada.
+            Esta política pode mudar — principalmente se o site passar a usar outra
+            ferramenta de medição ou outra finalidade. Quando isso acontecer, a mudança
+            aparece aqui antes de a ferramenta entrar no ar, e a data abaixo é atualizada.
           </p>
 
           <p className="text-sm text-ink-3">
-            Última atualização: setembro de 2026. Veja também a{' '}
+            Última atualização: novembro de 2026. Veja também a{' '}
             <Link href="/politica-de-cookies/">política de cookies</Link> e os{' '}
             <Link href="/termos-de-uso/">termos de uso</Link>.
           </p>

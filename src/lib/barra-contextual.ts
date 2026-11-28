@@ -499,7 +499,7 @@ const POR_PROTECAO: Record<string, string> = {
 
 /** Frase por setor — o vocabulário do comprador, não o do catálogo. */
 const POR_SETOR: Record<string, string> = {
-  alimentacao: 'Precisa de calçado para a sua equipe de cozinha?',
+  alimentacao: 'Precisa de EPI para a sua equipe de cozinha?',
   saude: 'Vai padronizar o EPI da sua unidade?',
   industria: 'Precisa padronizar o EPI da sua operação?',
   construcao: 'Vai equipar uma equipe de obra?',

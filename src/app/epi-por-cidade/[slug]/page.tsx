@@ -22,6 +22,7 @@ import {
   AssinaturaTecnica,
 } from '@/components/Blocos'
 import { FechamentoCta, CtaLinha } from '@/components/WhatsAppCta'
+import { destinoDaRota } from '@/lib/contexto-rota'
 import { IconeSeta } from '@/components/Icones'
 import { JsonLd, schemaFaq } from '@/lib/schema'
 
@@ -176,6 +177,7 @@ function PaginaEstado({ slug }: { slug: string }) {
 
       <FechamentoCta
         contexto="epi-por-cidade"
+        mensagem={destinoDaRota(`/epi-por-cidade/${e.slug}/`).mensagem}
         secao={`estado-${e.slug}`}
         titulo={`Precisa equipar uma equipe ${e.uf === 'CE' ? 'no Ceará' : e.uf === 'PI' ? 'no Piauí' : 'no Rio Grande do Norte'}?`}
         texto="Diga a atividade e a quantidade. A resposta vem com as opções e o CA de cada item."

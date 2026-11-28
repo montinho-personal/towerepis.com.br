@@ -48,7 +48,7 @@ export default function PoliticaCookies() {
       <CabecalhoPagina
         rotulo="Privacidade"
         titulo="Política de cookies"
-        resumo="Este site usa um único tipo de cookie — o de medição de audiência — e só depois de você aceitar. Antes disso, e para sempre se você recusar, nada é gravado no seu navegador."
+        resumo="Este site usa um único tipo de cookie — o de medição de audiência — e só depois de você aceitar. Antes disso, e para sempre se você recusar, nenhum cookie é gravado: só a sua resposta fica guardada no seu navegador, para o site não perguntar de novo."
       />
 
       <Secao className="wrap pt-0">
@@ -133,6 +133,8 @@ export default function PoliticaCookies() {
             <code>tower-consentimento</code>, no seu próprio navegador. Não é cookie, não
             vai para servidor nenhum e não identifica você — guarda só se foi
             &ldquo;aceito&rdquo; ou &ldquo;recusado&rdquo;, a data e a versão da pergunta.
+            Não tem prazo de validade: fica até você apagá-la, aqui ou limpando os dados do
+            navegador, ou até a pergunta mudar.
           </p>
           <p>
             Ela existe justamente para respeitar a sua escolha: sem esse registro, o site
@@ -194,7 +196,7 @@ export default function PoliticaCookies() {
 
           <h2 id="medido">O que foi medido</h2>
           <p>
-            A verificação roda as duas trilhas em navegador real, com os recursos
+            A verificação roda as três trilhas em navegador real, com os recursos
             carregados até o fim:
           </p>
           <table>
@@ -241,7 +243,7 @@ export default function PoliticaCookies() {
           </p>
 
           <p className="text-sm text-ink-3">
-            Última atualização: setembro de 2026. Veja também a{' '}
+            Última atualização: novembro de 2026. Veja também a{' '}
             <Link href="/politica-de-privacidade/">política de privacidade</Link> e os{' '}
             <Link href="/termos-de-uso/">termos de uso</Link>.
           </p>

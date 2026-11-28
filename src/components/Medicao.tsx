@@ -45,7 +45,13 @@ export function Medicao() {
 
   // Carrega o gtag.js uma única vez, e só com aceite.
   useEffect(() => {
-    if (!MEDICAO_CONFIGURADA || estado !== 'aceito' || carregado.current) return
+    if (!MEDICAO_CONFIGURADA || estado !== 'aceito') return
+    // Aceitou de novo na mesma página, depois de recusar.
+    ;(window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = false
+    if (carregado.current) {
+      window.gtag?.('consent', 'update', { analytics_storage: 'granted' })
+      return
+    }
     carregado.current = true
 
     padroesNegados()
@@ -65,6 +71,17 @@ export function Medicao() {
       // código, onde quem revisar a política vai procurar.
       anonymize_ip: true,
     })
+  }, [estado])
+
+  // Recusar ou apagar a resposta depois de aceitar, sem recarregar: o gtag.js
+  // já está na página e continuaria com consentimento concedido. O QA de 28/11
+  // mediu isso na política de cookies. Volta o consentimento para negado e
+  // desliga o GA4 nesta página (a chave `ga-disable-<id>` é a do próprio
+  // Google); a próxima carga já não baixa o script.
+  useEffect(() => {
+    if (!carregado.current || estado === 'aceito') return
+    window.gtag?.('consent', 'update', { analytics_storage: 'denied' })
+    ;(window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = true
   }, [estado])
 
   // Visualização de página, inclusive nas trocas de rota do lado do cliente.
@@ -121,9 +138,24 @@ export function Medicao() {
  * perguntado sobre dados, e vender no meio disso é o empilhamento que a gente
  * decidiu não ter.
  */
-function Banner({ onResponder }: { onResponder: (e: Estado) => void }) {
+function Banner({ onResponder: responderFora }: { onResponder: (e: Estado) => void }) {
   const [detalhe, setDetalhe] = useState(false)
   const caixa = useRef<HTMLDivElement>(null)
+
+  // O botão que tinha o foco some com o banner. Sem isto o foco caía no
+  // <body> e o Tab seguinte voltava ao topo (QA de 28/11). Vai para o início
+  // do conteúdo, que é o ponto previsível.
+  const onResponder = (e: Estado) => {
+    const tinhaFoco = !!caixa.current?.contains(document.activeElement)
+    responderFora(e)
+    if (!tinhaFoco) return
+    requestAnimationFrame(() => {
+      const main = document.getElementById('conteudo')
+      if (!main) return
+      if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1')
+      main.focus({ preventScroll: true })
+    })
+  }
 
   // Foco entra no banner ao aparecer, para quem navega por teclado não ter de
   // percorrer a página inteira até o fim do documento para achar a pergunta.
@@ -189,7 +221,7 @@ function Banner({ onResponder }: { onResponder: (e: Estado) => void }) {
               aria-expanded={detalhe}
               className="mt-2 inline-flex min-h-11 items-center text-[0.9rem] underline underline-offset-4 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
             >
-              {detalhe ? 'Ocultar detalhes' : 'Configurar e ver detalhes'}
+              {detalhe ? 'Ocultar detalhes' : 'Ver detalhes'}
             </button>
 
             {detalhe && (

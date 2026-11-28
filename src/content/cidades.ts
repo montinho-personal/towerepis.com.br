@@ -301,7 +301,7 @@ export const CIDADES: Cidade[] = [
     ],
     contexto: 'cidade-barbalha',
     mensagemWhats:
-      'Olá! Vim pelo site. Sou de Barbalha (ou do Cariri) e gostaria de um orçamento de EPI para a minha empresa.',
+      'Olá! Vim pelo site da Tower. Sou de Barbalha, no Cariri, e gostaria de um orçamento de EPI para a minha empresa.',
   },
 
   // ---------------------------------------------------------------- PIAUÍ
@@ -409,7 +409,7 @@ export const CIDADES: Cidade[] = [
     ],
     contexto: 'cidade-teresina',
     mensagemWhats:
-      'Olá! Vim pelo site. Sou de Teresina e gostaria de um orçamento de EPI para a minha equipe.',
+      'Olá! Vim pelo site da Tower. Sou de Teresina e gostaria de um orçamento de EPI para a minha equipe.',
   },
   {
     slug: 'parnaiba-pi',
@@ -514,7 +514,7 @@ export const CIDADES: Cidade[] = [
     ],
     contexto: 'cidade-parnaiba',
     mensagemWhats:
-      'Olá! Vim pelo site. Sou de Parnaíba e gostaria de um orçamento de EPI para a minha equipe.',
+      'Olá! Vim pelo site da Tower. Sou de Parnaíba e gostaria de um orçamento de EPI para a minha equipe.',
   },
 
   // ------------------------------------------------- RIO GRANDE DO NORTE
@@ -622,7 +622,7 @@ export const CIDADES: Cidade[] = [
     ],
     contexto: 'cidade-natal',
     mensagemWhats:
-      'Olá! Vim pelo site. Sou de Natal e gostaria de um orçamento de EPI para a minha empresa.',
+      'Olá! Vim pelo site da Tower. Sou de Natal e gostaria de um orçamento de EPI para a minha empresa.',
   },
   {
     slug: 'assu-rn',
@@ -722,7 +722,7 @@ export const CIDADES: Cidade[] = [
     ],
     contexto: 'cidade-assu',
     mensagemWhats:
-      'Olá! Vim pelo site. Sou de Assú (Vale do Açu) e gostaria de um orçamento de EPI para a minha empresa.',
+      'Olá! Vim pelo site da Tower. Sou de Assú, no Vale do Açu, e gostaria de um orçamento de EPI para a minha empresa.',
   },
 ]
 

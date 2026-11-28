@@ -11,6 +11,7 @@ import {
   LinksIrmaos,
 } from '@/components/Blocos'
 import { FechamentoCta } from '@/components/WhatsAppCta'
+import { destinoDaRota } from '@/lib/contexto-rota'
 import { JsonLd, schemaFaq } from '@/lib/schema'
 import { empresa } from '@/config/empresa'
 
@@ -263,6 +264,7 @@ export default function MarcaStickyShoes() {
 
       <FechamentoCta
         contexto="marcas"
+        mensagem={destinoDaRota('/marcas/sticky-shoes/').mensagem}
         secao="sticky-shoes-fechamento"
         titulo="Quer saber se essa é a linha para a sua equipe?"
         texto="Conte o que a equipe faz e como é o piso onde ela trabalha. A gente responde dizendo qual categoria atende, mesmo que não seja esta."
