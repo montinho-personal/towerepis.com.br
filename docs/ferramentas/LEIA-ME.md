@@ -143,6 +143,19 @@ uma falha real, e nesse caso afirma só o que mediu — que o pedido só existiu
 depois do aceite e usou o ID configurado. O cookie em si precisa ser conferido
 com saída para a internet, ou no relatório de tempo real da propriedade.
 
+Desde a QA das ferramentas de 28/11/2026, mais duas trilhas, porque os
+especialistas acharam o que as três não viam:
+
+4. **aceitar e depois recusar sem recarregar**, na política de cookies — a
+   recusa só apagava os cookies, e o gtag.js continuava na página com o
+   consentimento concedido. Confere `consent update` negado e `ga-disable-<id>`;
+5. **link compartilhado da calculadora (`?pe=26.3`) com aceite** — o
+   `page_view` levava a URL inteira, com a medida do pé. Confere que nenhum
+   item do `dataLayer` contém o valor do link.
+
+`BASE=http://localhost:3001` aponta o script para outro servidor (o build com
+medição, por exemplo), sem precisar editar o arquivo.
+
 ### A variável
 
 `NEXT_PUBLIC_GA_ID` é lida no build e inlinada. **Sem ela, não existe banner,

@@ -89,6 +89,10 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    /* Suave só para âncora. Na troca de página o Next desliga, por causa do
+       data-scroll-behavior="smooth" no <html> (layout.tsx): sem ele a página
+       nova levava ~800ms rolando do fim até o topo, e a barra contextual lia
+       "fim da página" no caminho e aparecia já no topo (QA de 28/11). */
     scroll-behavior: smooth;
   }
   /* Âncora dentro do texto: o cabeçalho é sticky e cobriria o título. A folga
