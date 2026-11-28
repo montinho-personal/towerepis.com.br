@@ -160,7 +160,7 @@ export function BarraContextual() {
         ref={caixa}
         role="complementary"
         aria-label="Atendimento rápido"
-        className={`fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-grafite-800 text-paper transition-transform duration-300 motion-reduce:transition-none ${
+        className={`fixed inset-x-0 bottom-0 z-40 max-h-[50vh] overflow-y-auto border-t-2 border-ink bg-grafite-800 text-paper transition-transform duration-300 motion-reduce:transition-none ${
           mostrando ? 'translate-y-0' : 'translate-y-full'
         }`}
         // Escondida também para leitor de tela e para o teclado enquanto não
@@ -168,12 +168,16 @@ export function BarraContextual() {
         inert={!mostrando}
         aria-hidden={!mostrando}
       >
-        <div className="wrap flex items-center gap-3 py-3 sm:gap-6 sm:py-3.5">
+        <div className="wrap flex flex-wrap items-center gap-3 py-3 sm:gap-6 sm:py-3.5">
           {/* `break-words` não é enfeite: em 320px a coluna de texto tem 96px,
               e "escorregando?" pede 101px. Sem isso, uma palavra longa empurra
               a barra inteira para fora da tela. Português tem muitas — a
               correção é da caixa, não da frase. */}
-          <p className="min-w-0 flex-1 break-words text-[0.92rem] leading-snug sm:text-[1rem]">
+          {/* `basis-20` + `flex-wrap`: com o texto ampliado a 200% (WCAG 1.4.4) a
+              coluna da frase chegava a 0px, uma letra por linha, e o fechar saía
+              da tela (QA de 28/11). Agora a frase pega a linha inteira e os
+              botões descem; no tamanho normal tudo cabe numa linha. */}
+          <p className="min-w-0 flex-1 basis-20 break-words text-[0.92rem] leading-snug sm:text-[1rem]">
             {barra.chamada}
           </p>
 
@@ -196,6 +200,7 @@ export function BarraContextual() {
                 contexto, e o botão precisa caber sem quebrar. */}
             <span className="hidden sm:inline">{barra.rotulo}</span>
             <span className="sm:hidden">WhatsApp</span>
+            <span className="sr-only"> (abre em nova aba)</span>
           </a>
 
           <button
@@ -205,7 +210,7 @@ export function BarraContextual() {
               rastrearBarra('barra_fechada', { pagina: pathname, chamada: barra.chamada })
             }}
             aria-label="Fechar atendimento rápido"
-            className="-mr-1 flex h-9 w-9 shrink-0 items-center justify-center text-paper/55 transition-colors hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+            className="-mr-1 flex h-11 w-11 shrink-0 items-center justify-center text-paper/55 transition-colors hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
           >
             <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
               <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="2" />
