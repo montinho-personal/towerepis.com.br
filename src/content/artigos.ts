@@ -1562,8 +1562,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'Por que a luva descartável não protege de saneante, como escolher a luva pelo produto químico manuseado e o que muda entre nitrílica, látex e PVC.',
     publicado: '2026-09-03',
-    atualizado: '2026-10-05',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-11-28',
+    atualizadoExibicao: 'novembro de 2026',
     cluster: 'Proteção',
     blocos: [
       {
@@ -1695,7 +1695,7 @@ export const ARTIGOS: Artigo[] = [
       {
         tipo: 'p',
         texto:
-          'Todo EPI comercializado no Brasil precisa de Certificado de Aprovação, e o CA é emitido para um uso determinado. Uma luva aprovada como barreira biológica não passa a ser luva química porque foi usada assim. Conferir o CA é o jeito mais rápido de saber se o item corresponde ao que a função exige — <a href="/conhecimento/o-que-e-ca-certificado-de-aprovacao/">o texto sobre o CA explica como consultar</a>.',
+          'Todo EPI comercializado no Brasil precisa de Certificado de Aprovação, e o CA é emitido para um uso determinado. A própria NR-6 separa as duas coisas: na lista de EPIs do Anexo I, luva contra agentes biológicos e luva contra agentes químicos são tipos diferentes, cada um com o seu ensaio. Uma luva aprovada como barreira biológica não passa a ser luva química porque foi usada assim. Conferir o CA é o jeito mais rápido de saber se o item corresponde ao que a função exige — <a href="/conhecimento/o-que-e-ca-certificado-de-aprovacao/">o texto sobre o CA explica como consultar</a>.',
       },
       {
         tipo: 'p',
@@ -1704,6 +1704,10 @@ export const ARTIGOS: Artigo[] = [
       },
     ],
     fontes: [
+      {
+        titulo: 'NR-6 — Equipamento de Proteção Individual (texto atualizado), itens 6.4.1 e Anexo I, F.1 — Ministério do Trabalho e Emprego',
+        url: 'https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-06-atualizada-2025.pdf',
+      },
       {
         titulo: 'Equipamentos de Proteção Individual — Ministério do Trabalho e Emprego',
         url: 'https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/equipamentos-de-protecao-individual',
@@ -1733,6 +1737,21 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'Posso usar luva de procedimento para limpeza?',
         resposta:
           'Para limpeza com produto químico, não. A luva de procedimento é fina, descartável e feita para contato biológico de curta duração. Saneante concentrado atravessa ou degrada esse material antes do fim da tarefa.',
+      },
+      {
+        pergunta: 'Qual é a função da luva de procedimento?',
+        resposta:
+          'Para proteger quem atende e quem é atendido no contato com sangue, secreção ou material que pode estar contaminado, em procedimentos não invasivos: exame, curativo simples, coleta, higiene de paciente. É descartável e de uso breve: terminou o procedimento, vai para o lixo.',
+      },
+      {
+        pergunta: 'Luva de procedimento precisa de CA?',
+        resposta:
+          'Quando é fornecida ao trabalhador como EPI, sim: pela NR-6, item 6.4.1, todo EPI só pode ser vendido ou usado com Certificado de Aprovação. O CA dela é para risco biológico, e não vale para produto químico, que na NR-6 é outro tipo de luva, com outro ensaio. Como produto para saúde, ela segue também a RDC nº 547/2021 da Anvisa.',
+      },
+      {
+        pergunta: 'Como se chama a luva usada na limpeza?',
+        resposta:
+          'No dia a dia, luva de borracha, de látex, nitrílica ou de PVC, nomes que falam do material. No trabalho, o nome que importa é luva de proteção contra agentes químicos, com Certificado de Aprovação para o produto usado na limpeza.',
       },
       {
         pergunta: 'Qual a diferença entre luva estéril e luva de procedimento?',

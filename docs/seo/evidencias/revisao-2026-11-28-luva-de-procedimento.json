@@ -1,0 +1,87 @@
+{
+ "data": "2026-11-28",
+ "luva-de-procedimento-nao-e-luva-de-limpeza": {
+  "busca": "luva de procedimento serve para limpeza",
+  "autocompletar_de": "luva de procedimento",
+  "autocompletar": [
+   "luva de procedimento latex",
+   "luva de procedimento sem pó",
+   "luva de procedimento nitrilica",
+   "luva de procedimento m",
+   "luva de procedimento hospitalar",
+   "luva de procedimento medix",
+   "luva de procedimento e luva estéril",
+   "luva de procedimento não cirurgico",
+   "luva de procedimento cirúrgico",
+   "luva de procedimento ca",
+   "luva de procedimento p",
+   "luva de procedimento vinil",
+   "luva de procedimento pp",
+   "luva de procedimento g",
+   "luva de procedimento preta"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Qual a luva ideal para limpeza?",
+   "Qual é a função das luvas de procedimento?",
+   "Como se chama luva para limpeza?",
+   "Qual luva usar para limpeza de pele?"
+  ],
+  "outras_pesquisas": [
+   "Luva de limpeza profissional",
+   "Luvas para limpeza pesada",
+   "Luva para limpeza doméstica",
+   "Tipos de luvas para limpeza hospitalar",
+   "Luvas para limpeza de banheiro",
+   "Cores de luvas para limpeza hospitalar",
+   "Qual a melhor luva para limpeza doméstica",
+   "Luva para limpeza nitrilica",
+   "Luva de borracha para limpeza pesada",
+   "Luva de limpeza reutilizável",
+   "Luvas de borracha para limpeza",
+   "Qual a melhor luva para limpeza pesada"
+  ],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Higiclear",
+    "titulo": "Luva de limpeza: guia completo para escolher o modelo correto"
+   },
+   {
+    "pos": 2,
+    "fonte": "Revista Higiplus",
+    "titulo": "Você sabe que tipo de luva usar na limpeza profissional?"
+   },
+   {
+    "pos": 3,
+    "fonte": "towerepis.com.br",
+    "titulo": "Luva de procedimento serve para limpeza? Não - Tower EPI's"
+   },
+   {
+    "pos": 4,
+    "fonte": "Ypê",
+    "titulo": "Luvas de limpeza: conheça os tipos e saiba como higienizar"
+   },
+   {
+    "pos": 5,
+    "fonte": "supermaxbrasil.com",
+    "titulo": "O uso de luvas descartáveis de alta resistência na limpeza hospitalar"
+   },
+   {
+    "pos": 6,
+    "fonte": "FGM Dental Group",
+    "titulo": "Luvas de procedimento e luvas cirúrgicas: importância e cuidados necessários"
+   },
+   {
+    "pos": 7,
+    "fonte": "YouTube · Pitadas de Ergonomia",
+    "titulo": "Luvas de Limpeza | Técnica para Desvirar | Cuidados e Dicas!!!"
+   },
+   {
+    "pos": 8,
+    "fonte": "Glofi",
+    "titulo": "» Luva de procedimento: posso usar para a limpeza?"
+   }
+  ]
+ }
+}
