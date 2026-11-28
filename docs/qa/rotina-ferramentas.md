@@ -117,3 +117,43 @@ especialistas. Correções:
 - Pendente, decisão de produto: o orçamento não guarda o que foi digitado
   (recarregar apaga tudo); limite de mensagem conta caracteres, não o
   tamanho do link com acentos; setas do teclado não andam entre as opções.
+
+**28/11/2026 — rodada 3: barra contextual/WhatsApp e consentimento/medição.**
+Seis especialistas. O consentimento foi testado também num build de prévia com
+`NEXT_PUBLIC_GA_ID=G-QA0TESTE1` em :3001 (produção não tem medição ligada).
+Correções:
+
+- Barra e WhatsApp: no celular baixo, a barra cobria "Pedir orçamento" e
+  "Falar no WhatsApp" do menu aberto (menu agora fica acima); depois de clicar
+  num link no fim da página, a barra já aparecia no topo da página seguinte (a
+  rolagem suave levava ~800ms para voltar ao topo; agora o Next a desliga na
+  troca de página, com `data-scroll-behavior`); fechar pelo teclado perdia o
+  foco; duplo clique abria duas abas; texto a 200% deixava a frase com 0px e
+  o fechar fora da tela; fechar com 36px (agora 44); o link não dizia que abre
+  em nova aba; páginas de estado e de marca mandavam no botão do corpo a
+  mensagem da página-índice (na da 3M, "o que têm disponível", perto de
+  sugerir estoque); cidades com abertura diferente e "(ou do Cariri)"; frase
+  da barra de alimentação prometia calçado e a mensagem pedia EPI.
+- Consentimento: recusar depois de aceitar, sem recarregar, deixava o GA4
+  ativo na página (agora `consent update` negado e `ga-disable-<id>`); o link
+  compartilhado da calculadora mandaria a medida do pé no `page_view` (agora a
+  URL vai sem parâmetros); foco do teclado ficava atrás do banner (45 de 76
+  paradas a 390px) e o fim do rodapé ficava coberto; foco perdido ao responder
+  e no controle da política; mudança no controle sem anúncio; "Configurar e
+  ver detalhes" com 24px e sem nada para configurar ("Ver detalhes", 44px).
+- Textos das políticas: "nada é gravado" (a resposta é gravada); prazo de
+  guarda da resposta; "duas trilhas"; "nove páginas"; Encontrar EPI dizia que
+  nada é transmitido, e a lista do que o Google recebe não cobria as opções
+  escolhidas nas ferramentas; grade da equipe fora da política de privacidade;
+  aviso de medição desligada só no meio da política de privacidade.
+- Contas conferidas pelos auditores: 1.008 links de WhatsApp em 130 rotas × 2
+  aparelhos (0 número errado, 0 mensagem de outro assunto, 5 divergências de
+  contexto, corrigidas); 780 cargas de página + 30 fluxos de ferramenta na
+  privacidade (0 cookie e 0 host externo antes do aceite e depois da recusa; 3
+  divergências entre o que é enviado e o que a política declara, corrigidas).
+- `qa-privacidade` ganhou `BASE` e as trilhas 4 (aceitar e recusar sem
+  recarregar) e 5 (medida no link), registradas no LEIA-ME.
+- Pendente: banner ocupa 73% da tela em 320×568 (decisão de produto); prazo
+  de retenção dos dados no GA4 é configuração da propriedade
+  `[INFORMAÇÃO NECESSÁRIA]`; cookie `_ga` real e duplicação de evento só dá
+  para conferir com rede aberta (DebugView) quando a medição for ligada.
