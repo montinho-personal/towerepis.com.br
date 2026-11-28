@@ -77,13 +77,33 @@ export function Medicao() {
     })
   }, [pathname, estado])
 
-  const responder = useCallback((novo: Estado) => gravarConsentimento(novo), [])
+  // O banner some ao responder, e com ele o botão que tinha o foco. Quem usa
+  // leitor de tela não ouviria nada; esta região avisa que a escolha valeu.
+  const [aviso, setAviso] = useState('')
+  const responder = useCallback((novo: Estado) => {
+    gravarConsentimento(novo)
+    setAviso(
+      novo === 'aceito'
+        ? 'Resposta registrada: medição aceita. Dá para mudar na política de cookies.'
+        : 'Resposta registrada: medição recusada. Dá para mudar na política de cookies.',
+    )
+  }, [])
 
   if (!MEDICAO_CONFIGURADA) return null
+  const status = (
+    <div role="status" className="sr-only">
+      {aviso}
+    </div>
+  )
   // Enquanto não sabemos o que a pessoa já respondeu, não mostramos nada.
-  if (!decidiu || estado !== null) return null
+  if (!decidiu || estado !== null) return status
 
-  return <Banner onResponder={responder} />
+  return (
+    <>
+      {status}
+      <Banner onResponder={responder} />
+    </>
+  )
 }
 
 /**
@@ -112,6 +132,29 @@ function Banner({ onResponder }: { onResponder: (e: Estado) => void }) {
   useEffect(() => {
     if (document.activeElement === document.body || document.activeElement === null) {
       caixa.current?.focus()
+    }
+  }, [])
+
+  // Enquanto o banner está aberto, a página por trás continua tabulável. Sem
+  // reserva embaixo, o foco do teclado parava atrás dele (QA de 28/11: 45 de
+  // 76 paradas escondidas a 390px) e o fim do rodapé ficava inalcançável. A
+  // altura é medida, como na barra contextual, e sai junto com o banner.
+  useEffect(() => {
+    const el = caixa.current
+    if (!el) return
+    const raiz = document.documentElement
+    const aplicar = () => {
+      const h = `${Math.ceil(el.getBoundingClientRect().height)}px`
+      raiz.style.scrollPaddingBottom = h
+      document.body.style.paddingBottom = h
+    }
+    const observador = new ResizeObserver(aplicar)
+    observador.observe(el)
+    aplicar()
+    return () => {
+      observador.disconnect()
+      raiz.style.scrollPaddingBottom = ''
+      document.body.style.paddingBottom = ''
     }
   }, [])
 
@@ -144,7 +187,7 @@ function Banner({ onResponder }: { onResponder: (e: Estado) => void }) {
               type="button"
               onClick={() => setDetalhe((v) => !v)}
               aria-expanded={detalhe}
-              className="mt-4 text-[0.9rem] underline underline-offset-4 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+              className="mt-2 inline-flex min-h-11 items-center text-[0.9rem] underline underline-offset-4 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
             >
               {detalhe ? 'Ocultar detalhes' : 'Configurar e ver detalhes'}
             </button>

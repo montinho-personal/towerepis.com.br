@@ -52,7 +52,7 @@ export function ControleConsentimento() {
   return (
     <div className="border-l-[3px] border-tower-red bg-paper-2 p-5">
       <p className="eyebrow eyebrow-red">Sua escolha</p>
-      <p className="mt-3 text-[0.95rem] leading-relaxed">
+      <p role="status" className="mt-3 text-[0.95rem] leading-relaxed">
         {/* Antes de hidratar não dá para saber, e chutar seria pior. */}
         {!montou
           ? 'Verificando…'
@@ -66,17 +66,17 @@ export function ControleConsentimento() {
       <div className="mt-4 flex flex-wrap gap-3">
         <button
           type="button"
-          onClick={recusar}
-          disabled={!montou || estado === 'recusado'}
-          className="btn btn-ghost disabled:cursor-default disabled:opacity-45"
+          onClick={() => !(!montou || estado === 'recusado') && recusar()}
+          aria-disabled={!montou || estado === 'recusado'}
+          className="btn btn-ghost aria-disabled:cursor-default aria-disabled:opacity-45"
         >
           Recusar a medição
         </button>
         <button
           type="button"
-          onClick={() => gravarConsentimento('aceito')}
-          disabled={!montou || estado === 'aceito'}
-          className="btn btn-ghost disabled:cursor-default disabled:opacity-45"
+          onClick={() => !(!montou || estado === 'aceito') && gravarConsentimento('aceito')}
+          aria-disabled={!montou || estado === 'aceito'}
+          className="btn btn-ghost aria-disabled:cursor-default aria-disabled:opacity-45"
         >
           Aceitar a medição
         </button>
