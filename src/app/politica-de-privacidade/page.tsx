@@ -90,7 +90,7 @@ export default function Privacidade() {
             </li>
           </ul>
           <p>
-            Isso foi verificado em navegador, em nove páginas do site, nas três situações
+            Isso foi verificado em navegador, em todas as páginas do site, nas três situações
             possíveis: sem responder ao banner, depois de recusar e depois de aceitar. Não
             é promessa. Se um dia mudar, esta página muda junto, e a data lá embaixo
             também.
@@ -128,7 +128,9 @@ export default function Privacidade() {
           <p>
             As respostas das quatro perguntas de{' '}
             <Link href="/encontrar-epi/">Encontrar EPI</Link> ficam apenas na memória da
-            página enquanto ela está aberta. Não são gravadas nem transmitidas.
+            página enquanto ela está aberta. Não são gravadas. Se você aceitou a medição de
+            audiência, a opção escolhida em cada pergunta vai junto com ela, sem nada que
+            identifique você; se recusou, nada sai do navegador.
           </p>
 
           <h3>O que o servidor registra sozinho</h3>
@@ -235,9 +237,13 @@ export default function Privacidade() {
           <p>
             O que o Google recebe é comportamento no site: páginas vistas, origem da
             visita, cliques nos botões de WhatsApp, tipo de dispositivo e localização
-            aproximada derivada do IP. <strong>Nada do que você digita no construtor de
-            orçamento vai junto.</strong> Os eventos registram que um botão foi usado e em
-            que página, nunca o conteúdo dos campos.
+            aproximada derivada do IP. Nas ferramentas e no orçamento, os eventos registram
+            também as <strong>opções de lista</strong> que você escolheu: as respostas de
+            múltipla escolha, a numeração estimada, a faixa de tamanho da equipe, a
+            categoria e o prazo do orçamento, e a frase da barra de atendimento.{' '}
+            <strong>Nada do que você digita vai junto</strong>: nome, empresa, telefone,
+            observação, medida do pé e nomes da equipe ficam fora, e o endereço da página é
+            enviado sem os parâmetros do link (onde a calculadora guarda a medida).
           </p>
           <p>
             A tabela completa, com nome, duração e finalidade de cada cookie, está na{' '}
@@ -307,6 +313,11 @@ export default function Privacidade() {
             <li>
               <strong>Formulário do site:</strong> nada é guardado. O dado deixa de existir
               quando você fecha a página.
+            </li>
+            <li>
+              <strong>Grade da equipe:</strong> se você usar a calculadora de grade, a grade
+              em montagem (números, quantidades e setores, nunca nomes) fica no seu
+              navegador até você clicar em <em>Limpar grade</em>.
             </li>
             <li>
               <strong>Sua resposta ao banner de medição:</strong> fica só no seu navegador,

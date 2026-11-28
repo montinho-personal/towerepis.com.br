@@ -67,6 +67,11 @@ export function Medicao() {
       // O App Router troca de página sem recarregar; a visualização é enviada
       // à mão no efeito abaixo, senão o GA4 registraria só a primeira.
       send_page_view: false,
+      // Sem os parâmetros do link: a calculadora de botina guarda a medida do pé
+      // na URL compartilhada (?pe=26.3), e o GA4 manda a URL inteira em todo
+      // envio. QA de 28/11. O mesmo vale para o referenciador interno.
+      page_location: enderecoSemParametros(),
+      page_referrer: referenciadorSemParametros(),
       // O GA4 anonimiza o IP por padrão, mas declarar deixa a intenção no
       // código, onde quem revisar a política vai procurar.
       anonymize_ip: true,
@@ -87,9 +92,11 @@ export function Medicao() {
   // Visualização de página, inclusive nas trocas de rota do lado do cliente.
   useEffect(() => {
     if (estado !== 'aceito' || !carregado.current) return
+    const local = enderecoSemParametros()
+    window.gtag?.('set', { page_location: local, page_referrer: referenciadorSemParametros() })
     window.gtag?.('event', 'page_view', {
       page_path: pathname,
-      page_location: window.location.href,
+      page_location: local,
       page_title: document.title,
     })
   }, [pathname, estado])
@@ -121,6 +128,22 @@ export function Medicao() {
       <Banner onResponder={responder} />
     </>
   )
+}
+
+/** Endereço da página sem `?…` nem `#…`. */
+function enderecoSemParametros() {
+  return `${window.location.origin}${window.location.pathname}`
+}
+
+/** Referenciador sem parâmetros; fora do site, só a origem. */
+function referenciadorSemParametros() {
+  if (!document.referrer) return ''
+  try {
+    const u = new URL(document.referrer)
+    return u.origin === window.location.origin ? `${u.origin}${u.pathname}` : u.origin
+  } catch {
+    return ''
+  }
 }
 
 /**

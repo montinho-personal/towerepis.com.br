@@ -177,6 +177,30 @@ async function revogar() {
   return ok;
 }
 
+/**
+ * 5. Link compartilhado da calculadora (?pe=26.3) com aceite: a medida do pé
+ * não pode ir para o analytics. QA de 28/11/2026: o page_view levava a URL
+ * inteira. Confere que nada no dataLayer contém o valor do link.
+ */
+async function semMedidaNaUrl() {
+  console.log(`\n── 5. link com medida, depois de aceitar ${'─'.repeat(19)}`);
+  const ctx = await navegador.newContext();
+  const p = await ctx.newPage();
+  await p.goto(B + '/', { waitUntil: 'networkidle' });
+  await clicar('Aceitar')(p);
+  await p.goto(B + '/ferramentas/tamanho-de-botina/?pe=26.3&esq=26.3&dir=25.9', { waitUntil: 'networkidle' });
+  await p.waitForTimeout(500);
+  const r = await p.evaluate(() => {
+    const txt = JSON.stringify((window.dataLayer || []).map((x) => Array.from(x && x.length !== undefined ? x : [x])));
+    return { eventos: (window.dataLayer || []).length, vazou: /26\.3|25\.9|pe=|esq=|dir=/.test(txt) };
+  });
+  await ctx.close();
+  console.log(`itens no dataLayer: ${r.eventos} | medida no dataLayer: ${r.vazou ? 'SIM' : 'não'}`);
+  const ok = r.eventos > 0 && !r.vazou;
+  console.log(ok ? 'RESULTADO: OK' : 'RESULTADO: FALHOU — a medida do link foi para o analytics');
+  return ok;
+}
+
 const semResposta = await medir('1. sem responder ao banner', null);
 let tudoOk = relatar(semResposta, 'limpo');
 
@@ -184,6 +208,7 @@ if (semResposta.temBanner) {
   tudoOk = relatar(await medir('2. depois de recusar', clicar('Recusar')), 'limpo') && tudoOk;
   tudoOk = relatar(await medir('3. depois de aceitar', clicar('Aceitar')), 'medindo') && tudoOk;
   tudoOk = (await revogar()) && tudoOk;
+  tudoOk = (await semMedidaNaUrl()) && tudoOk;
 } else {
   console.log(
     '\nSem banner: `NEXT_PUBLIC_GA_ID` não está configurada neste build, então não há',
