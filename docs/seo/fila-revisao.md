@@ -34,7 +34,7 @@ CA do EPI e NCM da botina (outubro e novembro de 2026).
 | 23 | `epi-para-packing-house-de-frutas` | 2026-10-03 | 2026-11-26 (sem mudança) |
 | 24 | `nr-6-o-que-a-empresa-precisa-saber` | 2026-10-03 | 2026-11-26 (33c4aa6) |
 | 25 | `ficha-de-entrega-de-epi-o-que-precisa-constar` | 2026-10-05 | 2026-11-26 (33c4aa6) |
-| 26 | `luva-de-procedimento-nao-e-luva-de-limpeza` | 2026-10-05 | |
+| 26 | `luva-de-procedimento-nao-e-luva-de-limpeza` | 2026-10-05 | 2026-11-28 (5d48324) |
 | 27 | `mascara-descartavel-nao-protege-de-vapor-quimico` | 2026-10-05 | |
 | 28 | `luva-para-produto-quimico-como-escolher` | 2026-10-06 | |
 | 29 | `quando-trocar-o-calcado-de-seguranca` | 2026-10-06 | |
