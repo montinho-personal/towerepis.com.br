@@ -64,6 +64,9 @@ export function BarraContextual() {
   const [aguardandoBanner, setAguardandoBanner] = useState(MEDICAO_CONFIGURADA)
   const jaContou = useRef<string | null>(null)
   const caixa = useRef<HTMLDivElement>(null)
+  // Dois cliques rápidos abriam duas abas do WhatsApp; o orçamento já tinha
+  // essa guarda desde 27/11.
+  const ultimoClique = useRef(0)
   const [altura, setAltura] = useState<number | null>(null)
 
   // Rota nova, barra nova: quem fechou numa página não fica sem barra no site
@@ -126,10 +129,14 @@ export function BarraContextual() {
 
     const relogio = window.setTimeout(avaliar, 6000)
     window.addEventListener('scroll', aoRolar, { passive: true })
-    avaliar()
+    // Não avalia na hora: numa troca de rota por link, este efeito roda antes
+    // de o Next voltar a página ao topo, e a leitura pegava a rolagem da página
+    // anterior — a barra aparecia já no topo da página nova (QA de 28/11).
+    const primeira = window.setTimeout(avaliar, 250)
 
     return () => {
       window.clearTimeout(relogio)
+      window.clearTimeout(primeira)
       window.removeEventListener('scroll', aoRolar)
       if (pedido) cancelAnimationFrame(pedido)
     }
@@ -185,7 +192,13 @@ export function BarraContextual() {
             href={linkWhatsApp(barra.contexto, barra.mensagem)}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => {
+            onClick={(ev) => {
+              const agora = Date.now()
+              if (agora - ultimoClique.current < 1000) {
+                ev.preventDefault()
+                return
+              }
+              ultimoClique.current = agora
               rastrearBarra('barra_clique', { pagina: pathname, chamada: barra.chamada })
               rastrearWhatsApp({
                 contexto: barra.contexto,
@@ -205,8 +218,18 @@ export function BarraContextual() {
 
           <button
             type="button"
-            onClick={() => {
+            onClick={(ev) => {
+              // A barra fica inert ao fechar e o foco caía no <body>. Quem fechou
+              // pelo teclado volta ao início do conteúdo (QA de 28/11).
+              const peloTeclado = ev.detail === 0
               setFechada(true)
+              if (peloTeclado) {
+                const main = document.getElementById('conteudo')
+                if (main) {
+                  if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1')
+                  main.focus({ preventScroll: true })
+                }
+              }
               rastrearBarra('barra_fechada', { pagina: pathname, chamada: barra.chamada })
             }}
             aria-label="Fechar atendimento rápido"

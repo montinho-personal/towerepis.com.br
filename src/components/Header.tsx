@@ -74,7 +74,9 @@ export function Header() {
   const linha = { top: `${REGUA_DA_MARCA * 100}%` }
 
   return (
-    <header className="degrade-marca sticky top-0 z-30 border-b-2 border-ink text-paper">
+    <header className={`degrade-marca sticky top-0 ${aberto ? 'z-50' : 'z-30'} border-b-2 border-ink text-paper`}>
+      {/* Menu aberto fica acima da barra contextual (z-40): no celular baixo a barra
+          cobria "Pedir orçamento" e "Falar no WhatsApp" do fim do menu (QA de 28/11). */}
       {/* FITA */}
       <div
         className={`overflow-hidden bg-black/25 transition-[max-height,opacity] duration-200 ${
