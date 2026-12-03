@@ -125,6 +125,22 @@ export function TamanhoBotina() {
     requestAnimationFrame(() => el.scrollIntoView({ block: 'start', behavior: suave() }))
   }, [etapa])
 
+  // Duplo toque: o segundo caía na etapa nova, já montada no lugar do botão,
+  // e marcava "Medi os dois pés" ou "Para uma equipe" sem a pessoa ver (QA de
+  // 03/12; o "Qual calçado" tem a mesma guarda). Por 450ms depois de cada troca
+  // de etapa a ferramenta não recebe clique nem toque.
+  const [trava, setTrava] = useState(false)
+  const primeiraEtapa = useRef(true)
+  useEffect(() => {
+    if (primeiraEtapa.current) {
+      primeiraEtapa.current = false
+      return
+    }
+    setTrava(true)
+    const t = window.setTimeout(() => setTrava(false), 450)
+    return () => window.clearTimeout(t)
+  }, [etapa])
+
   function irPara(e: Etapa) {
     interagiu.current = true
     setEtapa(e)
@@ -214,7 +230,7 @@ export function TamanhoBotina() {
   const indice = ETAPAS.findIndex((x) => x.id === etapa)
 
   return (
-    <div className="max-w-3xl" data-ferramenta={FERRAMENTA}>
+    <div className={`max-w-3xl ${trava ? 'pointer-events-none' : ''}`} data-ferramenta={FERRAMENTA}>
       {/* Três etapas. A lista é a navegação visual; o anúncio é o parágrafo. */}
       <ol className="mb-8 grid grid-cols-3 gap-2" aria-label="Etapas da calculadora">
         {ETAPAS.map((x, i) => (
@@ -495,7 +511,10 @@ function Resultado({
   refazer: () => void
   aoMudarLargura: (l: Largura) => void
 }) {
-  const [copiado, setCopiado] = useState(false)
+  const [copia, setCopia] = useState<'' | 'ok' | 'falhou'>('')
+  // O aviso fala do resultado copiado; mudou o resultado, o aviso sai.
+  useEffect(() => setCopia(''), [estado])
+  const ultimoEnvio = useRef(0)
   const e = estimar(estado.cm)
   const b2b = estado.para === 'equipe'
   const mensagem = mensagemWhatsApp(estado)
@@ -522,9 +541,10 @@ function Resultado({
     }
     try {
       await navigator.clipboard.writeText(`${texto} ${url}`)
-      setCopiado(true)
+      setCopia('ok')
     } catch {
-      setCopiado(false)
+      // Falhava calada (QA de 03/12); o orçamento já avisava desde 27/11.
+      setCopia('falhou')
     }
   }
 
@@ -712,7 +732,14 @@ function Resultado({
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-zap"
-            onClick={() =>
+            onClick={(ev) => {
+              // Duplo clique abria duas abas (QA de 03/12).
+              const agora = Date.now()
+              if (agora - ultimoEnvio.current < 1000) {
+                ev.preventDefault()
+                return
+              }
+              ultimoEnvio.current = agora
               rastrearWhatsApp({
                 contexto: 'ferramenta-tamanho',
                 pagina: CAMINHO,
@@ -720,7 +747,7 @@ function Resultado({
                 publico: b2b ? 'b2b' : 'b2c',
                 categoria: estado.calcado,
               })
-            }
+            }}
           >
             <IconeWhatsApp />
             Falar com a Tower
@@ -755,7 +782,11 @@ function Resultado({
           Medir novamente
         </button>
         <span aria-live="polite" className="text-ink-3">
-          {copiado ? 'Resultado copiado.' : ''}
+          {copia === 'ok'
+            ? 'Resultado copiado.'
+            : copia === 'falhou'
+              ? 'Não foi possível copiar. O link do resultado está na barra de endereço.'
+              : ''}
         </span>
       </div>
     </section>
