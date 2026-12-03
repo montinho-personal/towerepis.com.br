@@ -172,6 +172,10 @@ function Botoes<T extends string>({
  * `tamanho`: a calculadora de numeração existe? Vem da página (servidor),
  * porque a trava de publicação lê variável de build que o navegador não vê.
  */
+/** Rolagem suave só para quem não pediu menos movimento (QA de 03/12). */
+const suave = (): ScrollBehavior =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+
 export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
   const [r, setR] = useState<Parcial>({ incomodos: undefined })
   const [passo, setPasso] = useState(0)
@@ -196,7 +200,9 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
     if (lido) {
       setR(lido)
       setPronto(true)
-    } else if (/(^|[?&])atividade=/.test(qs)) {
+    } else if (/(^|[?&])(atividade|para|equipe|impacto|perfuracao|piso|oleo|eletricidade|quimico|jornada|calor|incomodos)=/.test(qs)) {
+      // Qualquer parâmetro da ferramenta, não só a atividade: um link sem
+      // atividade=... ficava na barra (QA de 03/12). Só utm e afins ficam.
       // Link inválido: as perguntas começam do zero e a URL errada sai da barra.
       window.history.replaceState(null, '', window.location.pathname)
     }
@@ -216,7 +222,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       return
     }
     el.focus({ preventScroll: true })
-    requestAnimationFrame(() => el.scrollIntoView({ block: 'start', behavior: 'smooth' }))
+    requestAnimationFrame(() => el.scrollIntoView({ block: 'start', behavior: suave() }))
   }, [passo, pronto])
 
   // Duplo clique numa opção respondia também a pergunta seguinte, que a
@@ -555,7 +561,12 @@ const INCOMODOS: { valor: Incomodo; icone?: React.ReactNode }[] = [
 const Incomodos = forwardRef<HTMLHeadingElement, { selecionados: Incomodo[]; onConfirmar: (l: Incomodo[]) => void }>(
   function Incomodos({ selecionados, onConfirmar }, ref) {
     const [lista, setLista] = useState<Incomodo[]>(selecionados)
+    // O segundo toque de um duplo toque na pergunta anterior caía aqui e
+    // marcava um incômodo que a pessoa nem viu (QA de 03/12). A trava de
+    // 450ms das respostas não cobria esta tela.
+    const montou = useRef(Date.now())
     function alternar(v: Incomodo) {
+      if (Date.now() - montou.current < 450) return
       setLista((atual) => {
         if (v === 'nenhum') return atual.includes('nenhum') ? [] : ['nenhum']
         const sem = atual.filter((i) => i !== 'nenhum')
@@ -624,12 +635,13 @@ function Resultado({
   const res = useMemo(() => calcular(r), [r])
   const b2b = r.para === 'equipe'
   const mensagem = useMemo(() => mensagemWhatsApp(r, res), [r, res])
+  const ultimoEnvio = useRef(0)
   const linkZap = linkWhatsApp('ferramenta-calcado', mensagem.length > LIMITE_MENSAGEM ? undefined : mensagem)
   const foco = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
     foco.current?.focus({ preventScroll: true })
-    if (rolar) foco.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+    if (rolar) foco.current?.scrollIntoView({ block: 'start', behavior: suave() })
     // Estado na URL, para o botão de compartilhar e para voltar depois.
     const qs = serializar(r)
     window.history.replaceState(null, '', `${CAMINHO}?${qs}`)
@@ -754,7 +766,13 @@ function Resultado({
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-zap"
-            onClick={() =>
+            onClick={(ev) => {
+              // Duplo clique abria duas abas (QA de 03/12).
+              if (Date.now() - ultimoEnvio.current < 1000) {
+                ev.preventDefault()
+                return
+              }
+              ultimoEnvio.current = Date.now()
               rastrearWhatsApp({
                 contexto: 'ferramenta-calcado',
                 pagina: CAMINHO,
@@ -762,7 +780,7 @@ function Resultado({
                 publico: b2b ? 'b2b' : 'b2c',
                 categoria: res.familia.chave,
               })
-            }
+            }}
           >
             <IconeWhatsApp />
             {b2b ? 'Solicitar orçamento para minha equipe' : 'Falar com a Tower no WhatsApp'}

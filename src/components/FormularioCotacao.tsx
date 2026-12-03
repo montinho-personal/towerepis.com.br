@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   CATEGORIAS_COTACAO,
   NUMERACOES,
@@ -42,6 +42,13 @@ const novoItem = (): ItemCotacao => ({
   numeracao: {},
 })
 
+/** Numerações do item com valor que não entra na conta (QA de 03/12). */
+const NUMERACOES_ITEM_INVALIDAS = (item: ItemCotacao) =>
+  Object.entries(item.numeracao)
+    .filter(([, v]) => !!v && v.trim() !== '' && quantidadeValida(v) === null)
+    .map(([n]) => n)
+    .sort((a, b) => Number(a) - Number(b))
+
 const rotulo = 'block font-display text-sm font-bold'
 const campo =
   'mt-2 w-full border border-campo bg-paper px-4 py-3 text-base focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink'
@@ -59,7 +66,13 @@ export function FormularioCotacao() {
   const ultimoEnvio = useRef(0)
   const botaoAdicionar = useRef<HTMLButtonElement>(null)
   // Só algarismos, até 5: "-3", "1e3", "1.5" e números enormes não entram.
-  const soAlgarismos = (v: string) => v.replace(/\D/g, '').slice(0, 5)
+  // Guarda o que a pessoa digitou. Tirar a pontuação trocava o número em
+  // silêncio: "1,5" virava 15, "-3" virava 3 e colar 100.000 mandava 10.000
+  // (QA de 03/12). Agora valor inválido fica no campo, marcado, e fora da conta.
+  const entrada = (v: string) => v.slice(0, 12)
+  const invalida = (v: string | undefined) => !!v && v.trim() !== '' && quantidadeValida(v) === null
+  const ultimoRemover = useRef(0)
+  const ultimoColar = useRef(0)
 
   const marcarInicio = () => {
     if (!iniciado) {
@@ -101,6 +114,8 @@ export function FormularioCotacao() {
         : '',
     [completo, itensValidos, cidade, prazo, nome, empresa, observacao],
   )
+  // Mudou a mensagem, o "Texto copiado" já não é verdade (QA de 03/12).
+  useEffect(() => setCopiado(false), [mensagem])
 
   const longaDemais = mensagem.length > LIMITE_MENSAGEM
 
@@ -160,9 +175,15 @@ export function FormularioCotacao() {
                   <button
                     type="button"
                     onClick={() => {
+                      // Duplo toque no celular apagava também o item seguinte, que
+                      // subia para o lugar do botão (QA de 03/12).
+                      if (Date.now() - ultimoRemover.current < 700) return
+                      ultimoRemover.current = Date.now()
                       setItens((l) => l.filter((i) => i.id !== item.id))
                       // O botão some junto com o item; sem isto o foco caía no body.
-                      requestAnimationFrame(() => botaoAdicionar.current?.focus())
+                      // Sem rolar: a rolagem suave até o fim da lista punha o segundo
+                      // toque em outro alvo.
+                      requestAnimationFrame(() => botaoAdicionar.current?.focus({ preventScroll: true }))
                     }}
                     aria-label={`Remover o item ${indice + 1}`}
                     className="inline-flex min-h-11 items-center font-display text-sm font-semibold text-ink-3 underline underline-offset-4 hover:text-tower-red"
@@ -234,13 +255,20 @@ export function FormularioCotacao() {
                                 aria-label={`Item ${indice + 1}: pares na numeração ${n}`}
                                 value={item.numeracao[n] ?? ''}
                                 onChange={(e) =>
-                                  atualizarNumeracao(item.id, n, soAlgarismos(e.target.value))
+                                  atualizarNumeracao(item.id, n, entrada(e.target.value))
                                 }
-                                className="mt-1 min-h-11 w-full border border-campo bg-paper px-1 py-2 text-center text-base focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                                aria-invalid={invalida(item.numeracao[n]) || undefined}
+                                aria-describedby={invalida(item.numeracao[n]) ? `grade-erro-${item.id}` : undefined}
+                                className={`mt-1 min-h-11 w-full border ${invalida(item.numeracao[n]) ? 'border-tower-red' : 'border-campo'} bg-paper px-1 py-2 text-center text-base focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink`}
                               />
                             </label>
                           ))}
                         </div>
+                        {NUMERACOES_ITEM_INVALIDAS(item).length > 0 && (
+                          <p id={`grade-erro-${item.id}`} role="alert" className="mt-3 text-sm font-semibold text-tower-red-deep">
+                            Use números inteiros de 1 a 99.999. Fora da conta: {NUMERACOES_ITEM_INVALIDAS(item).join(', ')}.
+                          </p>
+                        )}
                         <p aria-live="polite" className="mt-3 text-sm font-semibold">
                           {totalPares > 0
                             ? `${totalPares} ${totalPares === 1 ? 'par' : 'pares'} no total`
@@ -259,11 +287,18 @@ export function FormularioCotacao() {
                           inputMode="numeric"
                           value={item.quantidade}
                           onChange={(e) =>
-                            atualizar(item.id, { quantidade: soAlgarismos(e.target.value) })
+                            atualizar(item.id, { quantidade: entrada(e.target.value) })
                           }
                           placeholder="Ex.: 30"
-                          className={`${campo} sm:max-w-[10rem]`}
+                          aria-invalid={invalida(item.quantidade) || undefined}
+                          aria-describedby={invalida(item.quantidade) ? `qtd-erro-${item.id}` : undefined}
+                          className={`${campo} sm:max-w-[10rem] ${invalida(item.quantidade) ? 'border-tower-red' : ''}`}
                         />
+                        {invalida(item.quantidade) && (
+                          <p id={`qtd-erro-${item.id}`} role="alert" className="mt-2 text-sm font-semibold text-tower-red-deep">
+                            Use um número inteiro de 1 a 99.999. Este valor fica fora da mensagem.
+                          </p>
+                        )}
                       </div>
                     )}
                   </>
@@ -427,14 +462,20 @@ export function FormularioCotacao() {
                   href={linkWhatsApp('cotacao')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() =>
+                  onClick={(ev) => {
+                    // Duplo clique abria duas abas (QA de 03/12).
+                    if (Date.now() - ultimoColar.current < 1000) {
+                      ev.preventDefault()
+                      return
+                    }
+                    ultimoColar.current = Date.now()
                     rastrearWhatsApp({
                       contexto: 'cotacao',
                       pagina: '/orcamento/',
                       secao: 'formulario-longo',
                       publico: empresa.trim() ? 'b2b' : 'b2c',
                     })
-                  }
+                  }}
                   className="btn btn-zap"
                 >
                   <IconeWhatsApp />

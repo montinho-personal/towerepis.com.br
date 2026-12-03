@@ -583,6 +583,9 @@ export function serializar(r: Respostas): string {
   for (const k of CHAVES) {
     const v = r[k]
     if (v === undefined) continue
+    // Quem trocou para "Para mim" não leva o tamanho de equipe desfeito no
+    // link (QA de 03/12).
+    if (k === 'equipe' && r.para !== 'equipe') continue
     p.set(k, Array.isArray(v) ? v.join('.') : String(v))
   }
   return p.toString()
@@ -627,5 +630,6 @@ export function desserializar(qs: string): Respostas | null {
   // Compra para equipe sem o tamanho da equipe é link incompleto: antes ele
   // abria o teste com respostas marcadas e pulava perguntas.
   if (out.para === 'equipe' && out.equipe === undefined) return null
+  if (out.para !== 'equipe') delete out.equipe
   return out as Respostas
 }
