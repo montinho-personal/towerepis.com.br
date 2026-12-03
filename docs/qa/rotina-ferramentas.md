@@ -157,3 +157,40 @@ Correções:
   de retenção dos dados no GA4 é configuração da propriedade
   `[INFORMAÇÃO NECESSÁRIA]`; cookie `_ga` real e duplicação de evento só dá
   para conferir com rede aberta (DebugView) quando a medição for ligada.
+
+**03/12/2026 — rodada 4: tamanho de botina e grade da equipe.** Seis
+especialistas, no build de produção (a calculadora está publicada). Os
+disparos de 29/11 a 02/12 chegaram juntos depois de a sessão ficar parada;
+rodou uma rodada só, que pega as duas linhas mais antigas da fila.
+
+- Calculadora de botina: duplo toque num botão de avançar fazia o segundo
+  toque cair na etapa nova e marcar "Medi os dois pés" ou "Para uma equipe"
+  (que muda a mensagem); duplo clique no WhatsApp abria duas abas; cópia que
+  falhava não avisava, e "Resultado copiado" ficava depois de o resultado
+  mudar; "48 ou 49" e "32 ou 33" não avisavam que um dos dois está fora da
+  grade; a regra dos 2 mm só estava num comentário (agora na página); "39 ou
+  40" vazava da caixa a 320px e com texto a 200%; borda do campo 1,61:1;
+  marcar "dois pés" levava o foco sozinho; aviso da largura nascia com texto;
+  rolagem ignorava movimento reduzido.
+- Grade da equipe: emoji cortado ao meio no modelo ou no setor derrubava a
+  página; com cabeçalho "numeração;setor;nome", o nome do colaborador ia para
+  a mensagem e para o que fica salvo (agora o cabeçalho define as colunas, e
+  sem cabeçalho dois textos depois do número viram nome — "42, Wilson,
+  Expedição" perde o setor; o teste de lógica foi ajustado a essa regra);
+  campos "Outro" mostravam um valor e a conta usava outro, sem aviso; reserva
+  "por numeração" ficava presa num número sem pessoas; duplo clique no
+  WhatsApp; CSV do Excel em ANSI com acentos quebrados; arquivo só com CR
+  perdia pessoas; "Silva, João" entre aspas partido; CSV com data UTC; com
+  texto a 200% o "+" de uma coluna ficava sob o campo da outra e a tabela
+  estourava a página; tabela de exemplo cortada a 320px sem indicação; foco
+  caía no body depois de "−" até 0, Remover, Cancelar e Apagar; Esc não
+  fechava a confirmação; rolagem ignorava movimento reduzido.
+- Contas conferidas pelos auditores: calculadora, 350 entradas e 4.922
+  comparações (0 erro de número; 16 divergências no aviso de grade, uma
+  regra que o site não declarava, corrigida); grade, 240 grades e 9.392 nomes
+  de controle (0 divergência de conta, 0 nome vazado no formato que a
+  auditoria usou).
+- Pendente: com texto a 200%, o cabeçalho do site (menu) sai da tela a 320px
+  e a página da grade ganha rolagem lateral a 390px (sem perda de função);
+  "26,45" arredonda para 26,5 cm e muda a estimativa (decisão de produto);
+  recarregar na etapa "Informar" perde a medida digitada.
