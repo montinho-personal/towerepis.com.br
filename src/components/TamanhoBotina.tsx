@@ -77,7 +77,11 @@ const MENSAGEM_ERRO: Record<Exclude<Leitura, { ok: true }>['erro'], string> = {
 }
 
 const CAMPO =
-  'w-full border border-rule-strong bg-paper px-4 py-3 font-display text-3xl font-bold tabular-nums tracking-tight focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink'
+  'w-full border border-campo bg-paper px-4 py-3 font-display text-3xl font-bold tabular-nums tracking-tight focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink'
+
+/** Rolagem suave só para quem não pediu menos movimento (QA de 03/12). */
+const suave = (): ScrollBehavior =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
 
 export function TamanhoBotina() {
   const [etapa, setEtapa] = useState<Etapa>('medir')
@@ -118,7 +122,7 @@ export function TamanhoBotina() {
     // começar. Nas outras, vai ao título da etapa.
     const campo = etapa === 'informar' ? document.querySelector<HTMLInputElement>('#medida, #medida-esq') : null
     ;(campo ?? el).focus({ preventScroll: true })
-    requestAnimationFrame(() => el.scrollIntoView({ block: 'start', behavior: 'smooth' }))
+    requestAnimationFrame(() => el.scrollIntoView({ block: 'start', behavior: suave() }))
   }, [etapa])
 
   function irPara(e: Etapa) {
@@ -214,9 +218,9 @@ export function TamanhoBotina() {
       {/* Três etapas. A lista é a navegação visual; o anúncio é o parágrafo. */}
       <ol className="mb-8 grid grid-cols-3 gap-2" aria-label="Etapas da calculadora">
         {ETAPAS.map((x, i) => (
-          <li key={x.id} aria-current={i === indice ? 'step' : undefined}>
+          <li key={x.id} className="min-w-0" aria-current={i === indice ? 'step' : undefined}>
             <span className={`block h-1 ${i <= indice ? 'bg-tower-red' : 'bg-rule'}`} aria-hidden="true" />
-            <span className={`mt-2 block font-display text-sm font-bold ${i === indice ? 'text-ink' : 'text-ink-3'}`}>
+            <span className={`mt-2 block font-display text-sm font-bold [overflow-wrap:anywhere] ${i === indice ? 'text-ink' : 'text-ink-3'}`}>
               {i + 1}. {x.rotulo}
             </span>
           </li>
@@ -315,7 +319,6 @@ export function TamanhoBotina() {
                   }}
                   erro={erro?.campo === 'esq' ? erro.leitura : null}
                   aoAceitar={(cm) => aceitarSugestao('esq', cm)}
-                  autoFocus
                 />
                 <Campo
                   id="medida-dir"
@@ -445,7 +448,7 @@ function Campo({
             // No celular o teclado sobe por cima da metade de baixo da tela.
             // Centralizar o campo deixa o botão de calcular à vista.
             const el = e.currentTarget
-            if (window.innerWidth < 768) setTimeout(() => el.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250)
+            if (window.innerWidth < 768) setTimeout(() => el.scrollIntoView({ block: 'center', behavior: suave() }), 250)
           }}
           aria-invalid={erro ? true : undefined}
           aria-describedby={erro ? `${msg} ${dica}` : dica}
@@ -532,14 +535,14 @@ function Resultado({
           <h2 id="etapa" ref={titulo} tabIndex={-1} className="eyebrow scroll-mt-28 outline-none">
             Numeração estimada
           </h2>
-          <span className="border border-rule-strong px-2 py-1 font-display text-xs font-bold uppercase tracking-wide text-ink-2">
+          <span className="max-w-full border border-rule-strong px-2 py-1 font-display [overflow-wrap:anywhere] text-xs font-bold uppercase tracking-wide text-ink-2">
             Estimativa geral
           </span>
         </div>
         <div className="px-6 py-8 text-center sm:py-10">
           <p
-            className={`whitespace-nowrap font-display font-bold leading-none tracking-tight text-ink ${
-              e.tipo === 'unico' ? 'text-7xl sm:text-8xl' : 'text-6xl sm:text-7xl'
+            className={`font-display font-bold leading-none tracking-tight text-ink [overflow-wrap:anywhere] ${
+              e.tipo === 'unico' ? 'text-7xl sm:text-8xl' : 'text-5xl min-[360px]:text-6xl sm:text-7xl'
             }`}
             data-numero
           >
@@ -619,12 +622,13 @@ function Resultado({
             ))}
           </div>
         </fieldset>
-        {estado.largura && (
-          <p className="mt-4 text-[0.95rem] leading-relaxed" aria-live="polite">
-            {ORIENTACAO_LARGURA[estado.largura] ??
-              'Com pé de largura comum, o número estimado vale como está. A prova confirma.'}
-          </p>
-        )}
+        {/* Região viva sempre presente: criada já com texto, a primeira escolha
+            não era anunciada por parte dos leitores de tela (QA de 03/12). */}
+        <p className={`text-[0.95rem] leading-relaxed ${estado.largura ? 'mt-4' : ''}`} aria-live="polite">
+          {estado.largura &&
+            (ORIENTACAO_LARGURA[estado.largura] ??
+              'Com pé de largura comum, o número estimado vale como está. A prova confirma.')}
+        </p>
         <p className="mt-4 text-sm text-ink-3">
           {MODELOS_UTILIZAVEIS.length === 0
             ? 'Tabela por modelo: ainda não publicamos a tabela oficial de nenhum modelo, então o resultado acima é só a estimativa geral. A numeração do modelo se confirma na conversa.'
