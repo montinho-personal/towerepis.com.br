@@ -147,16 +147,27 @@ function Botoes<T extends string>({
   campo,
   cols = 1,
   responder,
+  atual,
 }: {
   opcoes: Opcao<T>[]
   campo: keyof Respostas
   cols?: 1 | 2
   responder: (campo: keyof Respostas, valor: unknown) => void
+  /** Resposta já dada: ao voltar, a pessoa vê o que tinha escolhido (QA de 03/12). */
+  atual?: unknown
 }) {
+  // Sem role="group": o fieldset em volta já nomeia o grupo, e o leitor de
+  // tela lia a pergunta duas vezes (QA de 03/12).
   return (
-    <div className={`mt-6 grid gap-2 ${cols === 2 ? 'sm:grid-cols-2' : ''}`} role="group" aria-labelledby="pergunta">
+    <div className={`mt-6 grid gap-2 ${cols === 2 ? 'sm:grid-cols-2' : ''}`}>
       {opcoes.map((o) => (
-        <button key={o.valor} type="button" className={OPCAO} onClick={() => responder(campo, o.valor)}>
+        <button
+          key={o.valor}
+          type="button"
+          className={`${OPCAO} ${atual === o.valor ? 'border-ink bg-paper-2' : ''}`}
+          aria-pressed={atual === o.valor}
+          onClick={() => responder(campo, o.valor)}
+        >
           {o.icone && <span className="shrink-0 text-tower-red">{o.icone}</span>}
           <span className="min-w-0">
             <span className="block">{o.rotulo}</span>
@@ -290,10 +301,10 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
 
   /* ------------------------------------------------------------ perguntas */
   return (
-    <div className="max-w-2xl" data-ferramenta={FERRAMENTA}>
+    <div className="max-w-2xl [overflow-wrap:anywhere]" data-ferramenta={FERRAMENTA}>
       {/* Progresso: goal gradient. O contador é anunciado; a barra é decorativa. */}
       <div className="mb-8">
-        <p className="eyebrow" aria-live="polite">
+        <p className="eyebrow" aria-live="polite" aria-atomic="true">
           Pergunta {passo + 1} de {total}
         </p>
         <div className="mt-3 flex gap-1" aria-hidden="true">
@@ -366,7 +377,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
               O calçado é para você ou para uma equipe?
             </h2>
           </legend>
-          <Botoes responder={responder} campo="para" opcoes={[{ valor: 'mim', rotulo: 'Para mim' }, { valor: 'equipe', rotulo: 'Para uma equipe' }]} />
+          <Botoes responder={responder} campo="para" atual={r.para} opcoes={[{ valor: 'mim', rotulo: 'Para mim' }, { valor: 'equipe', rotulo: 'Para uma equipe' }]} />
         </fieldset>
       )}
 
@@ -380,6 +391,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
           <Botoes
             responder={responder}
             campo="equipe"
+            atual={r.equipe}
             cols={2}
             opcoes={(Object.keys(ROTULO_EQUIPE) as Equipe[]).map((v) => ({ valor: v, rotulo: ROTULO_EQUIPE[v] }))}
           />
@@ -395,7 +407,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
             </h2>
             <p className="mt-2 text-sm text-ink-3">Carga, palete, ferramenta pesada, peça, material de obra. É a pergunta que mais decide.</p>
           </legend>
-          <Botoes responder={responder} campo="impacto" opcoes={TRI()} />
+          <Botoes responder={responder} campo="impacto" atual={r.impacto} opcoes={TRI()} />
         </fieldset>
       )}
 
@@ -408,7 +420,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
             </h2>
             <p className="mt-2 text-sm text-ink-3">Prego, cavaco, ferragem, arame.</p>
           </legend>
-          <Botoes responder={responder} campo="perfuracao" opcoes={TRI()} />
+          <Botoes responder={responder} campo="perfuracao" atual={r.perfuracao} opcoes={TRI()} />
         </fieldset>
       )}
 
@@ -423,6 +435,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
           <Botoes
             responder={responder}
             campo="piso"
+            atual={r.piso}
             opcoes={[
               { valor: 'seco', rotulo: 'Seco' },
               { valor: 'as-vezes', rotulo: 'Molhado às vezes', dica: 'Respingo, lavagem eventual' },
@@ -444,6 +457,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
           <Botoes
             responder={responder}
             campo="oleo"
+            atual={r.oleo}
             opcoes={[
               { valor: 'frequente', rotulo: 'Frequente' },
               { valor: 'ocasional', rotulo: 'Às vezes' },
@@ -462,7 +476,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
             </h2>
             <p className="mt-2 text-sm text-ink-3">Painel, instalação, rede. Não vale a tomada do escritório.</p>
           </legend>
-          <Botoes responder={responder} campo="eletricidade" opcoes={TRI()} />
+          <Botoes responder={responder} campo="eletricidade" atual={r.eletricidade} opcoes={TRI()} />
         </fieldset>
       )}
 
@@ -477,6 +491,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
           <Botoes
             responder={responder}
             campo="quimico"
+            atual={r.quimico}
             opcoes={[
               { valor: 'nao', rotulo: 'Não' },
               { valor: 'limpeza', rotulo: 'Produto de limpeza', dica: 'Saneante, desengordurante, alvejante' },
@@ -499,6 +514,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
           <Botoes
             responder={responder}
             campo="jornada"
+            atual={r.jornada}
             opcoes={[
               { valor: 'sentado', rotulo: 'Sento boa parte do dia' },
               { valor: 'pe-parado', rotulo: 'Em pé, mais parado', dica: 'Posto fixo, bancada, linha' },
@@ -517,7 +533,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
               <span>O ambiente é muito quente?</span>
             </h2>
           </legend>
-          <Botoes responder={responder} campo="calor" cols={2} opcoes={[{ valor: 'sim', rotulo: 'Sim' }, { valor: 'nao', rotulo: 'Não' }]} />
+          <Botoes responder={responder} campo="calor" atual={r.calor} cols={2} opcoes={[{ valor: 'sim', rotulo: 'Sim' }, { valor: 'nao', rotulo: 'Não' }]} />
         </fieldset>
       )}
 
@@ -595,7 +611,7 @@ const Incomodos = forwardRef<HTMLHeadingElement, { selecionados: Incomodo[]; onC
                   ativo ? 'border-ink bg-ink text-paper' : 'border-rule-strong bg-paper hover:border-ink hover:bg-paper-2'
                 }`}
               >
-                <span className={`flex h-5 w-5 shrink-0 items-center justify-center border ${ativo ? 'border-paper bg-paper text-ink' : 'border-rule-strong'}`} aria-hidden="true">
+                <span className={`flex h-5 w-5 shrink-0 items-center justify-center border ${ativo ? 'border-paper bg-paper text-ink' : 'border-campo'}`} aria-hidden="true">
                   {ativo && <svg viewBox="0 0 12 12" className="h-3 w-3"><path d="M2 6l3 3 5-6" fill="none" stroke="currentColor" strokeWidth="2" /></svg>}
                 </span>
                 {ROTULO_INCOMODO[o.valor].charAt(0).toUpperCase() + ROTULO_INCOMODO[o.valor].slice(1)}
@@ -670,7 +686,7 @@ function Resultado({
   const cartao = 'border border-rule bg-paper p-5'
 
   return (
-    <div className="max-w-3xl" data-ferramenta={FERRAMENTA} data-resultado={res.familia.chave}>
+    <div className="max-w-3xl [overflow-wrap:anywhere]" data-ferramenta={FERRAMENTA} data-resultado={res.familia.chave}>
       <p className="eyebrow eyebrow-red">Seu perfil de calçado</p>
       <h2 ref={foco} tabIndex={-1} className="mt-3 scroll-mt-28 text-2xl focus:outline-none sm:text-3xl lg:text-4xl">
         {res.insuficiente ? 'Seu cenário precisa de uma avaliação mais específica' : res.familia.nome}
@@ -742,7 +758,7 @@ function Resultado({
           <ul className="mt-4 space-y-3">
             {res.confirmar.map((c) => (
               <li key={c} className="flex gap-3 text-[0.95rem] leading-relaxed">
-                <span className="mt-0.5 font-display text-xs font-bold text-tower-red">?</span>
+                <span className="mt-0.5 font-display text-xs font-bold text-tower-red" aria-hidden="true">?</span>
                 {c}
               </li>
             ))}
@@ -826,7 +842,7 @@ function Resultado({
                 onClick={() => rastrearCta(`linha-${l.rotulo.toLowerCase().replace(/\s/g, '-')}`, CAMINHO)}
                 className={`${cartao} block transition-colors hover:border-ink`}
               >
-                <p className="font-display text-lg font-bold">{l.rotulo} →</p>
+                <p className="font-display text-lg font-bold">{l.rotulo} <span aria-hidden="true">→</span></p>
                 <p className="mt-2 text-[0.92rem] leading-relaxed text-ink-2">{l.frase}</p>
               </Link>
             ))}
