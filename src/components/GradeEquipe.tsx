@@ -138,7 +138,7 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
     const el = titulo.current
     if (!el) return
     el.focus({ preventScroll: true })
-    requestAnimationFrame(() => el.scrollIntoView({ block: 'start', behavior: 'smooth' }))
+    requestAnimationFrame(() => el.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }))
   }, [etapa])
 
   const resultado = useMemo(() => calcular(estado), [estado])
@@ -181,6 +181,13 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
     irPara('resultado')
   }
 
+  // Cancelar desmontava o botão com foco e o foco caía no <body> (QA de 03/12):
+  // volta para o "Limpar grade", que reaparece.
+  function cancelarLimpar() {
+    setLimpando(false)
+    requestAnimationFrame(() => document.getElementById('pedir-limpar')?.focus())
+  }
+
   function limpar() {
     rastrearFerramentaReiniciada(FERRAMENTA)
     setEstado({ ...ESTADO_INICIAL, calcado: estado.calcado })
@@ -188,6 +195,9 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
     setLimpando(false)
     setRestaurado(false)
     setAviso('Grade apagada.')
+    // Na etapa Equipe a etapa não muda, e o efeito que leva o foco ao título
+    // não rodava: o foco caía no <body> (QA de 03/12).
+    requestAnimationFrame(() => document.getElementById('etapa')?.focus({ preventScroll: true }))
     try {
       window.localStorage.removeItem(CHAVE_LOCAL)
     } catch {}
@@ -340,19 +350,26 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
         <div className="mt-10 border-t border-rule pt-5 text-sm print:hidden">
           <p className="text-ink-3">Seu progresso fica salvo neste navegador, sem os nomes.</p>
           {!limpando ? (
-            <button type="button" onClick={() => setLimpando(true)} className="mt-1 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-tower-red">
+            <button type="button" id="pedir-limpar" onClick={() => setLimpando(true)} className="mt-1 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-tower-red">
               Limpar grade
             </button>
           ) : (
-            <div role="alertdialog" aria-labelledby="limpar-titulo" className="mt-3 max-w-md border border-tower-red bg-tower-red-soft p-4">
+            <div
+              role="alertdialog"
+              aria-labelledby="limpar-titulo"
+              className="mt-3 max-w-md border border-tower-red bg-tower-red-soft p-4"
+              onKeyDown={(ev) => {
+                if (ev.key === 'Escape') cancelarLimpar()
+              }}
+            >
               <p id="limpar-titulo" className="font-semibold">
                 Tem certeza? Os dados desta grade serão apagados.
               </p>
-              <div className="mt-3 flex gap-3">
+              <div className="mt-3 flex flex-wrap gap-3">
                 <button type="button" onClick={limpar} className="btn btn-red">
                   Apagar grade
                 </button>
-                <button type="button" onClick={() => setLimpando(false)} className="btn btn-ghost" autoFocus>
+                <button type="button" onClick={cancelarLimpar} className="btn btn-ghost" autoFocus>
                   Cancelar
                 </button>
               </div>
@@ -370,15 +387,15 @@ function Placar({ r, estado }: { r: Resultado; estado: Estado }) {
   return (
     <div data-placar className="sticky top-14 z-10 mb-6 grid grid-cols-3 border border-ink bg-paper text-center sm:top-16" aria-live="polite" aria-atomic="true">
       <p className="border-r border-rule px-2 py-2">
-        <span className="block font-display text-2xl font-bold tabular-nums">{r.pessoas}</span>
+        <span className="block font-display text-2xl font-bold tabular-nums [overflow-wrap:anywhere]">{r.pessoas.toLocaleString('pt-BR')}</span>
         <span className="block text-xs text-ink-2">com numeração</span>
       </p>
       <p className="border-r border-rule px-2 py-2">
-        <span className="block font-display text-2xl font-bold tabular-nums">{r.pendentes}</span>
+        <span className="block font-display text-2xl font-bold tabular-nums [overflow-wrap:anywhere]">{r.pendentes.toLocaleString('pt-BR')}</span>
         <span className="block text-xs text-ink-2">pendentes</span>
       </p>
       <p className="px-2 py-2">
-        <span className="block font-display text-2xl font-bold tabular-nums">{r.pedido}</span>
+        <span className="block font-display text-2xl font-bold tabular-nums [overflow-wrap:anywhere]">{r.pedido.toLocaleString('pt-BR')}</span>
         <span className="block text-xs text-ink-2">{estado.reserva.tipo === 'nenhuma' && estado.paresPorPessoa === 1 ? 'pares' : 'pares no pedido'}</span>
       </p>
     </div>
@@ -431,13 +448,18 @@ function ModoGrade({
   }
   function passo(n: string, d: number) {
     const atual = estado.contagem[n] ?? 0
-    definir(n, String(Math.max(0, atual + d)))
+    const novo = Math.max(0, atual + d)
+    definir(n, String(novo))
+    // Em 0 o "−" fica desabilitado e perdia o foco (QA de 03/12): vai ao campo.
+    if (novo === 0) requestAnimationFrame(() => document.getElementById(`n-${n}`)?.focus())
   }
 
   return (
     <div className="mt-6">
       <p className="text-sm text-ink-3">Pessoas por numeração. Use + e − ou digite.</p>
-      <ul className="mt-3 grid gap-x-8 gap-y-2 md:grid-cols-2">
+      {/* Colunas pelo espaço, não pela tela: com o texto a 200% as duas colunas
+          fixas se sobrepunham e o "+" de uma ficava sob o campo da outra (QA de 03/12). */}
+      <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(min(100%,20rem),1fr))] gap-x-8 gap-y-2">
         {NUMEROS.map((num) => {
           const n = String(num)
           const q = estado.contagem[n] ?? 0
@@ -490,7 +512,10 @@ function ModoGrade({
           Numeração a confirmar
         </label>
         <div className="flex items-center gap-2">
-          <button type="button" className={BOTAO_PASSO} onClick={() => mudar({ pendentes: Math.max(0, estado.pendentes - 1) })} disabled={!estado.pendentes} aria-label="Menos uma pessoa pendente">
+          <button type="button" className={BOTAO_PASSO} onClick={() => {
+              mudar({ pendentes: Math.max(0, estado.pendentes - 1) })
+              if (estado.pendentes <= 1) requestAnimationFrame(() => document.getElementById('pendentes')?.focus())
+            }} disabled={!estado.pendentes} aria-label="Menos uma pessoa pendente">
             −
           </button>
           <input
@@ -590,7 +615,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
           <label htmlFor="p-nome" className="block font-display text-sm font-bold">
             Nome <span className="font-normal text-ink-3">(opcional)</span>
           </label>
-          <input id="p-nome" ref={nomeRef} value={nome} onChange={(e) => setNome(e.target.value.slice(0, 60))} autoComplete="off" className={`${CAMPO_TXT} mt-1`} />
+          <input id="p-nome" ref={nomeRef} value={nome} onChange={(e) => setNome(cortar(e.target.value, 60))} autoComplete="off" className={`${CAMPO_TXT} mt-1`} />
         </div>
         <div>
           <label htmlFor="p-numero" className="block font-display text-sm font-bold">
@@ -721,7 +746,16 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
                 {p.grupo && <span className="text-sm text-ink-2">{p.grupo}</span>}
                 <button
                   type="button"
-                  onClick={() => mudar({ pessoas: estado.pessoas.filter((x) => x.id !== p.id) })}
+                  data-remover
+                  onClick={() => {
+                    mudar({ pessoas: estado.pessoas.filter((x) => x.id !== p.id) })
+                    // O botão sumia com a linha e o foco caía no <body> (QA de 03/12):
+                    // vai para o Remover seguinte, o anterior ou o campo do nome.
+                    requestAnimationFrame(() => {
+                      const bs = document.querySelectorAll<HTMLElement>('[data-remover]')
+                      ;(bs[i] ?? bs[i - 1] ?? document.getElementById('p-nome'))?.focus()
+                    })
+                  }}
                   className="inline-flex min-h-11 items-center px-2 text-sm underline underline-offset-4 hover:text-tower-red"
                   aria-label={`Remover ${p.nome || `pessoa ${i + 1}`}`}
                 >
@@ -1236,7 +1270,10 @@ function ResultadoGrade({
       </ul>
 
       {/* Computador: tabela. */}
-      <table className="mt-6 hidden w-full border-collapse text-left md:table">
+      {/* Contêiner próprio de rolagem: com texto a 200% ou números enormes a
+          tabela estourava a página (QA de 03/12). */}
+      <div className="mt-6 hidden overflow-x-auto md:block" role="region" aria-label="Grade de calçados por numeração" tabIndex={0}>
+      <table className="w-full border-collapse text-left">
         <caption className="sr-only">Grade de calçados por numeração</caption>
         <thead>
           <tr className="border-b-2 border-ink font-display text-sm">
@@ -1271,6 +1308,7 @@ function ResultadoGrade({
           </tr>
         </tbody>
       </table>
+      </div>
 
       {r.ranking.length > 1 && (
         <p className="mt-4 text-[0.95rem]">

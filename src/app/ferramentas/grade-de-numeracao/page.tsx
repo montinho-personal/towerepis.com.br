@@ -135,7 +135,10 @@ export default function GradeDeNumeracao() {
             Um par por pessoa e 5% de reserva. {exemplo.reservaDescricao} É a conta que a
             calculadora faz:
           </p>
-          <div className="mt-6 max-w-xl overflow-x-auto">
+          {/* Em menos de 360px a coluna "Pedido", que é a resposta, ficava cortada
+              sem nada indicar que dava para rolar (QA de 03/12). */}
+          <p className="mt-4 text-sm text-ink-3 min-[360px]:hidden">Arraste a tabela para o lado para ver o pedido.</p>
+          <div className="mt-6 max-w-xl overflow-x-auto" role="region" aria-label="Grade de exemplo para 50 pessoas" tabIndex={0}>
             <table className="w-full border-collapse text-left text-[0.95rem] tabular-nums">
               <caption className="sr-only">Grade de exemplo para 50 pessoas com 5% de reserva</caption>
               <thead>
