@@ -350,6 +350,11 @@ export function calcular(r: Respostas): Resultado {
   } else {
     biqueira = { nome: 'Depende da resposta sobre impacto', frase: 'Confirmada a categoria, a biqueira se decide em seguida.' }
   }
+  // Impacto "não sei" em atividade de segurança: o cartão dizia "Aço ou
+  // composite" como se estivesse decidido, enquanto a família dizia "a
+  // confirmar" (QA de 03/12).
+  if (r.impacto === 'nao-sei' && biqueira.nome !== 'A confirmar' && !biqueira.nome.startsWith('Sem') && !biqueira.nome.startsWith('Depende'))
+    biqueira = { ...biqueira, nome: `${biqueira.nome}, se houver impacto` }
 
   /* ---- perfuração: requisito à parte */
   if (r.perfuracao === 'sim') {
@@ -363,7 +368,9 @@ export function calcular(r: Respostas): Resultado {
 
   /* ---- solado */
   let solado: Item
-  if (temOleo && molhado) {
+  // Pé dentro de líquido também é piso molhado: com óleo, ficava só "óleo" e
+  // a água sumia do solado (QA de 03/12, 48 percursos).
+  if (temOleo && (molhado || r.piso === 'submerso')) {
     solado = {
       nome: 'Resistência ao escorregamento para água e óleo',
       frase: 'Piso com água e gordura juntas é a pior combinação de aderência. O desempenho do solado é ensaiado por contaminante, e é esse ensaio que interessa.',
@@ -387,7 +394,7 @@ export function calcular(r: Respostas): Resultado {
       frase: 'Sem líquido no chão, a aderência padrão costuma atender, e o que decide passa a ser amortecimento e peso.',
     }
   }
-  if (inc.has('escorregar') && !molhado && !temOleo) {
+  if (inc.has('escorregar') && !molhado && r.piso !== 'submerso' && !temOleo) {
     solado = {
       nome: 'Resistência ao escorregamento a conferir',
       frase: 'Você marcou escorregar como incômodo, mas informou piso seco. Vale observar o que há no chão antes de trocar o calçado: às vezes é o piso, às vezes é o par gasto.',
@@ -422,9 +429,17 @@ export function calcular(r: Respostas): Resultado {
   let agua: Item
   if (r.piso === 'submerso') {
     agua = { nome: 'Impermeável', frase: 'Barreira total. Não é resistência a respingo: é o pé dentro de líquido sem que ele entre.' }
-  } else if (r.piso === 'sempre' || inc.has('molhar')) {
+  } else if (r.piso === 'sempre') {
     agua = { nome: 'Impermeável ou resistente à água', frase: 'Piso molhado o tempo todo pede barreira contra líquido que vem de fora. Impermeável não é licença para lavar por dentro.' }
     if (inc.has('molhar')) porque.push('Molhar o pé está entre os seus incômodos, e isso sobe a prioridade da barreira contra água.')
+  } else if (inc.has('molhar')) {
+    // Com piso seco ou molhado às vezes, a frase falava em "piso molhado o
+    // tempo todo" e contradizia a resposta da pessoa (QA de 03/12).
+    agua = {
+      nome: 'Resistente à água',
+      frase: 'Você marcou molhar o pé, mas o piso não fica molhado o tempo todo. Vale cabedal que não absorva e descobrir de onde vem a água: respingo, lavagem do piso ou chuva no caminho.',
+    }
+    porque.push('Molhar o pé está entre os seus incômodos, e isso sobe a prioridade da barreira contra água.')
   } else if (r.piso === 'as-vezes') {
     agua = { nome: 'Resistente à água', frase: 'Respingo ocasional pede cabedal que não absorva. Impermeabilidade total costuma custar respirabilidade sem necessidade.' }
   } else {
@@ -452,6 +467,13 @@ export function calcular(r: Respostas): Resultado {
     alertas.push(
       'Atividade com eletricidade tem norma própria e a especificação vem do responsável técnico da empresa. O que esta orientação faz é lembrar que a escolha muda; ela não substitui essa especificação.',
     )
+    // O próprio site diz que o calçado isolante é ensaiado em ambiente seco
+    // (NBR 16603, artigo da botina isolante); o resultado não lembrava isso
+    // quando a pessoa também respondia piso molhado (QA de 03/12).
+    if (molhado || r.piso === 'submerso')
+      alertas.push(
+        'Calçado isolante elétrico é ensaiado em ambiente seco. Piso molhado, poça e pé dentro de líquido ficam fora dessa condição, e isso precisa entrar na especificação do responsável técnico.',
+      )
     leituras.push({ href: '/conhecimento/epi-para-eletricista-o-que-muda/', rotulo: 'EPI para eletricista: o que muda' })
   } else if (r.eletricidade === 'nao-sei') {
     confirmar.push('Se há trabalho próximo a eletricidade, porque isso muda a especificação do calçado e vem do responsável técnico.')

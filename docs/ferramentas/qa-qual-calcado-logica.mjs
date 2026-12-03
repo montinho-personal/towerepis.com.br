@@ -52,6 +52,12 @@ for (const calor of ['sim', 'nao']) for (const incomodos of INCS) {
   if (piso === 'seco' && !incomodos.includes('molhar') && s.agua.nome !== 'Não prioritário') v('piso seco com água prioritária', ex)
   if (oleo !== 'nao' && !/óleo/i.test(s.solado.nome) && !incomodos.includes('escorregar')) v('óleo sem solado para óleo', ex)
   if (s.formato.nome === 'Sapato fechado' && perfuracao === 'sim') v('sapato com perfuração', ex)
+  // QA de 03/12/2026
+  if ((piso === 'submerso' || piso === 'sempre' || piso === 'as-vezes') && oleo !== 'nao' && !incomodos.includes('escorregar') && !/água e óleo/.test(s.solado.nome)) v('líquido + óleo sem solado para água e óleo', ex)
+  if (piso !== 'seco' && /piso seco/.test(s.solado.frase)) v('solado diz piso seco com piso molhado', ex)
+  if (piso !== 'sempre' && /molhado o tempo todo pede/.test(s.agua.frase)) v('cartão Água fala em "o tempo todo" sem essa resposta', ex)
+  if (eletricidade === 'sim' && piso !== 'seco' && !s.alertas.some(a => /ambiente seco/.test(a))) v('eletricidade com piso molhado sem aviso do isolante', ex)
+  if (impacto === 'nao-sei' && /^(Aço|Composite)/.test(bq) && !/se houver impacto/.test(bq)) v('biqueira decidida com impacto não sei', ex)
   if (!s.porque.length && !s.insuficiente) v('resultado sem "por que"', ex)
   for (const a of ['porque', 'alertas', 'confirmar']) if (new Set(s[a]).size !== s[a].length) v(`frase duplicada em ${a}`, ex)
   const m = q.mensagemWhatsApp({ ...r, para: 'equipe', equipe: '300+', atividadeOutro: 'x'.repeat(80) }, s)
