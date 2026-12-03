@@ -1,0 +1,48 @@
+{
+ "data": "2026-12-03",
+ "quando-trocar-o-calcado-de-seguranca": {
+  "busca": "quando trocar a botina de segurança",
+  "autocompletar_de": "quando trocar botina",
+  "autocompletar": [],
+  "pessoas_tambem_perguntam": [
+   "Qual a importância da bota de segurança?",
+   "O que não é considerado EPI?",
+   "Qual a vida útil de um cinto de segurança?",
+   "Qual a validade da bota de segurança?"
+  ],
+  "outras_pesquisas": [],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Instagram · cliniseg",
+    "titulo": "Você sabia que o EPI não possui um prazo de troca único ou padrão? É comum acreditar ..."
+   },
+   {
+    "pos": 2,
+    "fonte": "Scribd",
+    "titulo": "Periodicidade de Troca de EPIs | PDF | Desperdício"
+   },
+   {
+    "pos": 3,
+    "fonte": "Instagram · titaferramentas",
+    "titulo": "Sua empresa sabe quando trocar uma peça. Mas sabe quando trocar um EPI? Na ..."
+   },
+   {
+    "pos": 4,
+    "fonte": "deltaplus-usa.com",
+    "titulo": "Afinal, quando utilizar o calçado de proteção? Confira! - Delta Plus"
+   },
+   {
+    "pos": 5,
+    "fonte": "Facebook · Neobetel - Tudo em EPIs",
+    "titulo": "Verificar as condições do calçado de proteção é muito importante | Neobetel - Tudo em EPIs"
+   },
+   {
+    "pos": 6,
+    "fonte": "LinkedIn · SafetyTrab EPI",
+    "titulo": "Quando trocar as luvas de segurança?"
+   }
+  ]
+ }
+}

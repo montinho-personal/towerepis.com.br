@@ -2661,8 +2661,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'O método que parte da ficha do produto químico, não do material da luva: concentração, tempo de contato, permeação e o que conferir no CA antes de comprar.',
     publicado: '2026-09-04',
-    atualizado: '2026-10-06',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-03',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Proteção',
     blocos: [
       {
@@ -2903,6 +2903,21 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'Luva verde ou preta é luva química?',
         resposta:
           'A cor não diz. A mesma cor existe em materiais diferentes, e luva de tecido com banho só na palma não é barreira química. O que identifica a luva para produto químico é o material e o uso aprovado que constam no Certificado de Aprovação.',
+      },
+      {
+        pergunta: 'Qual a diferença entre luva nitrílica e de neoprene?',
+        resposta:
+          'São borrachas sintéticas diferentes, e cada uma tem a sua tabela de resistência química: há produto que uma segura e a outra não, e nenhuma das duas é melhor para tudo. Qual serve para o seu caso sai da ficha do produto cruzada com a tabela do fabricante do modelo, e o uso aprovado tem de constar no Certificado de Aprovação.',
+      },
+      {
+        pergunta: 'Qual NR fala sobre luvas?',
+        resposta:
+          'A NR-6, que trata de todo EPI. No Anexo I ela lista os tipos de luva, cada um para um risco: contra agentes abrasivos, cortantes, choque elétrico, agentes térmicos, biológicos, químicos, vibração, umidade e radiação ionizante. Luva para produto químico é um tipo próprio, com Certificado de Aprovação para esse uso.',
+      },
+      {
+        pergunta: 'Qual luva usar no laboratório?',
+        resposta:
+          'Depende do reagente e do tempo de contato, pelo mesmo método: ficha do produto e tabela de resistência do fabricante. A luva descartável fina só vale para contato breve com o que o CA dela declara; manuseio de reagente concentrado ou contato prolongado pede luva química escolhida pelo produto.',
       },
       {
         pergunta: 'Posso reutilizar luva que já teve contato com produto químico?',

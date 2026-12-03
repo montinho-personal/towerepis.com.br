@@ -1,0 +1,58 @@
+{
+ "data": "2026-12-03",
+ "botina-escorrega-o-que-fazer-antes-de-trocar": {
+  "busca": "botina escorregando o que fazer",
+  "autocompletar_de": "botina escorregando",
+  "autocompletar": [],
+  "pessoas_tambem_perguntam": [
+   "Onde posso encontrar fita antiderrapante para calçados?",
+   "Como posso recuperar um tênis desbotado?",
+   "O que colocar embaixo do sapato para não escorregar?",
+   "O que colocar dentro do sapato para folgar?"
+  ],
+  "outras_pesquisas": [],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Instagram · patriciazottmann",
+    "titulo": "Sabe aquele calçado escorregadio? Vem comigo que tenho a solução in Novo Hamburgo"
+   },
+   {
+    "pos": 2,
+    "fonte": "Facebook · Clique 78",
+    "titulo": "Seu sapato é muito liso? Para você não escorregar mais e agitar quedas, cole um pedaço de fita crepe na sola. Você já conhecia esta dica? Conte pra gente nos comentários! #dicas #dicas"
+   },
+   {
+    "pos": 3,
+    "fonte": "Instagram · j.e.a.n.e.a.n.d.r.a.d.e",
+    "titulo": "Você já jogou um sapato fora por causa das pontas danificadas? Neste vídeo eu te mostro ..."
+   },
+   {
+    "pos": 4,
+    "fonte": "YouTube · shoemaking sergipana",
+    "titulo": "Video unavailable"
+   },
+   {
+    "pos": 5,
+    "fonte": "Notícias ao Minuto",
+    "titulo": "A sola dos seus sapatos escorrega? Use fita adesiva (sim, leu bem)"
+   },
+   {
+    "pos": 6,
+    "fonte": "YouTube · Sônia Maia: Fofocas ,Famosos e Dicas",
+    "titulo": "Tip of the day: How to tighten loose shoes"
+   },
+   {
+    "pos": 7,
+    "fonte": "YouTube · Alessandro Santana Oficial",
+    "titulo": "HOW TO FIX SKATE SHOES part 2 DETACHED SOLE"
+   },
+   {
+    "pos": 8,
+    "fonte": "Instagram · jessikagarces.oficial",
+    "titulo": "Truque simples para dar mais aderência ao solado do salto e ajudar a evitar escorregões! Mas atenção"
+   }
+  ]
+ }
+}
