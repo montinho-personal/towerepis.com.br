@@ -148,6 +148,18 @@ export function foraDaGrade(e: Estimativa) {
   return maior < GRADE_MIN || menor > GRADE_MAX
 }
 
+/**
+ * Resultado "entre dois" com só um deles fora da grade ("48 ou 49"). O aviso
+ * acima não dispara (um dos dois está na grade), e a pessoa não sabia que o
+ * outro não está — QA de 03/12. Devolve o número fora, ou null.
+ */
+export function metadeForaDaGrade(e: Estimativa): number | null {
+  if (e.tipo === 'unico' || foraDaGrade(e)) return null
+  if (e.de < GRADE_MIN) return e.de
+  if (e.ate > GRADE_MAX) return e.ate
+  return null
+}
+
 /** Tabela do modelo, quando existir e for de comprimento do pé. */
 export function numeroNoModelo(cm: number, t: TabelaDeModelo): number | null {
   const f = t.faixas.find((x) => cm >= x.minCm && cm <= x.maxCm)

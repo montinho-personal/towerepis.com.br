@@ -20,6 +20,7 @@ import {
   desserializar,
   estimar,
   foraDaGrade,
+  metadeForaDaGrade,
   formatarCm,
   GRADE_MAX,
   GRADE_MIN,
@@ -578,6 +579,14 @@ function Resultado({
         <p className="mt-4 border-l-4 border-tower-red bg-tower-red-soft px-4 py-3 text-[0.95rem]">
           Essa numeração fica fora da grade de {GRADE_MIN} a {GRADE_MAX} do orçamento do site. Vale
           perguntar se o modelo que você procura é fabricado nela.
+        </p>
+      )}
+
+      {metadeForaDaGrade(e) !== null && e.tipo !== 'unico' && (
+        <p className="mt-4 border-l-4 border-tower-red bg-tower-red-soft px-4 py-3 text-[0.95rem]">
+          O {metadeForaDaGrade(e)} fica fora da grade de {GRADE_MIN} a {GRADE_MAX} do orçamento do site.
+          Vale provar o {metadeForaDaGrade(e) === e.de ? e.ate : e.de} ou perguntar se o modelo é
+          fabricado no {metadeForaDaGrade(e)}.
         </p>
       )}
 

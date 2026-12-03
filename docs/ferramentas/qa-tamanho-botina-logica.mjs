@@ -135,7 +135,22 @@ const p = t.maiorPe(26.1, 26.5)
 if (!(p.maior === 26.5 && p.lado === 'direito' && p.diferenca === 0.4)) falha(`maiorPe(26,1; 26,5) = ${JSON.stringify(p)}`)
 if (t.maiorPe(26, 26).lado !== 'iguais') falha('maiorPe com pés iguais')
 
+/* metade fora da grade (QA de 03/12): "32 ou 33" e "48 ou 49" avisam o número fora;
+   todo resultado com os dois na grade, ou os dois fora, não avisa por aqui. */
+let metades = 0
+for (let mm = 180; mm <= 340; mm++) {
+  const e = t.estimar(mm / 10)
+  const m = t.metadeForaDaGrade(e)
+  if (e.tipo === 'unico') { if (m !== null) falha(`metade fora em número único: ${mm / 10}`); continue }
+  const fora = [e.de, e.ate].filter((n) => n < t.GRADE_MIN || n > t.GRADE_MAX)
+  const esperado = fora.length === 1 ? fora[0] : null
+  if (m !== esperado) falha(`metadeForaDaGrade(${mm / 10}) = ${m}, esperado ${esperado}`)
+  if (m !== null) metades++
+}
+if (metades === 0) falha('nenhuma medida caiu em "um número dentro e outro fora" — a verificação não testou nada')
+
 console.log(`# Lógica — calculadora de tamanho de botina\n`)
+console.log(`metade fora da grade: ${metades} medidas avisam o número fora`)
 console.log(`referência: ${t.REFERENCIA.nome}, passo ${t.REFERENCIA.passoMm} mm, verificada: ${t.REFERENCIA.verificada}`)
 console.log(`leitura: ${CASOS.length} entradas`)
 console.log(`medidas de 18,0 a 34,0 cm: ${unicos} com número único, ${faixas} com dois números`)
