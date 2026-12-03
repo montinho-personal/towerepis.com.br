@@ -416,6 +416,7 @@ export function FormularioCotacao() {
                 <button type="button" onClick={abrirWhatsApp} className="btn btn-zap">
                   <IconeWhatsApp />
                   Enviar pelo WhatsApp
+                  <span className="sr-only"> (abre em nova aba)</span>
                 </button>
               )}
               <button type="button" onClick={copiar} className="btn btn-ghost">
@@ -438,6 +439,7 @@ export function FormularioCotacao() {
                 >
                   <IconeWhatsApp />
                   Abrir o WhatsApp para colar
+                  <span className="sr-only"> (abre em nova aba)</span>
                 </a>
               )}
             </div>

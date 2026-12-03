@@ -52,7 +52,9 @@ export default function Cotacao() {
       />
 
       <Secao className="wrap pt-0">
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+        {/* grid-cols-1 + min-w-0: com texto a 200% em 320px a coluna crescia até a
+            palavra mais longa do aside e os campos passavam da tela (QA de 03/12). */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16 [&>*]:min-w-0">
           <div>
             <h2 className="eyebrow eyebrow-red">O que você precisa</h2>
             <div className="mt-6">
@@ -60,7 +62,7 @@ export default function Cotacao() {
             </div>
           </div>
 
-          <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          <aside className="space-y-6 [overflow-wrap:anywhere] lg:sticky lg:top-24 lg:self-start">
             <div className="border border-ink bg-paper-2 p-6">
               <p className="eyebrow">Por que a grade de numeração</p>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-2">
