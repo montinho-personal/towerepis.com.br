@@ -264,7 +264,10 @@ export function calcular(e: Estado): Resultado {
   } else if (e.reserva.tipo === 'numeracao') {
     for (const n of NUMEROS) {
       const q = e.reserva.porNumero[String(n)] ?? 0
-      if (q > 0) reservaPorNumero.set(n, q)
+      // Só números que a equipe usa: a lista de reserva mostra só esses, e um
+      // número que perdeu todas as pessoas ficava com reserva escondida e sem
+      // como editar, somando no pedido (QA de 03/12).
+      if (q > 0 && c.porNumero.has(n)) reservaPorNumero.set(n, q)
     }
     const total = [...reservaPorNumero.values()].reduce((a, b) => a + b, 0)
     reservaDescricao = total ? `Você definiu a reserva número a número: ${total} ${total === 1 ? 'par' : 'pares'}.` : 'Reserva por numeração sem nenhum par definido.'
@@ -364,6 +367,41 @@ export type Importacao = {
 }
 
 const PENDENTE = /^(\?+|-+|pendente|n[aã]o sei|a confirmar|sem n[uú]mero|s\/n)$/i
+/**
+ * Corta por caractere, não por unidade de UTF-16. `slice` partia um emoji ao
+ * meio, e o `encodeURIComponent` da mensagem derrubava a página inteira (QA de
+ * 03/12, o mesmo defeito que a rodada 2 achou no "Qual calçado").
+ */
+export const cortar = (s: string, n: number) => Array.from(s).slice(0, n).join('')
+
+/** Papel de uma coluna pelo título do cabeçalho. */
+function papelDaColuna(t: string): 'nome' | 'numero' | 'grupo' | null {
+  if (/^(nome|colaborador|funcion[aá]rio)$/i.test(t)) return 'nome'
+  if (/^(n[uú]mero|numera[cç][aã]o|tamanho|cal[cç]ado|n[ºo°]\.?)$/i.test(t)) return 'numero'
+  if (/^(setor|grupo)$/i.test(t)) return 'grupo'
+  return null
+}
+
+/** Separa as colunas respeitando campo entre aspas ("Silva, João"). */
+function colunas(linha: string): string[] {
+  if (!linha.includes('"')) {
+    return linha.split(/\s*[;,\t|]\s*|\s+[—–-]\s+/).map((p) => p.trim())
+  }
+  const out: string[] = []
+  let atual = ''
+  let aspas = false
+  for (let k = 0; k < linha.length; k++) {
+    const ch = linha[k]
+    if (ch === '"') {
+      if (aspas && linha[k + 1] === '"') { atual += '"'; k++ } else aspas = !aspas
+    } else if (!aspas && /[;,\t|]/.test(ch)) {
+      out.push(atual.trim()); atual = ''
+    } else atual += ch
+  }
+  out.push(atual.trim())
+  return out
+}
+
 const CABECALHO = /^(nome|colaborador|funcion[aá]rio|matr[ií]cula|n[uú]mero|numera[cç][aã]o|tamanho|setor|grupo|cal[cç]ado|n[ºo°]\.?)$/i
 
 let seq = 0
@@ -387,14 +425,17 @@ export function interpretarLista(texto: string): Importacao {
   const pessoas: Pessoa[] = []
   const ignoradas: Importacao['ignoradas'] = []
   let cabecalhos = 0
-  const linhas = texto.replace(/^﻿/, '').split(/\r?\n/)
+  // Ordem das colunas declarada no cabeçalho, quando houver. Sem ela,
+  // "numeração;setor;nome" punha o nome como setor, e o setor vai para a
+  // mensagem e fica salvo (QA de 03/12).
+  let ordem: ('nome' | 'numero' | 'grupo' | null)[] | null = null
+  // Só CR (Mac antigo) virava uma linha só, e a primeira pessoa sumia.
+  const linhas = texto.replace(/^﻿/, '').split(/\r\n|\r|\n/)
   linhas.forEach((bruta, i) => {
     const linha = bruta.trim()
     if (!linha) return
-    let partes = linha
-      .split(/\s*[;,\t|]\s*|\s+[—–-]\s+/)
-      .map((p) => p.trim().replace(/^"(.*)"$/, '$1').trim())
-      .filter(Boolean)
+    const brutas = colunas(linha)
+    let partes = brutas.filter(Boolean)
     // Sem separador ("Carlos 40 Expedição"): as palavras viram colunas, e a
     // numeração separa o nome, antes, do grupo, depois.
     if (partes.length === 1) {
@@ -408,11 +449,13 @@ export function interpretarLista(texto: string): Importacao {
     // sem aviso. Numeração com decimal fica de fora, para a pessoa conferir.
     const decimal = linha.match(/(?:^|[^\d])(\d{2}[,.]\d)(?!\d)/)
     if (decimal) {
-      ignoradas.push({ linha: i + 1, texto: linha.slice(0, 60), motivo: `numeração com decimal (${decimal[1]}): use o número inteiro` })
+      ignoradas.push({ linha: i + 1, texto: cortar(linha, 60), motivo: `numeração com decimal (${decimal[1]}): use o número inteiro` })
       return
     }
     if (partes.every((p) => CABECALHO.test(p))) {
       cabecalhos++
+      const papeis = brutas.map(papelDaColuna)
+      if (papeis.includes('numero')) ordem = papeis
       return
     }
     const idx = partes.findIndex((p) => /^\d{2}$/.test(p) && NUMEROS.includes(Number(p)))
@@ -421,7 +464,7 @@ export function interpretarLista(texto: string): Importacao {
       const numeroFora = partes.find((p) => /^\d{1,2}$/.test(p))
       ignoradas.push({
         linha: i + 1,
-        texto: linha.slice(0, 60),
+        texto: cortar(linha, 60),
         motivo: numeroFora
           ? `numeração ${numeroFora} fora da faixa de ${NUMERO_MIN} a ${NUMERO_MAX}`
           : 'sem numeração reconhecida',
@@ -430,7 +473,7 @@ export function interpretarLista(texto: string): Importacao {
     }
     const validos = partes.filter((p) => /^\d{2}$/.test(p) && NUMEROS.includes(Number(p)))
     if (validos.length > 1) {
-      ignoradas.push({ linha: i + 1, texto: linha.slice(0, 60), motivo: `mais de uma numeração (${validos.join(' e ')}): deixe só uma` })
+      ignoradas.push({ linha: i + 1, texto: cortar(linha, 60), motivo: `mais de uma numeração (${validos.join(' e ')}): deixe só uma` })
       return
     }
     const pos = idx !== -1 ? idx : idxPend
@@ -440,12 +483,25 @@ export function interpretarLista(texto: string): Importacao {
     // depois da numeração. Antes, "40, Xavier Quintino" punha o nome como
     // setor, e o setor vai para a mensagem e fica salvo (QA 26/11/2026).
     // Na dúvida, o texto vira nome, que nunca sai do navegador.
-    const nome = antes.length ? antes.join(' ') : depois.shift()
+    let nome: string | undefined
+    let grupo: string | undefined
+    if (ordem && brutas.length === ordem.length) {
+      // Com cabeçalho, cada coluna é o que o título diz.
+      nome = brutas.filter((_, k) => ordem![k] === 'nome').join(' ').trim() || undefined
+      grupo = brutas.find((_, k) => ordem![k] === 'grupo') || undefined
+    } else if (!antes.length && depois.length >= 2) {
+      // Número primeiro e dois textos depois, sem cabeçalho: não dá para saber
+      // qual é o nome e qual é o setor. Tudo vira nome, que nunca sai daqui.
+      nome = depois.join(' ')
+    } else {
+      nome = antes.length ? antes.join(' ') : depois.shift()
+      grupo = depois[0]
+    }
     pessoas.push({
       id: novoId(),
-      nome: nome?.slice(0, 60) || undefined,
+      nome: nome ? cortar(nome, 60) : undefined,
       numero: idx !== -1 ? Number(partes[idx]) : null,
-      grupo: depois[0]?.slice(0, 40) || undefined,
+      grupo: grupo ? cortar(grupo, 40) : undefined,
     })
   })
   return { pessoas, ignoradas, cabecalhos }
@@ -494,7 +550,7 @@ export function mensagemWhatsApp(r: Resultado, e: Estado, limite = 1400): string
   ]
   if (r.pendentes) topo.push(`Numeração pendente: ${r.pendentes} ${r.pendentes === 1 ? 'pessoa' : 'pessoas'} (fora do total)`)
   const modelo = e.modelo?.sabe === 'sim' ? e.modelo.nome?.trim() : undefined
-  if (modelo) topo.push(`Modelo: ${modelo.slice(0, 80)}`)
+  if (modelo) topo.push(`Modelo: ${cortar(modelo, 80)}`)
   else if (e.calcado && e.calcado in NOME_FAMILIA) topo.push(`Tipo de calçado: ${NOME_FAMILIA[e.calcado as FamiliaOrigem]} (resultado do teste do site)`)
   else if (e.modelo?.sabe === 'nao' || e.modelo?.sabe === 'avaliando') topo.push('Ainda estou definindo o modelo.')
 
@@ -506,7 +562,7 @@ export function mensagemWhatsApp(r: Resultado, e: Estado, limite = 1400): string
     const porGrupo = ['', 'Por setor (sem reserva):']
     for (const g of r.grupos) {
       const itens = g.linhas.map((x) => `${x.numero}×${x.pares}`).join(', ')
-      porGrupo.push(`${g.nome.slice(0, 40)}: ${itens || '—'}${g.pendentes ? ` (+${g.pendentes} pendente${g.pendentes === 1 ? '' : 's'})` : ''}`)
+      porGrupo.push(`${cortar(g.nome, 40)}: ${itens || '—'}${g.pendentes ? ` (+${g.pendentes} pendente${g.pendentes === 1 ? '' : 's'})` : ''}`)
     }
     const completa = [...base, ...porGrupo, ...fim].join('\n')
     if (completa.length <= limite) return completa
@@ -540,7 +596,7 @@ export function lerSalvo(bruto: string | null): Estado | null {
       ? d.pessoas.slice(0, 5000).map((p: { numero?: unknown; grupo?: unknown }) => ({
           id: novoId(),
           numero: NUMEROS.includes(p?.numero as number) ? (p.numero as number) : null,
-          grupo: typeof p?.grupo === 'string' ? p.grupo.slice(0, 40) : undefined,
+          grupo: typeof p?.grupo === 'string' ? cortar(p.grupo, 40) : undefined,
         }))
       : []
     let reserva: Reserva = { tipo: 'nenhuma' }
@@ -563,7 +619,7 @@ export function lerSalvo(bruto: string | null): Estado | null {
       equipeInformada: inteiro(d.equipeInformada, 100000) || undefined,
       paresPorPessoa: Math.max(1, inteiro(d.paresPorPessoa, PARES_POR_PESSOA_MAX)),
       reserva,
-      modelo: sabe ? { sabe, nome: typeof d.modelo.nome === 'string' ? d.modelo.nome.slice(0, 80) : undefined } : undefined,
+      modelo: sabe ? { sabe, nome: typeof d.modelo.nome === 'string' ? cortar(d.modelo.nome, 80) : undefined } : undefined,
       calcado: typeof d.calcado === 'string' && d.calcado in NOME_FAMILIA ? d.calcado : undefined,
     }
   } catch {

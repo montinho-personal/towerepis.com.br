@@ -167,8 +167,8 @@ if (!/fora da faixa/.test(imp.ignoradas[0]?.motivo ?? '')) f('importação: moti
 {
   const r = g.interpretarLista(['40, Xavier Quintino', '41; Yara Wanderley', '38 Zuleica Baptista', '42, Wilson Teixeira, Expedição', 'Paulo ?', 'Joana; 39,5', 'Ivo; 40; 41'].join('\n'))
   eq(r.pessoas.map((p) => [p.nome ?? '', p.numero, p.grupo ?? '']), [
-    ['Xavier Quintino', 40, ''], ['Yara Wanderley', 41, ''], ['Zuleica Baptista', 38, ''], ['Wilson Teixeira', 42, 'Expedição'], ['Paulo', null, ''],
-  ], 'importação: número antes do nome vira nome, não setor')
+    ['Xavier Quintino', 40, ''], ['Yara Wanderley', 41, ''], ['Zuleica Baptista', 38, ''], ['Wilson Teixeira Expedição', 42, ''], ['Paulo', null, ''],
+  ], 'importação: número antes do nome vira nome, não setor (sem cabeçalho, dois textos depois do número viram nome: QA 03/12)')
   eq(r.ignoradas.map((x) => x.linha), [6, 7], 'importação: decimal e duas numerações ficam de fora')
   const e = estado({ modo: 'lista', pessoas: r.pessoas })
   const c = g.calcular(e)
@@ -178,6 +178,33 @@ if (!/fora da faixa/.test(imp.ignoradas[0]?.motivo ?? '')) f('importação: moti
   const m = estado({ contagem: { 40: 3 }, modelo: { sabe: 'nao', nome: 'Botina XYZ' } })
   const cm = g.calcular(m)
   if (g.mensagemWhatsApp(cm, m).includes('XYZ') || g.textoGrade(cm, m).includes('XYZ')) f('modelo digitado e depois "Não" continuou na mensagem')
+}
+
+/* ---- QA de 03/12/2026 ---- */
+{
+  // cabeçalho manda na ordem das colunas: o nome não vira setor
+  const h = g.interpretarLista(['numeração;setor;nome', '40;Produção;Xavier Quintino', '41;Logística;Ana Beatriz'].join('\n'))
+  eq(h.pessoas.map((p) => [p.nome ?? '', p.numero, p.grupo ?? '']), [['Xavier Quintino', 40, 'Produção'], ['Ana Beatriz', 41, 'Logística']], 'cabeçalho define a ordem das colunas')
+  const e = estado({ modo: 'lista', pessoas: h.pessoas })
+  const c = g.calcular(e)
+  for (const s of [g.mensagemWhatsApp(c, e), g.csvGrade(c), g.paraSalvar(e)]) if (/Xavier|Beatriz/.test(s)) f('nome da coluna "nome" vazou com cabeçalho numeração;setor;nome')
+  // sem cabeçalho, número primeiro e dois textos: tudo vira nome
+  const s = g.interpretarLista('40;Produção;Xavier')
+  if (s.pessoas[0]?.grupo) f(`sem cabeçalho, "40;Produção;Xavier" virou setor "${s.pessoas[0].grupo}"`)
+  // só CR
+  eq(g.interpretarLista('Xavier,40\rAna,41').pessoas.map((p) => p.numero), [40, 41], 'quebra de linha só com CR')
+  // campo entre aspas com vírgula
+  eq(g.interpretarLista('"Silva, João";40;Expedição').pessoas.map((p) => [p.nome, p.grupo]), [['Silva, João', 'Expedição']], 'campo entre aspas com vírgula')
+  // emoji cortado não derruba a mensagem
+  const emo = 'x'.repeat(79) + '😀'
+  const setor = 'y'.repeat(39) + '😀'
+  const pe = g.interpretarLista(`Ana;40;${setor}\nBia;41;Outro setor`).pessoas
+  const ee = estado({ modo: 'lista', pessoas: pe, modelo: { sabe: 'sim', nome: emo } })
+  try { encodeURIComponent(g.mensagemWhatsApp(g.calcular(ee), ee)) } catch (x) { f(`emoji cortado derruba a mensagem: ${x.message}`) }
+  if (g.cortar('ab😀', 3) !== 'ab😀') f('cortar não conta o emoji como um caractere')
+  // reserva por numeração em número sem ninguém não soma
+  const rn = g.calcular(estado({ contagem: { 41: 3, 42: 5 }, reserva: { tipo: 'numeracao', porNumero: { 40: 1, 41: 1 } } }))
+  if (rn.pedido !== 9 || rn.linhas.some((l) => l.numero === 40)) f(`reserva em número sem pessoas entrou no pedido: ${rn.pedido}`)
 }
 
 /* ---- auditoria de cálculo de 26/11/2026 ---- */

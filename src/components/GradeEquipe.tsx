@@ -25,6 +25,7 @@ import {
   interpretarLista,
   LIMITE_ALERTA_POR_NUMERO,
   LIMITE_POR_NUMERO,
+  cortar,
   lerQuantidade,
   lerSalvo,
   mensagemWhatsApp,
@@ -562,7 +563,13 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
       setImp({ pessoas: [], ignoradas: [{ linha: 0, texto: f.name, motivo: 'arquivo grande demais para uma lista de equipe' }], cabecalhos: 0 })
       return
     }
-    f.text().then(importar)
+    // Planilha salva pelo Excel em "CSV" costuma vir em Windows-1252, e os
+    // acentos chegavam quebrados ("Expedi��o") até a mensagem (QA de 03/12).
+    // Lê em UTF-8; se aparecer o caractere de substituição, lê de novo em 1252.
+    f.arrayBuffer().then((buf) => {
+      const utf8 = new TextDecoder('utf-8').decode(buf)
+      importar(utf8.includes('\uFFFD') ? new TextDecoder('windows-1252').decode(buf) : utf8)
+    })
     ev.target.value = ''
   }
 
@@ -603,7 +610,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
           <label htmlFor="p-grupo" className="block font-display text-sm font-bold">
             Setor ou grupo <span className="font-normal text-ink-3">(opcional)</span>
           </label>
-          <input id="p-grupo" list="grupos-sugeridos" value={grupo} onChange={(e) => setGrupo(e.target.value.slice(0, 40))} autoComplete="off" className={`${CAMPO_TXT} mt-1`} />
+          <input id="p-grupo" list="grupos-sugeridos" value={grupo} onChange={(e) => setGrupo(cortar(e.target.value, 40))} autoComplete="off" className={`${CAMPO_TXT} mt-1`} />
           <datalist id="grupos-sugeridos">
             {GRUPOS_SUGERIDOS.map((g) => (
               <option key={g} value={g} />
@@ -756,8 +763,10 @@ function EtapaPedido({
   // digitação (o mesmo com "50" e o chip de 5%). QA 26/11/2026.
   const [outroPares, setOutroPares] = useState(![1, 2].includes(ppp))
   const [textoPpp, setTextoPpp] = useState(String(ppp))
+  const pppInvalido = outroPares && !lerQuantidade(textoPpp, PARES_POR_PESSOA_MAX)
   const [outroPct, setOutroPct] = useState(res.tipo === 'percentual' && ![5, 10, 15].includes(res.pct))
   const [textoPct, setTextoPct] = useState(String(pct))
+  const pctInvalido = textoPct.trim() === '' || lerQuantidade(textoPct, RESERVA_PCT_MAX) === null
   const usados = resultado.linhas.filter((l) => l.pessoas > 0)
 
   function porNumero(n: string, v: number) {
@@ -824,8 +833,16 @@ function EtapaPedido({
                   if (q) mudar({ paresPorPessoa: q })
                 }}
                 onBlur={() => rastrearFerramenta('pares-por-pessoa', String(ppp), FERRAMENTA)}
-                className={CAMPO_NUM}
+                aria-invalid={pppInvalido || undefined}
+                aria-describedby={pppInvalido ? 'ppp-outro-msg' : undefined}
+                className={`${CAMPO_NUM} ${pppInvalido ? 'border-tower-red' : ''}`}
               />
+              {/* O campo mostrava "11" e a conta usava 1, sem aviso (QA de 03/12). */}
+              {pppInvalido && (
+                <span id="ppp-outro-msg" role="alert" className="basis-full text-sm font-semibold text-tower-red-deep">
+                  Use um número inteiro de 1 a {PARES_POR_PESSOA_MAX}. Valendo agora: {ppp}.
+                </span>
+              )}
             </>
           )}
         </div>
@@ -925,9 +942,18 @@ function EtapaPedido({
                       if (q !== null && e.target.value.trim() !== '') mudar({ reserva: { tipo: 'percentual', pct: q } })
                     }}
                     onBlur={() => rastrearFerramenta('reserva-percentual', String(pct), FERRAMENTA)}
-                    className={CAMPO_NUM}
+                    aria-invalid={pctInvalido || undefined}
+                    aria-describedby={pctInvalido ? 'pct-outro-msg' : undefined}
+                    className={`${CAMPO_NUM} ${pctInvalido ? 'border-tower-red' : ''}`}
                   />
                   <span className="font-display font-bold">%</span>
+                </span>
+              )}
+              {/* "60", "5,5" e "100" ficavam escritos e a conta seguia com outro
+                  percentual, sem aviso (QA de 03/12). */}
+              {outroPct && pctInvalido && (
+                <span id="pct-outro-msg" role="alert" className="basis-full text-sm font-semibold text-tower-red-deep">
+                  Use um número inteiro de 0 a {RESERVA_PCT_MAX}. Valendo agora: {pct}%.
                 </span>
               )}
             </div>
@@ -1010,7 +1036,7 @@ function EtapaPedido({
             <input
               id="modelo-nome"
               value={estado.modelo.nome ?? ''}
-              onChange={(e) => mudar({ modelo: { sabe: 'sim', nome: e.target.value.slice(0, 80) } })}
+              onChange={(e) => mudar({ modelo: { sabe: 'sim', nome: cortar(e.target.value, 80) } })}
               autoComplete="off"
               className={`${CAMPO_TXT} mt-1`}
             />
@@ -1111,6 +1137,7 @@ function ResultadoGrade({
 }) {
   const [feito, setFeito] = useState('')
   const mensagem = mensagemWhatsApp(r, estado)
+  const ultimoEnvio = useRef(0)
   const linkZap = linkWhatsApp('ferramenta-grade', mensagem.length > LIMITE_MENSAGEM ? undefined : mensagem)
   const maior = Math.max(1, ...r.linhas.map((l) => l.pedido))
   const grande = r.pessoas + r.pendentes > 30
@@ -1128,7 +1155,11 @@ function ResultadoGrade({
   }
   function csv() {
     rastrearCta('baixar-csv', CAMINHO)
-    baixar(`grade-de-calcados-${new Date().toISOString().slice(0, 10)}.csv`, csvGrade(r))
+    // Data local, não UTC: depois das 21h em Fortaleza o arquivo saía com o dia
+    // seguinte, diferente da impressão (QA de 03/12).
+    const d = new Date()
+    const hoje = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+    baixar(`grade-de-calcados-${hoje}.csv`, csvGrade(r))
     setFeito('Arquivo CSV baixado.')
   }
   function imprimir() {
@@ -1315,7 +1346,15 @@ function ResultadoGrade({
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-zap"
-            onClick={() =>
+            onClick={(ev) => {
+              // Duplo clique abria duas abas do WhatsApp (QA de 03/12); a barra e
+              // o orçamento já tinham esta guarda.
+              const agora = Date.now()
+              if (agora - ultimoEnvio.current < 1000) {
+                ev.preventDefault()
+                return
+              }
+              ultimoEnvio.current = agora
               rastrearWhatsApp({
                 contexto: 'ferramenta-grade',
                 pagina: CAMINHO,
@@ -1323,7 +1362,7 @@ function ResultadoGrade({
                 publico: 'b2b',
                 categoria: faixaEquipe(r.pessoas + r.pendentes),
               })
-            }
+            }}
           >
             <IconeWhatsApp />
             Enviar grade para a Tower
