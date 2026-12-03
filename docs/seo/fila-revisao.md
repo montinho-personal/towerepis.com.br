@@ -36,9 +36,9 @@ CA do EPI e NCM da botina (outubro e novembro de 2026).
 | 25 | `ficha-de-entrega-de-epi-o-que-precisa-constar` | 2026-10-05 | 2026-11-26 (33c4aa6) |
 | 26 | `luva-de-procedimento-nao-e-luva-de-limpeza` | 2026-10-05 | 2026-11-28 (5d48324) |
 | 27 | `mascara-descartavel-nao-protege-de-vapor-quimico` | 2026-10-05 | 2026-12-03 (42fc84d) |
-| 28 | `luva-para-produto-quimico-como-escolher` | 2026-10-06 | |
-| 29 | `quando-trocar-o-calcado-de-seguranca` | 2026-10-06 | |
-| 30 | `botina-escorrega-o-que-fazer-antes-de-trocar` | 2026-10-07 | |
+| 28 | `luva-para-produto-quimico-como-escolher` | 2026-10-06 | 2026-12-03 (4063438) |
+| 29 | `quando-trocar-o-calcado-de-seguranca` | 2026-10-06 | 2026-12-03 (sem mudança) |
+| 30 | `botina-escorrega-o-que-fazer-antes-de-trocar` | 2026-10-07 | 2026-12-03 (sem mudança) |
 | 31 | `ca-vencido-o-epi-pode-continuar-em-uso` | 2026-10-07 | |
 | 32 | `empresa-pode-descontar-epi-do-salario` | 2026-10-07 | |
 | 33 | `quantos-pares-por-ano-calcular-a-reposicao` | 2026-10-07 | |
