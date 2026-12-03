@@ -1792,8 +1792,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'Por que a máscara PFF não retém vapor químico, o que é preciso usar no lugar e como identificar se o respirador da sua equipe está correto.',
     publicado: '2026-09-03',
-    atualizado: '2026-10-05',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-03',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Proteção',
     blocos: [
       {
@@ -1837,7 +1837,7 @@ export const ARTIGOS: Artigo[] = [
           '<strong>Fumaça:</strong> é mistura. A parte de partícula a PFF2 retém; os gases da fumaça, como o monóxido de carbono, passam direto.',
           '<strong>Pintura:</strong> com tinta à base de solvente, não, porque o solvente evapora e vira vapor. A névoa da pistola é partícula, e por isso pintura costuma pedir filtro combinado, para os dois.',
           '<strong>Produto de limpeza:</strong> o cheiro que incomoda na diluição é vapor ou gás, e a PFF2 não segura nenhum dos dois.',
-          '<strong>PFF2 com carvão ativado:</strong> a camada de carvão reduz o incômodo do odor, mas a peça continua sendo para partícula, como explicado em <a href="/conhecimento/respirador-como-escolher-o-filtro/">como escolher o filtro do respirador</a>.',
+          '<strong>PFF2 com carvão ativado:</strong> a camada de carvão reduz o incômodo do odor, mas a peça continua sendo para partícula. Os modelos vendidos como PFF2 “para vapores orgânicos” são esse caso: aliviam o cheiro, não substituem o respirador com cartucho, como explicado em <a href="/conhecimento/respirador-como-escolher-o-filtro/">como escolher o filtro do respirador</a>.',
         ],
       },
       {
@@ -1871,7 +1871,7 @@ export const ARTIGOS: Artigo[] = [
       {
         tipo: 'p',
         texto:
-          'A máscara para produto químico é um respirador reutilizável com cartucho, e não uma peça descartável. Ela existe em dois formatos: a semifacial, que cobre nariz e boca, e a facial inteira, que cobre também os olhos e é a escolha quando o produto irrita a vista. O que protege é o cartucho, escolhido pela classe da substância: vapores orgânicos para solvente, tinta e cola; gases ácidos, que é a classe que os fabricantes indicam para cloro; amônia; entre outras.',
+          'A máscara para produto químico é um respirador reutilizável com cartucho, e não uma peça descartável. Ela existe em dois formatos: a semifacial, que cobre nariz e boca, e a facial inteira, que cobre também os olhos e é a escolha quando o produto irrita a vista. O que protege é o cartucho, escolhido pela classe da substância: vapores orgânicos para solvente, tinta, cola e combustível como a gasolina; gases ácidos, que é a classe que os fabricantes indicam para cloro; amônia; entre outras. Há cartuchos que juntam mais de uma classe, como vapores orgânicos e gases ácidos, para quem lida com os dois tipos de produto.',
       },
       {
         tipo: 'p',
@@ -1953,6 +1953,11 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'Quantas vezes posso usar a máscara PFF2?',
         resposta:
           'Não existe um número fixo. Ela é descartável e sai de uso quando fica suja, úmida, amassada, com elástico frouxo, quando passa a ficar difícil respirar por ela ou quando deixa de vedar no rosto, o que vier primeiro, respeitando a orientação do fabricante e do serviço onde é usada.',
+      },
+      {
+        pergunta: 'Quais são os tipos de máscara descartável?',
+        resposta:
+          'As de trabalho são as PFF, em três classes de eficiência (PFF1, PFF2 e PFF3), com ou sem válvula de expiração e com ou sem camada de carvão ativado contra odor. Todas são para partícula: poeira, névoa e fumo. Nenhuma delas é para vapor ou gás químico.',
       },
       {
         pergunta: 'Uma PFF3 resolve vapor químico?',

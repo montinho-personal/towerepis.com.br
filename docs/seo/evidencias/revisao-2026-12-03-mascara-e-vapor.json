@@ -1,0 +1,74 @@
+{
+ "data": "2026-12-03",
+ "mascara-descartavel-nao-protege-de-vapor-quimico": {
+  "busca": "máscara descartável protege contra vapor químico",
+  "autocompletar_de": "máscara para vapor",
+  "autocompletar": [
+   "máscara para vapores orgânicos",
+   "máscara para vapores orgânicos e gases ácidos",
+   "máscara para vapores orgânicos pff2",
+   "máscara para vapores orgânicos e gases ácidos 3m",
+   "mascara para vapores quimicos",
+   "mascara para vapores toxicos",
+   "máscara para vapores",
+   "mascara para vapores acidos",
+   "mascara para vapores organicos 3m",
+   "mascara para vapor de ozonio",
+   "mascara para vaporizador",
+   "mascara para vapores organicos com filtro",
+   "mascara para vapores de gasolina",
+   "mascara para vapores orgânicos",
+   "mascara para vapores organicos ca"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Onde posso encontrar máscaras de proteção respiratória para produtos químicos?",
+   "Qual máscara é mais eficaz contra a Covid?",
+   "Quais são os tipos de máscaras descartáveis?",
+   "O PFF2 serve para vapores orgânicos?"
+  ],
+  "outras_pesquisas": [],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "DirectIndustry",
+    "titulo": "Máscara de proteção descartável - Todos os fabricantes do setor industrial"
+   },
+   {
+    "pos": 2,
+    "fonte": "Mercado Livre",
+    "titulo": "Mascara Proteção Descartavel"
+   },
+   {
+    "pos": 3,
+    "fonte": "Mercado Livre",
+    "titulo": "Máscaras De Respiración Antiindustriales, Químicas Reutiliza"
+   },
+   {
+    "pos": 4,
+    "fonte": "Mercado Livre",
+    "titulo": "Máscara De Vapor Descartável, Pacote Com 3"
+   },
+   {
+    "pos": 5,
+    "fonte": "fivenews.cbnet.net.br",
+    "titulo": "http://fivenews.cbnet.net.br/máscaras%20de%20prote..."
+   },
+   {
+    "pos": 6,
+    "fonte": "Mercado Livre",
+    "titulo": "Máscara Facial Contra Poeira E Vapor [u]"
+   },
+   {
+    "pos": 7,
+    "fonte": "Mercado Livre",
+    "titulo": "Máscara Protetora, Filtro Químico Protetor, Máscara Antipo | Parcelamento sem juros"
+   },
+   {
+    "pos": 8,
+    "fonte": "Super EPI",
+    "titulo": "11"
+   }
+  ]
+ }
+}
