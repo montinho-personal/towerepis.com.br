@@ -3566,8 +3566,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'O que o vencimento do CA significa na compra, na prateleira e no par que já está no pé de alguém. Com a consulta oficial e o que fazer em cada situação.',
     publicado: '2026-09-04',
-    atualizado: '2026-10-07',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-03',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Normas',
     blocos: [
       {
@@ -3752,6 +3752,11 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'Um certificado vencido pode voltar a ficar válido?',
         resposta:
           'A situação de cada certificado é um dado do sistema oficial do Ministério do Trabalho e Emprego, e é lá que ela precisa ser conferida. Não na nota fiscal nem na memória de quem comprou. Consultar antes de concluir qualquer coisa evita tanto descartar equipamento bom quanto encomendar um modelo que já não pode ser fornecido.',
+      },
+      {
+        pergunta: 'Uniforme com CA vencido: o que vale?',
+        resposta:
+          'Uniforme comum, de identificação, não é EPI e não tem Certificado de Aprovação. Tem CA a vestimenta de proteção que o Anexo I da NR-6 lista contra um risco definido, como agentes térmicos, químicos ou umidade, e para essa vale a mesma regra deste texto: o que foi comprado com o CA válido segue a validade do fabricante e o estado da peça.',
       },
       {
         pergunta: 'O número do CA precisa aparecer no registro de entrega?',
