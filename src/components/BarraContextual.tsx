@@ -150,6 +150,19 @@ export function BarraContextual() {
     rastrearBarra('barra_exibida', { pagina: pathname, chamada: barra.chamada })
   }, [visivel, fechada, ctaNaTela, aguardandoBanner, barra, pathname])
 
+  // Com a barra na tela, o Tab rolava o elemento com foco até a borda de
+  // baixo, e a barra ficava por cima dele (QA de 04/12: até 14 paradas
+  // escondidas numa rota a 320px). A rolagem passa a reservar a altura dela.
+  const naTela = !!barra && visivel && !fechada && !ctaNaTela && !aguardandoBanner
+  useEffect(() => {
+    if (!naTela || !altura) return
+    const raiz = document.documentElement
+    raiz.style.scrollPaddingBottom = `${Math.ceil(altura)}px`
+    return () => {
+      raiz.style.scrollPaddingBottom = ''
+    }
+  }, [naTela, altura])
+
   if (!barra) return null
 
   const mostrando = visivel && !fechada && !ctaNaTela && !aguardandoBanner

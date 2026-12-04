@@ -86,6 +86,7 @@ export function Footer() {
                 className="text-paper underline underline-offset-4"
               >
                 {empresa.whatsapp.exibicao}
+                <span className="sr-only"> (abre em nova aba)</span>
               </a>
             </p>
             <p className="mt-1 text-[0.95rem] text-paper/70">
@@ -104,7 +105,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 [overflow-wrap:anywhere]">
             {COLUNAS.map((col) => (
               <div key={col.titulo}>
                 <h2 className="eyebrow text-paper/55">{col.titulo}</h2>

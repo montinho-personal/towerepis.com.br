@@ -59,6 +59,9 @@ export function WhatsAppCta({
     >
       <IconeWhatsApp />
       {children}
+      {/* O ícone é decorativo; quem usa leitor de tela não sabia que é WhatsApp
+          nem que abre nova aba quando o texto é "Falar com a Tower" (QA de 04/12). */}
+      <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
     </a>
   )
 }

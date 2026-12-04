@@ -93,19 +93,25 @@ export function Header() {
             rel="noopener noreferrer"
             className="shrink-0 transition-colors hover:text-white"
           >
-            <span className="hidden sm:inline">WhatsApp </span>{empresa.whatsapp.exibicao}
+            <span className="hidden sm:inline">WhatsApp </span>
+            {/* No celular a palavra some da tela e o link parecia ligação (QA de 04/12). */}
+            <span className="sr-only sm:hidden">WhatsApp </span>
+            {empresa.whatsapp.exibicao}
+            <span className="sr-only"> (abre em nova aba)</span>
           </a>
         </div>
       </div>
 
       {/* MASTHEAD */}
       <div
-        className={`wrap flex items-center justify-between gap-6 transition-[height] duration-200 ${
+        className={`wrap flex items-center justify-between gap-3 sm:gap-6 transition-[height] duration-200 ${
           rolou ? 'h-14 sm:h-16' : 'h-[4.5rem] sm:h-[5.5rem]'
         }`}
       >
-        <Link href="/" className="shrink-0" aria-label="Tower EPI's, página inicial">
-          <Logo prefixo="cabecalho" tom="vermelho" className={`w-auto transition-[height] duration-200 ${alturaMarca}`} />
+        {/* O logo podia encolher: com texto a 200% ele não cedia espaço e o
+            botão do menu saía da tela a 320px (QA de 04/12). */}
+        <Link href="/" className="min-w-0 shrink" aria-label="Tower EPI's, página inicial">
+          <Logo prefixo="cabecalho" tom="vermelho" className={`w-auto max-w-full transition-[height] duration-200 ${alturaMarca}`} />
         </Link>
 
         <nav aria-label="Principal" className="hidden flex-1 lg:block">
@@ -153,8 +159,11 @@ export function Header() {
         </div>
       </div>
 
+      {/* Menu mais alto que a tela (celular baixo, deitado, zoom): o cabeçalho
+          é sticky e o fim do menu só aparecia no fim da página (QA de 04/12).
+          Agora o menu rola por dentro. */}
       {aberto && (
-        <nav id="menu-mobile" aria-label="Principal, celular" className="border-t border-paper/25 lg:hidden">
+        <nav id="menu-mobile" aria-label="Principal, celular" className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain border-t border-paper/25 lg:hidden">
           <ul className="wrap divide-y divide-paper/15 py-1">
             {NAV.map((item) => (
               <li key={item.href}>
