@@ -241,9 +241,11 @@ export default function Privacidade() {
             também as <strong>opções de lista</strong> que você escolheu: as respostas de
             múltipla escolha, a numeração estimada, a faixa de tamanho da equipe, a
             categoria e o prazo do orçamento, e a frase da barra de atendimento.{' '}
-            <strong>Nada do que você digita vai junto</strong>: nome, empresa, telefone,
-            observação, medida do pé e nomes da equipe ficam fora, e o endereço da página é
-            enviado sem os parâmetros do link (onde a calculadora guarda a medida).
+            Dos campos de número vão só contagens que não identificam ninguém: o total de
+            pares, os pares por pessoa e o percentual de reserva. <strong>Nada do que
+            identifica você vai junto</strong>: nome, empresa, telefone, observação, medida do
+            pé e nomes da equipe ficam fora, e o endereço da página é enviado sem os
+            parâmetros do link (onde a calculadora guarda a medida).
           </p>
           <p>
             A tabela completa, com nome, duração e finalidade de cada cookie, está na{' '}
@@ -414,7 +416,7 @@ export default function Privacidade() {
           </p>
 
           <p className="text-sm text-ink-3">
-            Última atualização: novembro de 2026. Veja também a{' '}
+            Última atualização: dezembro de 2026. Veja também a{' '}
             <Link href="/politica-de-cookies/">política de cookies</Link> e os{' '}
             <Link href="/termos-de-uso/">termos de uso</Link>.
           </p>

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { apagarCookiesDoGa } from '@/components/ControleConsentimento'
 import {
   GA_ID,
   MEDICAO_CONFIGURADA,
@@ -90,8 +91,13 @@ export function Medicao() {
   }, [estado])
 
   // Visualização de página, inclusive nas trocas de rota do lado do cliente.
+  // Um page_view por página: aceitar de novo na mesma página mandava outro
+  // (QA de 04/12).
+  const ultimaVista = useRef<string | null>(null)
   useEffect(() => {
     if (estado !== 'aceito' || !carregado.current) return
+    if (ultimaVista.current === pathname) return
+    ultimaVista.current = pathname
     const local = enderecoSemParametros()
     window.gtag?.('set', { page_location: local, page_referrer: referenciadorSemParametros() })
     window.gtag?.('event', 'page_view', {
@@ -106,6 +112,18 @@ export function Medicao() {
   const [aviso, setAviso] = useState('')
   const responder = useCallback((novo: Estado) => {
     gravarConsentimento(novo)
+    // Recusar no banner também apaga _ga que tenha sobrado de um aceite
+    // anterior (versão nova da pergunta, armazenamento limpo à mão). Antes,
+    // só os botões da política faziam isso (QA de 04/12).
+    if (novo === 'recusado') apagarCookiesDoGa()
+    // Duplo toque: o banner some no primeiro e o segundo caía no que estava
+    // atrás — numa rota abria o WhatsApp, noutra avançava a calculadora (QA de
+    // 04/12). A página ignora toques por 450ms depois da resposta.
+    const raiz = document.documentElement
+    raiz.style.pointerEvents = 'none'
+    window.setTimeout(() => {
+      raiz.style.pointerEvents = ''
+    }, 450)
     setAviso(
       novo === 'aceito'
         ? 'Resposta registrada: medição aceita. Dá para mudar na política de cookies.'

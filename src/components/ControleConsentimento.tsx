@@ -112,7 +112,7 @@ export function ControleConsentimento() {
  * componente de front-end não tem como alcançar o que está do lado do Google,
  * e prometer que tem seria a mentira mais fácil de escrever aqui.
  */
-function apagarCookiesDoGa() {
+export function apagarCookiesDoGa() {
   if (typeof document === 'undefined') return
   const dominios = [location.hostname, `.${location.hostname}`]
   const partes = location.hostname.split('.')
