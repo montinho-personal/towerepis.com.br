@@ -1,3 +1,4 @@
+import { destinoDaRota } from '@/lib/contexto-rota'
 import Link from 'next/link'
 import { Trilha, CabecalhoPagina, EmUmaFrase, Secao } from '@/components/Blocos'
 import { FechamentoCta } from '@/components/WhatsAppCta'
@@ -159,6 +160,7 @@ export default function Ferramentas() {
 
       <FechamentoCta
         contexto="ferramenta"
+        mensagem={destinoDaRota('/ferramentas/').mensagem}
         secao="ferramentas-fechamento"
         titulo="Prefere perguntar direto?"
         texto="Conte o que a equipe faz e como é o ambiente. A gente responde com a categoria certa, e um dos dois sócios é técnico de segurança do trabalho."

@@ -30,7 +30,12 @@ const MAPA: Record<string, Destino> = {
   '/empresas/como-atendemos/': { contexto: 'empresas' },
   '/orcamento/': { contexto: 'orcamento' },
   '/encontrar-epi/': { contexto: 'ferramenta' },
-  '/ferramentas/': { contexto: 'ferramenta' },
+  // Quem chega aqui ainda não usou ferramenta: o botão é "Prefere perguntar
+  // direto?", e a mensagem dizia "Usei a ferramenta de orientação" (QA de 04/12).
+  '/ferramentas/': {
+    contexto: 'ferramenta',
+    mensagem: 'Olá! Vim pelo site da Tower. Gostaria de ajuda para escolher o EPI certo para a minha equipe.',
+  },
   '/ferramentas/qual-calcado-usar/': { contexto: 'ferramenta-calcado' },
   '/ferramentas/tamanho-de-botina/': { contexto: 'ferramenta-tamanho' },
   '/ferramentas/grade-de-numeracao/': { contexto: 'ferramenta-grade' },
