@@ -103,7 +103,7 @@ export default function HubProfissoes() {
       <Ponte
         href="/encontrar-epi/"
         rotulo="Não achou a sua atividade?"
-        texto="Quatro perguntas sobre a sua rotina, e no fim você vê o que costuma merecer atenção no seu caso."
+        texto="Três perguntas sobre a sua rotina, e no fim você vê o que costuma merecer atenção no seu caso."
       />
 
       <Secao className="wrap" ritmo="normal">

@@ -94,6 +94,9 @@ referência não é o do pai, é o do ponto fora da caixa (um cartão claro numa
 grade escura mostra o contorno sobre o vizinho claro); a rolagem suave do site
 deixa o elemento fora do lugar na hora da medição (o teste desliga); e
 elemento em barra fixa não pode ser rolado nem medido durante a transição.
+Desde 04/12 o teste também desliga as transições na página: cartão com
+`transition-colors` anima a cor do contorno por 150ms, e a medida logo depois
+do Tab pegava a cor intermediária (falso "1:1" no cartão de /ferramentas/).
 
 ## Barra contextual
 

@@ -33,7 +33,10 @@ for (const rota of rotas) {
   await p.goto(BASE + rota, { waitUntil: 'load' })
   // Sem rolagem suave: o foco rola a página, e a medição precisa do elemento
   // já no lugar, senão o ponto medido cai em outra coisa.
-  await p.addStyleTag({ content: 'html{scroll-behavior:auto!important}' })
+  // Sem transição: elemento com `transition-colors` anima a cor do contorno
+  // por 150ms (de currentColor até a cor final), e a medição logo depois do
+  // Tab pegava a cor do meio do caminho (falso 1:1 em /ferramentas/, QA de 04/12).
+  await p.addStyleTag({ content: 'html{scroll-behavior:auto!important} *,*::before,*::after{transition:none!important}' })
   await p.evaluate(() => document.body.focus())
   const vistos = new Set()
   for (let i = 0; i < 120; i++) {

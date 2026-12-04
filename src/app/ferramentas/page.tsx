@@ -58,7 +58,7 @@ const FERRAMENTAS = [
     rotulo: 'Escolha de EPI',
     nome: 'Qual EPI a minha atividade pede?',
     texto:
-      'Quatro perguntas sobre a rotina, e as categorias de proteção que costumam merecer atenção nesse perfil: mãos, respiração, audição, olhos ou pés.',
+      'Três perguntas sobre a rotina, e as categorias de proteção que costumam merecer atenção nesse perfil: mãos, respiração, audição, olhos ou pés.',
     tempo: '30 segundos',
     destaque: false,
   },

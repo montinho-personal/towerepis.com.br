@@ -18,7 +18,7 @@ export default function EncontrarEpi() {
         variante="ink"
         rotulo="Ferramenta de orientação"
         titulo="Encontre o EPI certo para o seu trabalho"
-        resumo="Quatro perguntas. No final, você vê o que costuma merecer atenção no seu caso e pode falar com a gente com o contexto já pronto."
+        resumo="Três perguntas. No final, você vê o que costuma merecer atenção no seu caso e pode falar com a gente com o contexto já pronto."
       />
 
       <Secao className="wrap">
