@@ -3337,8 +3337,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'O que a NR-6 resolve sem margem, o que fica para o direito do trabalho e o que evita a discussão no dia a dia. Sem parecer jurídico, com a fonte oficial.',
     publicado: '2026-09-04',
-    atualizado: '2026-10-07',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-04',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Normas',
     blocos: [
       {
@@ -3529,6 +3529,11 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'E se o funcionário perder ou danificar o EPI?',
         resposta:
           'A substituição continua sendo obrigação da empresa, e imediata — a NR-6 manda substituir quando o EPI é danificado ou extraviado, sem condicionar isso a apurar culpa antes. Se cabe alguma cobrança pelo valor é uma segunda pergunta, de direito do trabalho, e ela não adia a reposição.',
+      },
+      {
+        pergunta: 'Pode descontar na rescisão o EPI não devolvido?',
+        resposta:
+          'A regra é a mesma do artigo 462 da CLT: desconto só com previsão em lei ou em convenção coletiva, ou por dano quando isso foi acordado com o empregado ou quando houve dolo. Sem acordo e sem prova, não há base. A ficha de entrega é o que mostra o que foi entregue e o que precisava voltar; o caso concreto é para o advogado.',
       },
       {
         pergunta: 'Descontar muda a obrigação de substituir o item?',

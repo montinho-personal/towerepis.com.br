@@ -1,0 +1,74 @@
+{
+ "data": "2026-12-04",
+ "empresa-pode-descontar-epi-do-salario": {
+  "busca": "empresa pode descontar EPI do salário",
+  "autocompletar_de": "desconto de epi",
+  "autocompletar": [
+   "desconto de epi na rescisão",
+   "desconto de epi do funcionario",
+   "desconto de epi por mau uso",
+   "desconto de epi não devolvido",
+   "desconto de laboratorio episol",
+   "desconto epic games",
+   "desconto epidemic sound",
+   "desconto epic",
+   "desconto epidrat",
+   "desconto episol",
+   "desconto epic games 2025",
+   "cupom de desconto epic games",
+   "cupom de desconto epic game tcg",
+   "codigo de desconto epic games",
+   "cupom de desconto epic"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Qual a responsabilidade do empregador quanto ao EPI fornecido ao trabalhador?",
+   "Pode descontar EPI na rescisão?",
+   "Quem usa EPI recebe insalubridade?",
+   "O que o artigo 462 da CLT diz?"
+  ],
+  "outras_pesquisas": [
+   "Desconto de epi na rescisão",
+   "Empresa pode descontar uniforme não devolvido",
+   "Art 462 clt",
+   "Nr 6"
+  ],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Instagram · connectcorpit",
+    "titulo": "Perdeu o EPI. Pode descontar do salário? 👀 Antes de responder, ..."
+   },
+   {
+    "pos": 2,
+    "fonte": "Sintibref-BA",
+    "titulo": "O custo do uniforme pode ser descontado do salário do ..."
+   },
+   {
+    "pos": 3,
+    "fonte": "Comunidade Contábil Brasil",
+    "titulo": "Bom dia! Se um funcionário perder o EPI novo a empresa pode descontar ..."
+   },
+   {
+    "pos": 4,
+    "fonte": "Instagram · ribeirofernandesadvogados",
+    "titulo": "🧾 Faltou dinheiro no caixa e descontaram de você? Cobraram o ..."
+   },
+   {
+    "pos": 5,
+    "fonte": "Empresário Online",
+    "titulo": "Empresário Online - Legislação"
+   },
+   {
+    "pos": 6,
+    "fonte": "Comunidade Contábil Brasil",
+    "titulo": "Pode haver desconto no pagamento dos empregados referente parte de ..."
+   },
+   {
+    "pos": 7,
+    "fonte": "Instagram · gesstorha",
+    "titulo": "O funcionário danificou o EPI. A empresa pode descontar? ..."
+   }
+  ]
+ }
+}
