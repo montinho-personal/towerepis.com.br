@@ -134,7 +134,7 @@ export default async function PaginaProfissao({
             <Ponte
               href="/encontrar-epi/"
               rotulo="Sua rotina é diferente?"
-              texto="Responda quatro perguntas e veja o que costuma merecer atenção no seu caso"
+              texto="Responda três perguntas e veja o que costuma merecer atenção no seu caso"
             />
           </div>
         </div>

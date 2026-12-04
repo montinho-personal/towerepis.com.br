@@ -75,9 +75,10 @@ export default function Privacidade() {
             </li>
             <li>
               <strong>Não carrega nada de terceiros antes do seu aceite.</strong> Não há
-              Google Tag Manager, pixel de rede social, mapa incorporado, chat, reCAPTCHA
-              nem fonte externa em momento nenhum. As fontes são servidas pelo próprio
-              site. O único terceiro é o Google Analytics, e ele só é baixado depois do
+              contêiner do Google Tag Manager, pixel de rede social, mapa incorporado, chat,
+              reCAPTCHA nem fonte externa em momento nenhum. As fontes são servidas pelo
+              próprio site. O único terceiro é o Google Analytics (o script dele vem do
+              endereço googletagmanager.com), e ele só é baixado depois do
               &ldquo;Aceitar&rdquo;.
             </li>
             <li>
@@ -126,7 +127,7 @@ export default function Privacidade() {
 
           <h3>O que você escolhe na ferramenta de orientação</h3>
           <p>
-            As respostas das quatro perguntas de{' '}
+            As respostas das três perguntas de{' '}
             <Link href="/encontrar-epi/">Encontrar EPI</Link> ficam apenas na memória da
             página enquanto ela está aberta. Não são gravadas. Se você aceitou a medição de
             audiência, a opção escolhida em cada pergunta vai junto com ela, sem nada que
@@ -242,7 +243,8 @@ export default function Privacidade() {
             múltipla escolha, a numeração estimada, a faixa de tamanho da equipe, a
             categoria e o prazo do orçamento, e a frase da barra de atendimento.{' '}
             Dos campos de número vão só contagens que não identificam ninguém: o total de
-            pares, os pares por pessoa e o percentual de reserva. <strong>Nada do que
+            pares, os pares por pessoa, o percentual de reserva, o número de itens do
+            orçamento e quantas linhas de uma lista colada foram aceitas. <strong>Nada do que
             identifica você vai junto</strong>: nome, empresa, telefone, observação, medida do
             pé e nomes da equipe ficam fora, e o endereço da página é enviado sem os
             parâmetros do link (onde a calculadora guarda a medida).

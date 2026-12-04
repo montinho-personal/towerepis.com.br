@@ -223,7 +223,7 @@ export default function PoliticaCookies() {
                 <td>
                   <code>_ga</code>, <code>_ga_&lt;id&gt;</code>
                 </td>
-                <td>Google (Tag Manager e Analytics)</td>
+                <td>Google Analytics (o script vem do endereço googletagmanager.com)</td>
               </tr>
             </tbody>
           </table>

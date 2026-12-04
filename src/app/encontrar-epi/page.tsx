@@ -42,8 +42,8 @@ export default function EncontrarEpi() {
           a porta de entrada de quem não sabe nomear o que precisa. */}
       <Secao className="wrap" ritmo="normal">
         <EmUmaFrase>
-          Esta ferramenta faz quatro perguntas sobre a sua rotina de trabalho — o ambiente,
-          o que passa pelas mãos, o piso e o tempo em pé — e devolve as categorias de
+          Esta ferramenta faz três perguntas sobre a sua rotina de trabalho — onde você
+          trabalha, a principal preocupação e se a compra é para você ou para uma equipe — e devolve as categorias de
           Equipamento de Proteção Individual (EPI) que costumam merecer atenção nesse
           perfil. É uma orientação inicial para você saber o que perguntar; não substitui a
           avaliação de riscos da empresa, que é feita por profissional habilitado.
