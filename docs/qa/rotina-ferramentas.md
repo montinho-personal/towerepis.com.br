@@ -194,3 +194,39 @@ rodou uma rodada só, que pega as duas linhas mais antigas da fila.
   e a página da grade ganha rolagem lateral a 390px (sem perda de função);
   "26,45" arredonda para 26,5 cm e muda a estimativa (decisão de produto);
   recarregar na etapa "Informar" perde a medida digitada.
+
+**03/12/2026 — rodada 5: qual calçado usar e formulário de orçamento.** Seis
+especialistas, no build de produção. A bateria final foi cortada por uma
+reinicialização da sessão e rodada de novo em 04/12, inteira e verde.
+
+- Qual calçado: com o pé dentro de líquido e óleo, o solado falava só de óleo
+  (48 percursos); com o pé dentro de líquido e "escorregar", o solado dizia
+  "piso seco" (4); "molhar o pé" com piso seco ou molhado às vezes fazia o
+  cartão Água falar em "piso molhado o tempo todo" (20); eletricidade com
+  piso molhado não lembrava que o calçado isolante é ensaiado em ambiente seco,
+  como o próprio artigo da botina isolante diz (65); biqueira decidida com
+  impacto "não sei"; duplo toque em "Não" na pergunta do calor marcava um
+  incômodo na tela seguinte; duplo clique no WhatsApp abria duas abas; rolagem
+  ignorava movimento reduzido; tamanho de equipe desfeito ficava no link;
+  link inválido sem atividade= ficava na barra; contador "Pergunta X de Y"
+  podia ser lido só como número; texto passava da tela com fonte a 200% em
+  320/360px; quadrado dos incômodos com borda 1,61:1; ao voltar, a resposta
+  anterior não aparecia marcada; pergunta lida duas vezes; "?" e "→" lidos.
+- Orçamento: quantidade com pontuação ou sinal virava outro número em
+  silêncio ("1,5" → 15, colar 100.000 → 10.000); agora fica como digitado,
+  marcada, e fora da mensagem; duplo toque em Remover no celular apagava
+  também o item seguinte; duplo clique em "Abrir o WhatsApp para colar"
+  abria duas abas; "Texto copiado" ficava depois de a mensagem mudar; campos
+  passavam da tela com fonte a 200% em 320px; links do WhatsApp não diziam
+  que abrem em nova aba.
+- Contas e regras conferidas pelos auditores: Qual calçado, 273 percursos e
+  12.547 comparações (categoria certa em todos; 137 divergências de solado,
+  água e aviso, corrigidas); orçamento, 239 orçamentos, 368 contadores, 239
+  prévias e 181 links (0 divergência de conta).
+- Teste de lógica do Qual calçado ganhou as regras novas (1.710.720
+  combinações); um critério do teste, largo demais, acusou a frase nova do
+  cartão Água e foi ajustado.
+- Pendente: caixas da grade do orçamento com 39–40px de largura com fonte a
+  200% em 320/360px; dicas dos campos sem aria-describedby; mensagem do
+  orçamento diz "Quantidade: N" sem a unidade; o limite de 1.400 conta
+  caracteres, não o tamanho do link (já conhecido).
