@@ -55,7 +55,7 @@ export function ControleConsentimento() {
       <p role="status" className="mt-3 text-[0.95rem] leading-relaxed">
         {/* Antes de hidratar não dá para saber, e chutar seria pior. */}
         {!montou
-          ? 'Verificando…'
+          ? '' // vazio até ler a escolha: "Verificando…" era anunciado a cada carga (QA de 04/12)
           : estado === 'aceito'
             ? 'Você aceitou a medição de audiência. O Google Analytics está ativo neste navegador.'
             : estado === 'recusado'

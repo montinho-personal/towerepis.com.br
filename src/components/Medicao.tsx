@@ -220,16 +220,22 @@ function Banner({ onResponder: responderFora }: { onResponder: (e: Estado) => vo
       role="dialog"
       aria-modal="false"
       aria-labelledby="consentimento-titulo"
-      className="band-ink fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-y-auto border-t-2 border-ink focus:outline-none"
+      className="band-ink fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-y-auto border-t-2 border-ink focus:outline-none [@media(max-height:500px)]:max-h-[45vh]"
     >
-      <div className="wrap py-4 sm:py-6">
-        <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr] lg:items-start lg:gap-12">
+      <div className="wrap py-3 sm:py-6">
+        <div className="grid gap-2 sm:gap-5 lg:grid-cols-[1.35fr_1fr] lg:items-start lg:gap-12">
           <div className="min-w-0">
-            <p className="eyebrow eyebrow-red">Medição de audiência</p>
-            <h2 id="consentimento-titulo" className="mt-3 text-lg font-bold sm:text-xl">
+            {/* Altura do banner (QA de 04/12): em 320×568 ele tomava 75% da tela e,
+                somado ao cabeçalho e ao placar da grade, escondia o foco do
+                teclado. No celular sai o rótulo (o título já nomeia o diálogo),
+                a entrelinha aperta e os vãos diminuem; o texto não muda. Em
+                tela baixa (zoom, paisagem) o banner para em 45% da altura, com
+                rolagem própria. */}
+            <p className="eyebrow eyebrow-red hidden sm:block">Medição de audiência</p>
+            <h2 id="consentimento-titulo" className="text-lg font-bold sm:mt-3 sm:text-xl">
               Podemos medir quais conteúdos ajudam?
             </h2>
-            <p className="mt-3 max-w-xl text-[0.95rem] leading-relaxed text-paper/80">
+            <p className="mt-2 max-w-xl text-[0.95rem] leading-snug text-paper/80 sm:mt-3 sm:leading-relaxed">
               A Tower quer saber quais textos levam a uma conversa útil, e para isso
               usaria o Google Analytics — que grava um cookie.{' '}
               <strong className="font-semibold text-paper">
@@ -242,7 +248,7 @@ function Banner({ onResponder: responderFora }: { onResponder: (e: Estado) => vo
               type="button"
               onClick={() => setDetalhe((v) => !v)}
               aria-expanded={detalhe}
-              className="mt-2 inline-flex min-h-11 items-center text-[0.9rem] underline underline-offset-4 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+              className="inline-flex min-h-11 items-center text-[0.9rem] sm:mt-2 underline underline-offset-4 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
             >
               {detalhe ? 'Ocultar detalhes' : 'Ver detalhes'}
             </button>
