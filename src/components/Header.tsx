@@ -163,7 +163,7 @@ export function Header() {
           é sticky e o fim do menu só aparecia no fim da página (QA de 04/12).
           Agora o menu rola por dentro. */}
       {aberto && (
-        <nav id="menu-mobile" aria-label="Principal, celular" className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain border-t border-paper/25 lg:hidden">
+        <nav id="menu-mobile" aria-label="Principal, celular" className="max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain border-t border-paper/25 lg:hidden">
           <ul className="wrap divide-y divide-paper/15 py-1">
             {NAV.map((item) => (
               <li key={item.href}>
