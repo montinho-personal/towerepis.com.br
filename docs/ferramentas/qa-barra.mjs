@@ -71,7 +71,10 @@ for (const rota of rotas) {
   const chamada = (await barra.locator('p').first().innerText()).trim();
   const link = barra.locator('a[href*="wa.me"]').first();
   const href = await link.getAttribute('href');
-  const rotulo = (await link.innerText()).trim().split('\n').filter(Boolean).pop();
+  // Sem o texto só para leitor de tela: desde 28/11 o link termina em
+  // "(abre em nova aba)" sr-only, e a última linha do innerText virou isso
+  // (falso positivo da QA de 04/12).
+  const rotulo = (await link.innerText()).replace(/\(abre em nova aba\)/g, '').trim().split('\n').map((s) => s.trim()).filter(Boolean).pop();
   const msg = decodeURIComponent((href.split('text=')[1] || '')).replace(/\s+/g, ' ');
   linhas.push({ rota, tipo: tipo(rota), chamada, rotulo, msg, gatilho, apareceuAntes: antes });
 }

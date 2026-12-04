@@ -112,6 +112,11 @@ Acusa três defeitos que não se veem olhando uma página por vez: frase repetid
 em páginas diferentes, página que aparece sem rolagem e página onde a barra
 nunca aparece.
 
+O rótulo do botão é lido sem o "(abre em nova aba)": desde 28/11 o link da
+barra termina nesse texto só para leitor de tela, e a coluna "Botão" passou a
+mostrá-lo nas 121 páginas (falso positivo achado na QA de 04/12, corrigido no
+teste).
+
 A espera de 400ms por passo não é folga. A barra entra com transição de 300ms
 disparada por `requestAnimationFrame`; uma versão anterior deste script
 esperava 60ms, leu a barra no meio do caminho e reportou gatilho de 78% onde o

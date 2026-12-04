@@ -6,6 +6,7 @@ import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { BarraContextual } from '@/components/BarraContextual'
 import { Medicao } from '@/components/Medicao'
+import { AjustesNavegacao } from '@/components/AjustesNavegacao'
 import { JsonLd, schemaOrganizacao, schemaSite } from '@/lib/schema'
 import { empresa } from '@/config/empresa'
 
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <BarraContextual />
         <Medicao />
+        <AjustesNavegacao />
       </body>
     </html>
   )
