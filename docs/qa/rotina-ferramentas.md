@@ -230,3 +230,42 @@ reinicialização da sessão e rodada de novo em 04/12, inteira e verde.
   200% em 320/360px; dicas dos campos sem aria-describedby; mensagem do
   orçamento diz "Quantidade: N" sem a unidade; o limite de 1.400 conta
   caracteres, não o tamanho do link (já conhecido).
+
+**04–05/12/2026 — rodada 6: barra contextual/WhatsApp e consentimento/medição.**
+Seis especialistas; consentimento também na prévia com `G-QA0TESTE1` em :3001.
+A bateria final foi cortada duas vezes por reinicialização da sessão e rodada
+de novo em partes em 05/12, verde.
+
+- WhatsApp e barra: duplo clique ou toque abria duas abas em todo link de
+  WhatsApp fora da barra (202 de 202 acionamentos) — agora um ouvinte global
+  ignora o segundo clique em 1s; voltar/avançar do navegador deixava a barra no
+  topo (rolagem suave no histórico); foco do teclado ficava sob a barra (até
+  14 paradas por rota a 320px) — a rolagem reserva a altura dela; menu do
+  celular mais alto que a tela, fim inalcançável — agora rola por dentro;
+  com texto a 200% o botão do menu saía da tela a 320px e o rodapé estourava;
+  link do cabeçalho no celular era lido só como telefone; botões "Falar com a
+  Tower" não diziam WhatsApp nem nova aba; /ferramentas/ mandava "Usei a
+  ferramenta" no "Prefere perguntar direto?".
+- Consentimento: duplo toque em Aceitar/Recusar acionava o que estava atrás do
+  banner (9 de 130 rotas: WhatsApp, calculadora, âncoras, ampliar imagem);
+  foco atrás do banner na grade a 320×568 e com zoom de 200% — banner mais
+  baixo no celular (75% → 59% da tela a 320×568, mesmo texto) e com teto de
+  45% em tela baixa; recusar no banner não apagava `_ga` antigo; page_view
+  repetido ao aceitar de novo; "Verificando…" anunciado a cada carga.
+- Textos: Encontrar EPI faz três perguntas, não quatro (5 lugares visíveis
+  corrigidos; a description de /encontrar-epi/ também diz "Quatro" e está
+  congelada — decisão do Renato); política de privacidade passou a declarar as
+  contagens enviadas e a descrever o Tag Manager igual à de cookies.
+- Foco em cartão claro dentro de grade escura (home): contorno em papel sobre a
+  página clara, invisível — regra corrigida. Achado ao tirar a transição de cor
+  do `qa-foco`, que mascarava a medida (registrado no LEIA-ME).
+- Contas conferidas pelos auditores: 1.268 mensagens de WhatsApp contra a
+  origem (1 divergência, corrigida); 130 rotas × 4 estados × 2 servidores na
+  privacidade (0 cookie e 0 host antes do aceite e depois da recusa; 3
+  divergências de texto, corrigidas).
+- Testes ajustados: `qa-barra` lê o rótulo sem o texto do leitor de tela;
+  `qa-foco` sem transição.
+- Pendente: texto mais curto do banner (decisão do Renato); description de
+  /encontrar-epi/; página 404 diz "falar com a gente" sem botão; conferir no
+  GA4 se "cliques de saída" está ligado (o link do WhatsApp leva o que a pessoa
+  digitou).

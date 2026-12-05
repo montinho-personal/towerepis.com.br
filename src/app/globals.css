@@ -154,6 +154,14 @@
     :is(:focus-visible, label:has(> input.sr-only:focus-visible)) {
     outline-color: var(--color-tower-red);
   }
+  /* O próprio elemento claro dentro de superfície escura (os cartões da home
+     numa grade bg-ink de 1px): o contorno é desenhado fora dele, sobre a
+     página clara, e em papel sumia (QA de 05/12; a transição de cor mascarava
+     no teste). */
+  :is(.band-ink, .bg-ink, .bg-grafite-900, .bg-grafite-800, .bg-grafite-700, .bg-tower-red, .degrade-marca)
+    :is(.bg-paper, .bg-paper-2, .band, .bg-white):is(:focus-visible, label:has(> input.sr-only:focus-visible)) {
+    outline-color: var(--color-tower-red);
+  }
 
   /* Texto de exemplo dentro do campo: o padrão do navegador dava 3,33:1. */
   ::placeholder {
