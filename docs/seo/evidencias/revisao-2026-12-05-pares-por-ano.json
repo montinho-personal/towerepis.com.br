@@ -1,0 +1,30 @@
+{
+ "data": "2026-12-05",
+ "quantos-pares-por-ano-calcular-a-reposicao": {
+  "busca": "quantos pares de botina por ano para cada funcionário",
+  "autocompletar_de": "quantas botinas por ano",
+  "autocompletar": [
+   "quantas vezes por ano pode aplicar botox",
+   "quantas vezes por ano pode fazer botox",
+   "quantas vezes por ano posso fazer botox",
+   "quantas vezes por ano posso aplicar botox",
+   "quantas vezes por ano botox"
+  ],
+  "pessoas_tambem_perguntam": [],
+  "outras_pesquisas": [],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Ipea",
+    "titulo": "bmt44_05_nt03_permanencia.pdf"
+   },
+   {
+    "pos": 2,
+    "fonte": "in.gov.br",
+    "titulo": "https://www.in.gov.br/documents/20181/34771421/fic..."
+   }
+  ],
+  "observacao": "busca quase sem resultado e autocompletar sem relação (botox): pouca demanda para esta formulação; artigo sem mudança"
+ }
+}

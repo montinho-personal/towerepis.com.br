@@ -41,7 +41,7 @@ CA do EPI e NCM da botina (outubro e novembro de 2026).
 | 30 | `botina-escorrega-o-que-fazer-antes-de-trocar` | 2026-10-07 | 2026-12-03 (sem mudança) |
 | 31 | `ca-vencido-o-epi-pode-continuar-em-uso` | 2026-10-07 | 2026-12-03 (db385e0) |
 | 32 | `empresa-pode-descontar-epi-do-salario` | 2026-10-07 | 2026-12-04 (de479be) |
-| 33 | `quantos-pares-por-ano-calcular-a-reposicao` | 2026-10-07 | |
+| 33 | `quantos-pares-por-ano-calcular-a-reposicao` | 2026-10-07 | 2026-12-05 (sem mudança) |
 | 34 | `epi-para-trabalho-portuario-e-nr-29` | 2026-10-15 | |
 | 35 | `primeiro-pedido-de-epi-como-montar` | 2026-10-21 | |
 | 36 | `epi-para-terceirizados-de-quem-e-a-obrigacao` | 2026-10-22 | |
