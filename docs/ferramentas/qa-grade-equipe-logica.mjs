@@ -158,7 +158,7 @@ const imp = g.interpretarLista([
 eq(imp.cabecalhos, 1, 'importação: cabeçalho pulado')
 eq(imp.pessoas.map((p) => [p.nome ?? '', p.numero, p.grupo ?? '']), [
   ['Carlos', 40, ''], ['João', 42, 'Logística'], ['Ana', 36, 'Limpeza'], ['Paulo', null, ''],
-  ['Mariana', 38, 'Cozinha'], ['', 40, ''], ['Pedro 1234', 41, 'Manutenção'], ['Lúcia', 39, 'Forma feminina'], ['Rafa', null, 'Produção'],
+  ['Mariana', 38, 'Cozinha'], ['', 40, ''], ['Pedro 1234 Manutenção', 41, ''], ['Lúcia', 39, 'Forma feminina'], ['Rafa', null, 'Produção'],
 ], 'importação: pessoas')
 eq(imp.ignoradas.map((x) => x.linha), [9, 10], 'importação: ignoradas (52 fora da faixa; sem número)')
 if (!/fora da faixa/.test(imp.ignoradas[0]?.motivo ?? '')) f('importação: motivo da faixa')
@@ -192,6 +192,8 @@ if (!/fora da faixa/.test(imp.ignoradas[0]?.motivo ?? '')) f('importação: moti
   const s = g.interpretarLista('40;Produção;Xavier')
   if (s.pessoas[0]?.grupo) f(`sem cabeçalho, "40;Produção;Xavier" virou setor "${s.pessoas[0].grupo}"`)
   // só CR
+  // Linha que não bate com o cabeçalho: tudo vira nome, nada sai como setor.
+  // Pedro;1234;41;Manutenção (4 colunas num cabeçalho de 3) ficou assim acima.
   // Colado do Excel com célula vazia: segue o cabeçalho (auditoria de 05/12).
   const tab = (t) => g.interpretarLista(t).pessoas.map((p) => [p.nome ?? '', p.numero, p.grupo ?? ''])
   eq(tab('Matrícula\tNº\tFuncionário\tSetor\n60054\t41\tLupeteq Guvoz\t'), [['Lupeteq Guvoz', 41, '']], 'tab: setor vazio no fim')
@@ -199,6 +201,10 @@ if (!/fora da faixa/.test(imp.ignoradas[0]?.motivo ?? '')) f('importação: moti
   eq(tab('Nome\tNº\tSetor\n\t41\tLimpeza'), [['', 41, 'Limpeza']], 'tab: nome vazio no início')
   eq(tab('Setor\tNº\tNome\tObservação\nLimpeza\t40\tCarlosq Souza\t'), [['Carlosq Souza', 40, 'Limpeza']], 'cabeçalho com coluna desconhecida')
   eq(tab('Nome\tSetor\tNº\n\tManutenção\tpendente'), [['', null, 'Manutenção']], 'tab: pendente com setor')
+  eq(tab('Função;Numeração;Nome completo\nExpedição;40;Wilson Quintana'), [['Wilson Quintana', 40, 'Expedição']], 'cabeçalho: Função/Nome completo')
+  eq(tab('Área;Calçado;Colaborador(a)\nExpedição;40;Wilson Quintana'), [['Wilson Quintana', 40, 'Expedição']], 'cabeçalho: Área/Colaborador(a)')
+  eq(tab('Setor;Nº calçado;Nome\nExpedição;40;Wilson Quintana;'), [['Wilson Quintana', 40, 'Expedição']], 'cabeçalho: ; no fim da linha')
+  eq(tab('Setor\tNº\tNome\nLimpeza\t36\tXenia Barros\tAuxiliar\t'), [['Limpeza Xenia Barros Auxiliar', 36, '']], 'coluna a mais: tudo vira nome')
   eq(g.interpretarLista('Xavier,40\rAna,41').pessoas.map((p) => p.numero), [40, 41], 'quebra de linha só com CR')
   // campo entre aspas com vírgula
   eq(g.interpretarLista('"Silva, João";40;Expedição').pessoas.map((p) => [p.nome, p.grupo]), [['Silva, João', 'Expedição']], 'campo entre aspas com vírgula')

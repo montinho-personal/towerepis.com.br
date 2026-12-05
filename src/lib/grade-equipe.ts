@@ -376,11 +376,18 @@ export const cortar = (s: string, n: number) => Array.from(s).slice(0, n).join('
 
 /** Papel de uma coluna pelo título do cabeçalho. */
 function papelDaColuna(t: string): 'nome' | 'numero' | 'grupo' | null {
-  if (/^(nome|colaborador|funcion[aá]rio)$/i.test(t)) return 'nome'
-  if (/^(n[uú]mero|numera[cç][aã]o|tamanho|cal[cç]ado|n[ºo°]\.?)$/i.test(t)) return 'numero'
-  if (/^(setor|grupo)$/i.test(t)) return 'grupo'
+  const x = t.trim()
+  if (!x || x.length > 40) return null
+  // "Nome completo", "Colaborador(a)", "Funcionária"…
+  if (/(^|[^a-zà-ú])(nome|colaborador|funcion[aá]ri)/i.test(x)) return 'nome'
+  // "Nº calçado", "Numeração", "Tamanho do calçado"…
+  if (/(^|\s)(n[uú]mer|numera[cç]|tamanho|cal[cç]ado|n[ºo°]\.?(\s|$))/i.test(x)) return 'numero'
+  if (/(^|[^a-zà-ú])(setor|grupo|[aá]rea|departamento|fun[cç][aã]o|cargo|equipe|turno|unidade)/i.test(x)) return 'grupo'
   return null
 }
+
+/** Título que só identifica a pessoa e fica de fora (matrícula, CPF). */
+const COLUNA_IGNORADA = /^(matr[ií]cula|registro|cpf|id|c[oó]digo|re)$/i
 
 /** Separa as colunas respeitando campo entre aspas ("Silva, João"). */
 function colunas(linha: string): string[] {
@@ -406,7 +413,11 @@ function colunas(linha: string): string[] {
   return out
 }
 
-const CABECALHO = /^(nome|colaborador|funcion[aá]rio|matr[ií]cula|n[uú]mero|numera[cç][aã]o|tamanho|setor|grupo|cal[cç]ado|n[ºo°]\.?)$/i
+/** Linha toda de títulos: cada parte tem papel ou é coluna de identificação. */
+const ehTitulo = (p: string) => papelDaColuna(p) !== null || COLUNA_IGNORADA.test(p.trim())
+
+/** Teto de pessoas por grade, o mesmo que o salvamento local guarda. */
+export const LIMITE_PESSOAS = 5000
 
 let seq = 0
 export const novoId = () => `p${Date.now().toString(36)}${(seq++).toString(36)}`
@@ -458,14 +469,14 @@ export function interpretarLista(texto: string): Importacao {
       ignoradas.push({ linha: i + 1, texto: cortar(linha, 60), motivo: `numeração com decimal (${decimal[1]}): use o número inteiro` })
       return
     }
-    // Cabeçalho: todos os títulos conhecidos, ou um título de numeração e
-    // outro conhecido sem nenhuma numeração na linha. Coluna desconhecida
-    // ("Observação") fica de fora em vez de virar nome ou setor.
+    // Cabeçalho: uma linha sem numeração, com um título de numeração e outro
+    // conhecido. Coluna desconhecida ("Observação") fica de fora em vez de
+    // virar nome ou setor.
+    const temNumero = partes.some((p) => (/^\d{2}$/.test(p) && NUMEROS.includes(Number(p))) || PENDENTE.test(p))
     const pareceCabecalho =
-      partes.every((p) => CABECALHO.test(p)) ||
-      (brutas.some((p) => papelDaColuna(p) === 'numero') &&
-        partes.filter((p) => CABECALHO.test(p)).length >= 2 &&
-        !partes.some((p) => (/^\d{2}$/.test(p) && NUMEROS.includes(Number(p))) || PENDENTE.test(p)))
+      !temNumero &&
+      (partes.every(ehTitulo) ||
+        (brutas.some((p) => papelDaColuna(p) === 'numero') && partes.filter(ehTitulo).length >= 2))
     if (pareceCabecalho) {
       cabecalhos++
       const papeis = brutas.map(papelDaColuna)
@@ -499,10 +510,18 @@ export function interpretarLista(texto: string): Importacao {
     // Na dúvida, o texto vira nome, que nunca sai do navegador.
     let nome: string | undefined
     let grupo: string | undefined
-    if (ordem && brutas.length <= ordem.length && ordem[brutas.findIndex((b) => b === partes[pos])] === 'numero') {
+    // Célula vazia a mais no fim ("Expedição;40;Wilson;") não muda a ordem.
+    // Sem separador ("Mariana 38 Cozinha"), as palavras separadas valem como colunas.
+    const cel = brutas.length === 1 ? [...partes] : [...brutas]
+    if (ordem) while (cel.length > ordem.length && !cel[cel.length - 1]) cel.pop()
+    if (ordem && cel.length <= ordem.length && ordem[cel.findIndex((b) => b === partes[pos])] === 'numero') {
       // Com cabeçalho, cada coluna é o que o título diz.
-      nome = brutas.filter((_, k) => ordem![k] === 'nome').join(' ').trim() || undefined
-      grupo = brutas.find((_, k) => ordem![k] === 'grupo') || undefined
+      nome = cel.filter((_, k) => ordem![k] === 'nome').join(' ').trim() || undefined
+      grupo = cel.find((_, k) => ordem![k] === 'grupo') || undefined
+    } else if (ordem) {
+      // Linha que não bate com o cabeçalho: não dá para saber qual texto é o
+      // setor. PRIVACIDADE: tudo vira nome, que nunca sai do navegador.
+      nome = [...antes, ...depois].join(' ') || undefined
     } else if (!antes.length && depois.length >= 2) {
       // Número primeiro e dois textos depois, sem cabeçalho: não dá para saber
       // qual é o nome e qual é o setor. Tudo vira nome, que nunca sai daqui.
@@ -607,7 +626,7 @@ export function lerSalvo(bruto: string | null): Estado | null {
       if (q) contagem[String(n)] = q
     }
     const pessoas: Pessoa[] = Array.isArray(d.pessoas)
-      ? d.pessoas.slice(0, 5000).map((p: { numero?: unknown; grupo?: unknown }) => ({
+      ? d.pessoas.slice(0, LIMITE_PESSOAS).map((p: { numero?: unknown; grupo?: unknown }) => ({
           id: novoId(),
           numero: NUMEROS.includes(p?.numero as number) ? (p.numero as number) : null,
           grupo: typeof p?.grupo === 'string' ? cortar(p.grupo, 40) : undefined,

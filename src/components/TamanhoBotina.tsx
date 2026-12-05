@@ -107,6 +107,11 @@ export function TamanhoBotina() {
       if (e.esquerdo !== undefined && e.direito !== undefined) setPes({ esquerdo: e.esquerdo, direito: e.direito })
       setPara(e.para)
       setEtapa('resultado')
+    } else if (window.location.search) {
+      // Link inválido (?pe=260, ?PE=26…): a página abre no início e a URL sai
+      // limpa, como no "Qual calçado" (QA de 05/12).
+      const limpa = c ? `${CAMINHO}?calcado=${c}` : CAMINHO
+      if (window.location.pathname + window.location.search !== limpa) window.history.replaceState(null, '', limpa + window.location.hash)
     }
   }, [])
 
@@ -128,17 +133,34 @@ export function TamanhoBotina() {
   // Duplo toque: o segundo caía na etapa nova, já montada no lugar do botão,
   // e marcava "Medi os dois pés" ou "Para uma equipe" sem a pessoa ver (QA de
   // 03/12; o "Qual calçado" tem a mesma guarda). Por 450ms depois de cada troca
-  // de etapa a ferramenta não recebe clique nem toque.
-  const [trava, setTrava] = useState(false)
+  // de etapa, e também quando o erro aparece ou some e empurra o formulário
+  // (QA de 05/12), a ferramenta engole toque, clique e Enter/Espaço. Engolir,
+  // e não pointer-events:none: o toque atravessava para fora da ferramenta e
+  // tirava o foco do campo.
+  const raiz = useRef<HTMLDivElement>(null)
+  const travadaAte = useRef(0)
+  const travar = () => {
+    travadaAte.current = performance.now() + 450
+  }
+  useEffect(() => {
+    const engolir = (ev: Event) => {
+      if (performance.now() >= travadaAte.current) return
+      if (!(ev.target instanceof Node) || !raiz.current?.contains(ev.target)) return
+      if (ev instanceof KeyboardEvent && ev.key !== 'Enter' && ev.key !== ' ') return
+      ev.preventDefault()
+      ev.stopPropagation()
+    }
+    const tipos = ['pointerdown', 'mousedown', 'click', 'keydown'] as const
+    tipos.forEach((t) => window.addEventListener(t, engolir, true))
+    return () => tipos.forEach((t) => window.removeEventListener(t, engolir, true))
+  }, [])
   const primeiraEtapa = useRef(true)
   useEffect(() => {
     if (primeiraEtapa.current) {
       primeiraEtapa.current = false
       return
     }
-    setTrava(true)
-    const t = window.setTimeout(() => setTrava(false), 450)
-    return () => window.clearTimeout(t)
+    travar()
   }, [etapa])
 
   function irPara(e: Etapa) {
@@ -160,6 +182,7 @@ export function TamanhoBotina() {
   }
 
   function falhar(campo: 'unico' | 'esq' | 'dir', leitura: Exclude<Leitura, { ok: true }>) {
+    travar()
     setErro({ campo, leitura })
     rastrearFerramentaMedidaInvalida(FERRAMENTA, leitura.erro)
     const id = campo === 'unico' ? 'medida' : campo === 'esq' ? 'medida-esq' : 'medida-dir'
@@ -201,6 +224,7 @@ export function TamanhoBotina() {
   }
 
   function aceitarSugestao(campo: 'unico' | 'esq' | 'dir', cm: number) {
+    travar()
     const v = formatarCm(cm)
     if (campo === 'unico') setTexto(v)
     else if (campo === 'esq') setTextoEsq(v)
@@ -230,7 +254,7 @@ export function TamanhoBotina() {
   const indice = ETAPAS.findIndex((x) => x.id === etapa)
 
   return (
-    <div className={`max-w-3xl ${trava ? 'pointer-events-none' : ''}`} data-ferramenta={FERRAMENTA}>
+    <div ref={raiz} className="max-w-3xl" data-ferramenta={FERRAMENTA}>
       {/* Três etapas. A lista é a navegação visual; o anúncio é o parágrafo. */}
       <ol className="mb-8 grid grid-cols-3 gap-2" aria-label="Etapas da calculadora">
         {ETAPAS.map((x, i) => (

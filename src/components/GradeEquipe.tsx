@@ -28,6 +28,7 @@ import {
   cortar,
   lerQuantidade,
   lerSalvo,
+  LIMITE_PESSOAS,
   mensagemWhatsApp,
   novoId,
   NUMEROS,
@@ -130,7 +131,19 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
         // navegador sem armazenamento: a ferramenta funciona igual, só não lembra
       }
     }, 300)
-    return () => clearTimeout(t)
+    // Recarregar ou fechar nos 300ms depois de digitar perdia a última edição.
+    const agora = () => {
+      clearTimeout(t)
+      try {
+        if (temConteudo(estado)) window.localStorage.setItem(CHAVE_LOCAL, paraSalvar(estado))
+        else window.localStorage.removeItem(CHAVE_LOCAL)
+      } catch {}
+    }
+    window.addEventListener('pagehide', agora)
+    return () => {
+      clearTimeout(t)
+      window.removeEventListener('pagehide', agora)
+    }
   }, [estado, carregado])
 
   useEffect(() => {
@@ -587,7 +600,20 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
   }
 
   function importar(texto: string) {
+    // Planilha do Excel (.xlsx) renomeada para .csv é um zip: mostrava lixo
+    // binário na lista de ignoradas (QA de 05/12).
+    if (texto.startsWith('PK') || texto.includes('\u0000')) {
+      setImp({ pessoas: [], ignoradas: [{ linha: 0, texto: 'arquivo', motivo: 'o arquivo não é CSV: no Excel, use "Salvar como" e escolha CSV' }], cabecalhos: 0 })
+      return
+    }
     const r = interpretarLista(texto)
+    // O salvamento local guarda até LIMITE_PESSOAS; acima disso a grade era
+    // cortada sem aviso ao recarregar. O teto vale já na importação.
+    const cabem = Math.max(0, LIMITE_PESSOAS - estado.pessoas.length)
+    if (r.pessoas.length > cabem) {
+      r.ignoradas.push({ linha: 0, texto: `${(r.pessoas.length - cabem).toLocaleString('pt-BR')} pessoas`, motivo: `a grade aceita até ${LIMITE_PESSOAS.toLocaleString('pt-BR')} pessoas; as demais ficaram de fora` })
+      r.pessoas = r.pessoas.slice(0, cabem)
+    }
     setImp(r)
     rastrearFerramenta('importacao', `${r.pessoas.length}/${r.pessoas.length + r.ignoradas.length}`, FERRAMENTA)
     if (r.pessoas.length) mudar({ pessoas: [...estado.pessoas, ...r.pessoas] })
@@ -763,6 +789,10 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
                   type="button"
                   data-remover
                   onClick={() => {
+                    // Duplo toque: a linha de baixo subia para baixo do dedo e o
+                    // segundo toque apagava outra pessoa (QA de 05/12).
+                    if (Date.now() - ultimoRemover < 700) return
+                    ultimoRemover = Date.now()
                     mudar({ pessoas: estado.pessoas.filter((x) => x.id !== p.id) })
                     // O botão sumia com a linha e o foco caía no <body> (QA de 03/12):
                     // vai para o Remover seguinte, o anterior ou o campo do nome.
@@ -1153,6 +1183,16 @@ function Dado({ rotulo, valor }: { rotulo: string; valor: string }) {
 
 /* ------------------------------------------------------------- resultado */
 
+// Travas de duplo toque fora do estado do React: valem entre renderizações.
+let ultimoRemover = 0
+let ultimaSaida = 0
+const saidaRepetida = () => {
+  const agora = Date.now()
+  if (agora - ultimaSaida < 1000) return true
+  ultimaSaida = agora
+  return false
+}
+
 function baixar(nome: string, conteudo: string) {
   const blob = new Blob([conteudo], { type: 'text/csv;charset=utf-8' })
   const url = URL.createObjectURL(blob)
@@ -1203,6 +1243,7 @@ function ResultadoGrade({
     }
   }
   function csv() {
+    if (saidaRepetida()) return
     rastrearCta('baixar-csv', CAMINHO)
     // Data local, não UTC: depois das 21h em Fortaleza o arquivo saía com o dia
     // seguinte, diferente da impressão (QA de 03/12).
@@ -1212,6 +1253,7 @@ function ResultadoGrade({
     setFeito('Arquivo CSV baixado.')
   }
   function imprimir() {
+    if (saidaRepetida()) return
     rastrearCta('imprimir-grade', CAMINHO)
     // A classe restringe a impressão ao bloco da grade só nesta ação: o
     // resto do site continua imprimindo como sempre.
