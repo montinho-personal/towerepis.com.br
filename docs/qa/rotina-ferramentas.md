@@ -13,8 +13,8 @@ cada três dias.
 
 | # | Ferramenta | Rota | Testes próprios | Contas que precisam fechar | Última rodada |
 |---|---|---|---|---|---|
-| 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-03 (c021f4f) |
-| 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-03 (c021f4f) |
+| 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-05 (0ee1ac4) |
+| 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-05 (0ee1ac4) |
 | 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-03 (fafbcee) |
 | 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-03 (fafbcee) |
 | 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-05 (4596a25) |
@@ -269,3 +269,44 @@ de novo em partes em 05/12, verde.
   /encontrar-epi/; página 404 diz "falar com a gente" sem botão; conferir no
   GA4 se "cliques de saída" está ligado (o link do WhatsApp leva o que a pessoa
   digitou).
+
+**05/12/2026 — rodada 7: tamanho de botina e grade da equipe.** Seis
+especialistas (QA, mobile e acessibilidade, auditor de cálculo, em cada uma).
+Correções:
+
+- Botina: medida com duas casas era arredondada antes da conta ("26,45" virava
+  26,5 e dava "40"; a regra declarada manda "39 ou 40") — agora entra como foi
+  digitada e aparece assim no "Seu pé", na mensagem e no link. "Como calculamos"
+  passa a dizer o passo exato (20/3 mm); com 6,67 mm a conta dava outro número
+  em 8 de 161 medidas. Duplo toque com erro na tela marcava "Para uma equipe"
+  ou "Medi os dois pés" sem a pessoa ver: a trava de 450 ms agora vale também
+  quando o erro aparece e em "Usar X cm", engole o toque (não deixa passar
+  para fora da ferramenta) e cobre Enter/Espaço repetidos. Link inválido sai
+  limpo da barra de endereço. "Falar com a Tower" avisa nova aba ao leitor.
+- Grade, privacidade: lista colada do Excel com célula vazia deixava de seguir
+  o cabeçalho e o nome virava setor (saía na mensagem e no localStorage).
+  Cabeçalho agora reconhece "Nome completo", "Colaborador(a)", "Nº calçado",
+  "Área", "Função" etc., ignora coluna desconhecida e matrícula; linha que não
+  bate com o cabeçalho vira só nome.
+- Grade, celular e acessibilidade: placar fixo só em tela com 40rem de altura
+  (fonte grande, zoom e celular deitado desligam) — com texto a 200% cobria 99%
+  da tela; folga de rolagem acompanha; título da etapa não soma as duas folgas;
+  foco por programa rola até ficar visível; números do placar não quebram
+  dígito a dígito; linhas de número quebram em vez de rolar para o lado.
+- Grade, QA: duplo toque em Remover apagava duas pessoas (trava de 700 ms);
+  CSV e impressão com trava de 1 s; mais de 5.000 pessoas agora é avisado na
+  importação (antes era cortado ao recarregar, sem aviso); .xlsx renomeado
+  para .csv explica o que fazer; a última edição é salva ao sair da página.
+- Site inteiro: menu do celular fecha com Esc e quando o foco sai dele;
+  palavra longa quebra (texto a 200%); botão não passa da coluna.
+- Contas conferidas: botina 3.872 comparações em 410 percursos (161 medidas,
+  210 pares de pés, tabela e FAQs); grade 280 casos e 356 grades, nenhuma conta
+  errada — as 47 divergências eram todas do defeito de importação acima.
+- Testes ajustados: `qa-tamanho-botina` espera a trava de 450 ms depois de
+  cada troca e de cada erro; `qa-tamanho-botina-logica` e
+  `qa-grade-equipe-logica` ganharam os casos de duas casas e de lista do Excel.
+- Pendente: sem cabeçalho, "Limpeza; 40; Carlos" ainda faz do texto depois do
+  número um setor (regra declarada; decisão do Renato). Com texto a 200% em
+  320px, a coluna de perguntas frequentes das páginas ainda rola para o lado
+  (zoom de 400% passa). Lista com milhares de linhas leva segundos para
+  importar.
