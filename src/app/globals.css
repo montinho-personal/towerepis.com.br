@@ -244,6 +244,8 @@
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     /* Alvo confortável no celular. */
     min-height: 3rem;
+    /* Texto ampliado (200%) a 320px: o botão não passa da coluna. */
+    max-width: 100%;
   }
 
   .btn-zap { background: var(--color-zap); color: #fff; }

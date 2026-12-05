@@ -539,7 +539,7 @@ function ModoGrade({
         <label htmlFor="pendentes" className="font-display font-bold">
           Numeração a confirmar
         </label>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button type="button" className={BOTAO_PASSO} onClick={() => {
               mudar({ pendentes: Math.max(0, estado.pendentes - 1) })
               if (estado.pendentes <= 1) requestAnimationFrame(() => document.getElementById('pendentes')?.focus())
