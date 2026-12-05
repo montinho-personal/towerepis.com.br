@@ -235,7 +235,7 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
 
       {etapa === 'equipe' && (
         <section aria-labelledby="etapa">
-          <h2 id="etapa" ref={titulo} tabIndex={-1} className="text-2xl outline-none sm:text-3xl">
+          <h2 id="etapa" ref={titulo} tabIndex={-1} className="scroll-mt-4 text-2xl outline-none sm:text-3xl">
             Informe a numeração da equipe
           </h2>
           <p className="mt-3 max-w-2xl text-ink-2">
@@ -383,20 +383,35 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
 
 /* ------------------------------------------------------------- placar */
 
+// focus() não rola quando o elemento já está na tela, mesmo atrás do placar
+// fixo (WCAG 2.4.11). 'nearest' respeita o scroll-padding e só rola se preciso.
+function focarVisivel(el: HTMLElement | null | undefined) {
+  if (!el) return
+  el.focus({ preventScroll: true })
+  el.scrollIntoView({ block: 'nearest' })
+}
+
+// Número com ponto de milhar que só quebra no ponto ("1.500" nunca vira
+// cinco linhas de um dígito com texto ampliado).
+function milhar(v: number) {
+  const partes = v.toLocaleString('pt-BR').split('.')
+  return partes.map((p, i) => (i ? <span key={i}>.<wbr />{p}</span> : p))
+}
+
 function Placar({ r, estado }: { r: Resultado; estado: Estado }) {
   return (
-    <div data-placar className="sticky top-14 z-10 mb-6 grid grid-cols-3 border border-ink bg-paper text-center sm:top-16" aria-live="polite" aria-atomic="true">
+    <div data-placar className="z-10 mb-6 grid grid-cols-3 border border-ink bg-paper text-center [@media(min-height:40rem)]:sticky [@media(min-height:40rem)]:top-14 sm:[@media(min-height:40rem)]:top-16" aria-live="polite" aria-atomic="true">
       <p className="border-r border-rule px-2 py-2">
-        <span className="block font-display text-2xl font-bold tabular-nums [overflow-wrap:anywhere]">{r.pessoas.toLocaleString('pt-BR')}</span>
-        <span className="block text-xs text-ink-2">com numeração</span>
+        <span className="block font-display text-xl font-bold tabular-nums sm:text-2xl">{milhar(r.pessoas)}</span>
+        <span className="block hyphens-auto break-words text-xs text-ink-2">com numeração</span>
       </p>
       <p className="border-r border-rule px-2 py-2">
-        <span className="block font-display text-2xl font-bold tabular-nums [overflow-wrap:anywhere]">{r.pendentes.toLocaleString('pt-BR')}</span>
-        <span className="block text-xs text-ink-2">pendentes</span>
+        <span className="block font-display text-xl font-bold tabular-nums sm:text-2xl">{milhar(r.pendentes)}</span>
+        <span className="block hyphens-auto break-words text-xs text-ink-2">pendentes</span>
       </p>
       <p className="px-2 py-2">
-        <span className="block font-display text-2xl font-bold tabular-nums [overflow-wrap:anywhere]">{r.pedido.toLocaleString('pt-BR')}</span>
-        <span className="block text-xs text-ink-2">{estado.reserva.tipo === 'nenhuma' && estado.paresPorPessoa === 1 ? 'pares' : 'pares no pedido'}</span>
+        <span className="block font-display text-xl font-bold tabular-nums sm:text-2xl">{milhar(r.pedido)}</span>
+        <span className="block hyphens-auto break-words text-xs text-ink-2">{estado.reserva.tipo === 'nenhuma' && estado.paresPorPessoa === 1 ? 'pares' : 'pares no pedido'}</span>
       </p>
     </div>
   )
@@ -468,8 +483,8 @@ function ModoGrade({
           const alto = q > LIMITE_ALERTA_POR_NUMERO
           return (
             <li key={n}>
-              <div className={`flex items-center gap-2 border px-3 py-1.5 ${q > 0 ? 'border-ink' : 'border-rule'}`}>
-                <label htmlFor={`n-${n}`} className="w-20 font-display text-lg font-bold">
+              <div className={`flex flex-wrap items-center gap-2 border px-3 py-1.5 ${q > 0 ? 'border-ink' : 'border-rule'}`}>
+                <label htmlFor={`n-${n}`} className="w-20 min-w-0 shrink font-display text-lg font-bold">
                   {n}
                   <span className="sr-only"> — pessoas que calçam {n}</span>
                 </label>
@@ -578,7 +593,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
     if (r.pessoas.length) mudar({ pessoas: [...estado.pessoas, ...r.pessoas] })
     setColado('')
     // A caixa esvazia e o botão desabilita: sem isto o foco caía no body.
-    requestAnimationFrame(() => impRef.current?.focus())
+    requestAnimationFrame(() => focarVisivel(impRef.current))
   }
 
   function arquivo(ev: React.ChangeEvent<HTMLInputElement>) {
@@ -753,7 +768,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
                     // vai para o Remover seguinte, o anterior ou o campo do nome.
                     requestAnimationFrame(() => {
                       const bs = document.querySelectorAll<HTMLElement>('[data-remover]')
-                      ;(bs[i] ?? bs[i - 1] ?? document.getElementById('p-nome'))?.focus()
+                      focarVisivel(bs[i] ?? bs[i - 1] ?? document.getElementById('p-nome'))
                     })
                   }}
                   className="inline-flex min-h-11 items-center px-2 text-sm underline underline-offset-4 hover:text-tower-red"
@@ -813,7 +828,7 @@ function EtapaPedido({
 
   return (
     <section aria-labelledby="etapa">
-      <h2 id="etapa" ref={titulo} tabIndex={-1} className="text-2xl outline-none sm:text-3xl">
+      <h2 id="etapa" ref={titulo} tabIndex={-1} className="scroll-mt-4 text-2xl outline-none sm:text-3xl">
         Monte o pedido
       </h2>
       <p className="mt-3 text-ink-2">Dá para ajustar tudo depois. Se não precisar mudar nada, é só gerar a grade.</p>
@@ -1211,7 +1226,7 @@ function ResultadoGrade({
 
   return (
     <section aria-labelledby="etapa" data-resultado>
-      <h2 id="etapa" ref={titulo} tabIndex={-1} className="scroll-mt-28 text-2xl outline-none sm:text-3xl">
+      <h2 id="etapa" ref={titulo} tabIndex={-1} className="scroll-mt-4 text-2xl outline-none sm:text-3xl">
         Grade da sua equipe
       </h2>
 

@@ -216,7 +216,7 @@ export default function TamanhoDeBotina() {
               <p className="eyebrow">Como calculamos</p>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-2">
                 {REFERENCIA.resumo} A calculadora divide o comprimento do pé pelo passo de um número
-                ({REFERENCIA.passoMm.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} mm) e não soma folga nenhuma.
+                ({REFERENCIA.passoFracao ? `${REFERENCIA.passoFracao[0]}/${REFERENCIA.passoFracao[1]} mm, cerca de ` : ''}{REFERENCIA.passoMm.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} mm{REFERENCIA.passoFracao ? '; a conta usa a fração exata' : ''}) e não soma folga nenhuma.
                 Quando a medida fica a mais de 2 mm do centro de um número, perto do meio entre dois,
                 mostra os dois. Quando houver tabela
                 oficial do modelo, publicada pelo fabricante e medida no pé, ela passa a valer para

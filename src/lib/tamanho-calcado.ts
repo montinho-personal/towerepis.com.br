@@ -106,7 +106,9 @@ export function lerMedida(texto: string): Leitura {
     return { ok: false, erro: 'mm', sugestaoCm: v / 10 }
   }
   if (v < LIMITE_CM.min || v > LIMITE_CM.max) return { ok: false, erro: 'fora' }
-  return { ok: true, cm: Math.round(v * 10) / 10 }
+  // Duas casas valem como foram digitadas: arredondar 26,45 para 26,5 mudava
+  // o resultado de "39 ou 40" para "40" (auditoria de cálculo de 05/12/2026).
+  return { ok: true, cm: Math.round(v * 100) / 100 }
 }
 
 /* --------------------------------------------------------------- cálculo */
@@ -210,7 +212,7 @@ export type Estado = {
 
 /* -------------------------------------------------------------- mensagem */
 
-const fmt = (cm: number) => cm.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+const fmt = (cm: number) => cm.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 })
 export { fmt as formatarCm }
 
 export function mensagemWhatsApp(s: Estado): string {

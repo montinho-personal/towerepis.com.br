@@ -41,7 +41,7 @@ const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 /* leitura */
 const CASOS = [
   ['26', { ok: true, cm: 26 }], ['26,4', { ok: true, cm: 26.4 }], ['26.4', { ok: true, cm: 26.4 }],
-  [' 26,4 cm ', { ok: true, cm: 26.4 }], ['26,45', { ok: true, cm: 26.5 }], ['18', { ok: true, cm: 18 }], ['34', { ok: true, cm: 34 }],
+  [' 26,4 cm ', { ok: true, cm: 26.4 }], ['26,45', { ok: true, cm: 26.45 }], ['18', { ok: true, cm: 18 }], ['34', { ok: true, cm: 34 }],
   ['264', { ok: false, erro: 'mm', sugestaoCm: 26.4 }], ['180', { ok: false, erro: 'mm', sugestaoCm: 18 }],
   ['5', { ok: false, erro: 'fora' }], ['80', { ok: false, erro: 'fora' }], ['0', { ok: false, erro: 'fora' }],
   ['17,9', { ok: false, erro: 'fora' }], ['34,1', { ok: false, erro: 'fora' }], ['', { ok: false, erro: 'vazio' }],
@@ -131,6 +131,13 @@ for (const qs of ['pe=27&esq=26&dir=26.5', 'pe=27&esq=abc&dir=27', 'pe=27&esq=26
 }
 
 /* dois pés */
+// Duas casas entram na conta como digitadas (auditoria de 05/12/2026):
+// 26,45 fica a 2,17 mm do centro do 40, então são dois números.
+for (const [cm, txt, fmtd] of [[26.45, '39 ou 40', '26,45'], [26.46, '39 ou 40', '26,46'], [26.5, '40', '26,5']]) {
+  const e = t.estimar(cm)
+  if (t.textoEstimativa(e) !== txt) falha(`estimar(${cm}) = ${t.textoEstimativa(e)}, esperado ${txt}`)
+  if (t.formatarCm(cm) !== fmtd) falha(`formatarCm(${cm}) = ${t.formatarCm(cm)}, esperado ${fmtd}`)
+}
 const p = t.maiorPe(26.1, 26.5)
 if (!(p.maior === 26.5 && p.lado === 'direito' && p.diferenca === 0.4)) falha(`maiorPe(26,1; 26,5) = ${JSON.stringify(p)}`)
 if (t.maiorPe(26, 26).lado !== 'iguais') falha('maiorPe com pés iguais')
