@@ -384,6 +384,10 @@ function papelDaColuna(t: string): 'nome' | 'numero' | 'grupo' | null {
 
 /** Separa as colunas respeitando campo entre aspas ("Silva, João"). */
 function colunas(linha: string): string[] {
+  // Copiado do Excel ou do Planilhas: a tabulação é o separador e célula vazia
+  // ocupa o lugar dela. O "\s*" do split geral engolia duas tabulações
+  // seguidas, e a linha deixava de seguir o cabeçalho (auditoria de 05/12).
+  if (linha.includes('\t') && !linha.includes('"')) return linha.split('\t').map((p) => p.trim())
   if (!linha.includes('"')) {
     return linha.split(/\s*[;,\t|]\s*|\s+[—–-]\s+/).map((p) => p.trim())
   }
@@ -434,7 +438,9 @@ export function interpretarLista(texto: string): Importacao {
   linhas.forEach((bruta, i) => {
     const linha = bruta.trim()
     if (!linha) return
-    const brutas = colunas(linha)
+    // Com tabulação, só espaços saem das pontas: a tabulação final é a célula
+    // vazia do fim e conta como coluna.
+    const brutas = colunas(bruta.includes('\t') ? bruta.replace(/^ +| +$/g, '') : linha)
     let partes = brutas.filter(Boolean)
     // Sem separador ("Carlos 40 Expedição"): as palavras viram colunas, e a
     // numeração separa o nome, antes, do grupo, depois.
@@ -452,7 +458,15 @@ export function interpretarLista(texto: string): Importacao {
       ignoradas.push({ linha: i + 1, texto: cortar(linha, 60), motivo: `numeração com decimal (${decimal[1]}): use o número inteiro` })
       return
     }
-    if (partes.every((p) => CABECALHO.test(p))) {
+    // Cabeçalho: todos os títulos conhecidos, ou um título de numeração e
+    // outro conhecido sem nenhuma numeração na linha. Coluna desconhecida
+    // ("Observação") fica de fora em vez de virar nome ou setor.
+    const pareceCabecalho =
+      partes.every((p) => CABECALHO.test(p)) ||
+      (brutas.some((p) => papelDaColuna(p) === 'numero') &&
+        partes.filter((p) => CABECALHO.test(p)).length >= 2 &&
+        !partes.some((p) => (/^\d{2}$/.test(p) && NUMEROS.includes(Number(p))) || PENDENTE.test(p)))
+    if (pareceCabecalho) {
       cabecalhos++
       const papeis = brutas.map(papelDaColuna)
       if (papeis.includes('numero')) ordem = papeis
@@ -485,7 +499,7 @@ export function interpretarLista(texto: string): Importacao {
     // Na dúvida, o texto vira nome, que nunca sai do navegador.
     let nome: string | undefined
     let grupo: string | undefined
-    if (ordem && brutas.length === ordem.length) {
+    if (ordem && brutas.length <= ordem.length && ordem[brutas.findIndex((b) => b === partes[pos])] === 'numero') {
       // Com cabeçalho, cada coluna é o que o título diz.
       nome = brutas.filter((_, k) => ordem![k] === 'nome').join(' ').trim() || undefined
       grupo = brutas.find((_, k) => ordem![k] === 'grupo') || undefined

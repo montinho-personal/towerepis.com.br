@@ -192,6 +192,13 @@ if (!/fora da faixa/.test(imp.ignoradas[0]?.motivo ?? '')) f('importação: moti
   const s = g.interpretarLista('40;Produção;Xavier')
   if (s.pessoas[0]?.grupo) f(`sem cabeçalho, "40;Produção;Xavier" virou setor "${s.pessoas[0].grupo}"`)
   // só CR
+  // Colado do Excel com célula vazia: segue o cabeçalho (auditoria de 05/12).
+  const tab = (t) => g.interpretarLista(t).pessoas.map((p) => [p.nome ?? '', p.numero, p.grupo ?? ''])
+  eq(tab('Matrícula\tNº\tFuncionário\tSetor\n60054\t41\tLupeteq Guvoz\t'), [['Lupeteq Guvoz', 41, '']], 'tab: setor vazio no fim')
+  eq(tab('Matrícula\tSetor\tNº\tNome\n92260\t\t41\tDoqiguq Dodoz'), [['Doqiguq Dodoz', 41, '']], 'tab: setor vazio no meio')
+  eq(tab('Nome\tNº\tSetor\n\t41\tLimpeza'), [['', 41, 'Limpeza']], 'tab: nome vazio no início')
+  eq(tab('Setor\tNº\tNome\tObservação\nLimpeza\t40\tCarlosq Souza\t'), [['Carlosq Souza', 40, 'Limpeza']], 'cabeçalho com coluna desconhecida')
+  eq(tab('Nome\tSetor\tNº\n\tManutenção\tpendente'), [['', null, 'Manutenção']], 'tab: pendente com setor')
   eq(g.interpretarLista('Xavier,40\rAna,41').pessoas.map((p) => p.numero), [40, 41], 'quebra de linha só com CR')
   // campo entre aspas com vírgula
   eq(g.interpretarLista('"Silva, João";40;Expedição').pessoas.map((p) => [p.nome, p.grupo]), [['Silva, João', 'Expedição']], 'campo entre aspas com vírgula')

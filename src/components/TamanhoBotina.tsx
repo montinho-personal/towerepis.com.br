@@ -751,6 +751,7 @@ function Resultado({
           >
             <IconeWhatsApp />
             Falar com a Tower
+            <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
           </a>
           {b2b && (
             <Link href={`/ferramentas/grade-de-numeracao/${estado.calcado ? `?calcado=${estado.calcado}` : ''}`} className="btn btn-linha" onClick={() => rastrearCta('grade-equipe', CAMINHO)}>

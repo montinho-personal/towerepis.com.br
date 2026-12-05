@@ -114,6 +114,9 @@
     font-family: var(--font-serif);
     font-size: 1.0625rem;
     line-height: 1.65;
+    /* Palavra longa com texto ampliado (200%) estourava cartões a 320px.
+       break-word só quebra o que não caberia; no tamanho normal nada muda. */
+    overflow-wrap: break-word;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }

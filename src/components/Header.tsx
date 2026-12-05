@@ -69,6 +69,29 @@ export function Header() {
     return () => window.removeEventListener('scroll', aoRolar)
   }, [])
 
+  // Menu aberto: Esc fecha e devolve o foco ao botão; o foco que sai do
+  // cabeçalho também fecha, senão seguia pela página escondido atrás do
+  // menu (WCAG 2.4.11, QA de 05/12).
+  useEffect(() => {
+    if (!aberto) return
+    const botao = () => document.querySelector<HTMLElement>('[aria-controls="menu-mobile"]')
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setAberto(false)
+      botao()?.focus()
+    }
+    const aoFocar = (e: FocusEvent) => {
+      const alvo = e.target as Node | null
+      if (alvo && !document.querySelector('header')?.contains(alvo)) setAberto(false)
+    }
+    document.addEventListener('keydown', aoTeclar)
+    document.addEventListener('focusin', aoFocar)
+    return () => {
+      document.removeEventListener('keydown', aoTeclar)
+      document.removeEventListener('focusin', aoFocar)
+    }
+  }, [aberto])
+
   // Marca e lista de navegação compartilham a altura; a linha fica na régua.
   const alturaMarca = rolou ? 'h-9 sm:h-10' : 'h-11 sm:h-14'
   const linha = { top: `${REGUA_DA_MARCA * 100}%` }
