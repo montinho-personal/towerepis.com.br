@@ -1185,11 +1185,11 @@ function Dado({ rotulo, valor }: { rotulo: string; valor: string }) {
 
 // Travas de duplo toque fora do estado do React: valem entre renderizações.
 let ultimoRemover = 0
-let ultimaSaida = 0
-const saidaRepetida = () => {
+const ultimaSaida: Record<string, number> = {}
+const saidaRepetida = (qual: 'csv' | 'imprimir') => {
   const agora = Date.now()
-  if (agora - ultimaSaida < 1000) return true
-  ultimaSaida = agora
+  if (agora - (ultimaSaida[qual] ?? 0) < 1000) return true
+  ultimaSaida[qual] = agora
   return false
 }
 
@@ -1243,7 +1243,7 @@ function ResultadoGrade({
     }
   }
   function csv() {
-    if (saidaRepetida()) return
+    if (saidaRepetida('csv')) return
     rastrearCta('baixar-csv', CAMINHO)
     // Data local, não UTC: depois das 21h em Fortaleza o arquivo saía com o dia
     // seguinte, diferente da impressão (QA de 03/12).
@@ -1253,7 +1253,7 @@ function ResultadoGrade({
     setFeito('Arquivo CSV baixado.')
   }
   function imprimir() {
-    if (saidaRepetida()) return
+    if (saidaRepetida('imprimir')) return
     rastrearCta('imprimir-grade', CAMINHO)
     // A classe restringe a impressão ao bloco da grade só nesta ação: o
     // resto do site continua imprimindo como sempre.
