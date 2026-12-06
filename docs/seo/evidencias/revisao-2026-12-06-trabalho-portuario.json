@@ -1,0 +1,64 @@
+{
+ "data": "2026-12-06",
+ "epi-para-trabalho-portuario-e-nr-29": {
+  "busca": "epi trabalho portuário nr 29",
+  "autocompletar_de": "epi trabalho portuário",
+  "autocompletar": [
+   "epi portuario",
+   "epi no porto",
+   "epi portugues",
+   "epi português",
+   "epi trabalho significado"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Qual é o salário médio de um trabalhador portuário no Brasil?",
+   "Qual a Norma Regulamentadora NR que trata de EPI?",
+   "Quais os principais riscos na atividade portuária?",
+   "Qual é o objetivo da NR 29?"
+  ],
+  "outras_pesquisas": [],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "miller.adv.br",
+    "titulo": "Segurança e saúde no trabalho portuário – responsabilidades - Advocacia Ruy de Mello Miller"
+   },
+   {
+    "pos": 2,
+    "fonte": "Scribd",
+    "titulo": "NR 29: Segurança no Trabalho Portuário | PDF | Mediação | Enfermagem"
+   },
+   {
+    "pos": 3,
+    "fonte": "Basis TRT2",
+    "titulo": "Norma Regulamentadora n. 29 [NR 29]"
+   },
+   {
+    "pos": 4,
+    "fonte": "Super SIPAT",
+    "titulo": "NR 29: tudo o que você precisa saber sobre segurança no setor portuário"
+   },
+   {
+    "pos": 5,
+    "fonte": "Instagram · vannuchi.eng",
+    "titulo": "A NR-29 estabelece requisitos de segurança e saúde para o trabalho portuário, incluindo ..."
+   },
+   {
+    "pos": 6,
+    "fonte": "LandSea Group",
+    "titulo": "Uso de EPIs: A Importância da Segurança no Setor Portuário"
+   },
+   {
+    "pos": 7,
+    "fonte": "Slideshare",
+    "titulo": "NR 29 DMR | PPTX"
+   },
+   {
+    "pos": 8,
+    "fonte": "Slideshare",
+    "titulo": "SEGURANÇA E SAÚDE NO TRABALHO PORTUÁRIO - Manual Técnico da NR 29"
+   }
+  ]
+ }
+}

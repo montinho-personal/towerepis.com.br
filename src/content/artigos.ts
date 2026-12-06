@@ -9164,8 +9164,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'O que a NR-29 pede de EPI no cais, no convés e no porão: colete salva-vidas na amarração, sinaleiro visível à noite e porão avaliado como espaço confinado.',
     publicado: '2026-10-15',
-    atualizado: '2026-10-15',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-06',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Proteção',
     blocos: [
       {
@@ -9320,6 +9320,16 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'Porão de navio é espaço confinado?',
         resposta:
           'Pode ser. A NR-29 manda verificar, na inspeção das condições de segurança, se o porão e seus acessos caracterizam espaço confinado pela NR-33. Quando caracterizam, a entrada exige avaliação da atmosfera, permissão de entrada, vigia e monitoramento contínuo.',
+      },
+      {
+        pergunta: 'Qual é o objetivo da NR-29?',
+        resposta:
+          'Estabelecer as medidas de prevenção em segurança e saúde no trabalho portuário e as diretrizes para o gerenciamento dos riscos ocupacionais (item 29.1.1). Ela vale a bordo e em terra, em instalações públicas ou privadas, dentro ou fora do porto organizado, e nos terminais retroportuários. O EPI em si, com CA e regras de fornecimento, segue a NR-6.',
+      },
+      {
+        pergunta: 'Quais são os principais riscos no trabalho portuário?',
+        resposta:
+          'Variam pelo lugar da operação. Na amarração, a NR-29 cita a queda ao mar e no mesmo nível, a prensagem de membros, o rompimento de cabos e espias e o esforço excessivo. No convés, a queda de carga suspensa. No porão, a queda no acesso por escada vertical e o ar, quando o porão é espaço confinado ou a carga pode reduzir o oxigênio ou soltar gás tóxico. Somam-se a poeira dos granéis e o ruído e os gases dos navios roll-on/roll-off.',
       },
     ],
   },
