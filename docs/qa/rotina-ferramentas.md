@@ -15,8 +15,8 @@ cada três dias.
 |---|---|---|---|---|---|
 | 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-05 (0ee1ac4) |
 | 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-05 (0ee1ac4) |
-| 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-03 (fafbcee) |
-| 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-03 (fafbcee) |
+| 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-06 (2abbfeb) |
+| 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-06 (2abbfeb) |
 | 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-05 (4596a25) |
 | 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-05 (4596a25) |
 
@@ -313,3 +313,38 @@ Correções:
   320px, a coluna de perguntas frequentes das páginas ainda rola para o lado
   (zoom de 400% passa). Lista com milhares de linhas leva segundos para
   importar.
+
+**06/12/2026 — rodada 8: qual calçado usar e formulário de orçamento.** Seis
+especialistas, no build de produção. Correções:
+
+- Qual calçado: duplo toque em "Voltar" trocava uma resposta anterior sem a
+  pessoa ver (12 de 33 casos; o resultado chegava a mudar de categoria) —
+  Voltar agora divide a trava das respostas (500 ms), e a tela dos incômodos
+  ganhou folga (550 ms); 0 de 18 depois. A resposta escolhida não aparecia
+  marcada ao voltar (a borda perdia pela ordem do CSS; na pergunta 1 não havia
+  estilo nenhum). "Outro" fazia a página saltar e escondia o foco sob o
+  cabeçalho: o foco vai ao campo. Título da pergunta mais alto (as duas folgas
+  somavam 11rem). WhatsApp avisa nova aba; "Link copiado" é anunciado; grupo
+  duplicado e seta do Voltar fora do leitor; hifenização no texto ampliado.
+  Leitura "EPI para eletricista" aparecia duas vezes. Texto da página alinhado
+  à tela: a categoria também muda com pé dentro de líquido; "não sei" existe em
+  quatro perguntas, não em todas; aviso do isolante limitado à classe I (NBR
+  16603), como o artigo de origem. Link com chaves em maiúsculas sai limpo.
+- Orçamento: Enter repetido em Remover criava item vazio; remover mandava o
+  foco para "Adicionar", fora da tela — agora vai ao item que subiu, com
+  anúncio da remoção. Dicas ligadas aos campos por aria-describedby; caixas da
+  grade em colunas pela largura (com texto a 200% não cortam mais o número).
+  Duplo clique em link de nova aba (política de privacidade) abria duas abas:
+  a trava global agora vale para todo link de nova aba, por destino.
+- Site inteiro: com texto a 200% em 320px, o "1995" do rodapé e as perguntas
+  do FAQ empurravam a página para o lado — agora 320 nas quatro ferramentas e
+  no orçamento (pendência da rodada 7 resolvida nessas páginas).
+- Contas conferidas: Qual calçado, 326 percursos e 19.772 comparações (0
+  divergência de categoria, cartão, aviso, mensagem e link; 12 registros de
+  leitura repetida, corrigidos); orçamento, 299 orçamentos sorteados e 28 de
+  borda, 2.738 checagens, 0 divergência.
+- Pendente: a página inicial ainda rola para o lado com texto a 200% em 320px
+  (cartões "Para mim"/"Para a equipe"). Orçamento: item sem categoria no meio
+  renumera a mensagem ("item 3" na tela, "2)" na mensagem); totais sem ponto
+  de milhar; limite conta caracteres, não o tamanho do link; "Quantidade: N"
+  sem unidade. Link do Qual calçado aceita incomodos=nenhum.peso.
