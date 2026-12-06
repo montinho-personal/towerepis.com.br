@@ -216,7 +216,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
     if (lido) {
       setR(lido)
       setPronto(true)
-    } else if (/(^|[?&])(atividade|para|equipe|impacto|perfuracao|piso|oleo|eletricidade|quimico|jornada|calor|incomodos)=/.test(qs)) {
+    } else if (/(^|[?&])(atividade|para|equipe|impacto|perfuracao|piso|oleo|eletricidade|quimico|jornada|calor|incomodos)=/i.test(qs)) {
       // Qualquer parâmetro da ferramenta, não só a atividade: um link sem
       // atividade=... ficava na barra (QA de 03/12). Só utm e afins ficam.
       // Link inválido: as perguntas começam do zero e a URL errada sai da barra.
@@ -248,7 +248,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
     (campo: keyof Respostas, valor: unknown, extra: Parcial = {}) => {
       if (campo !== 'incomodos') {
         const agora = Date.now()
-        if (agora - ultimaResposta.current < 450) return
+        if (agora - ultimaResposta.current < 500) return
         ultimaResposta.current = agora
       }
       if (!iniciou.current) {
@@ -284,6 +284,12 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
   )
 
   function voltar() {
+    // Duplo toque em Voltar: o segundo caía numa opção da tela anterior e
+    // trocava uma resposta sem a pessoa ver (QA de 06/12). Voltar e responder
+    // dividem a mesma trava, contada a partir de qualquer troca de tela.
+    const agora = Date.now()
+    if (agora - ultimaResposta.current < 500) return
+    ultimaResposta.current = agora
     if (passo > 0) setPasso((p) => p - 1)
   }
 
@@ -593,7 +599,7 @@ const Incomodos = forwardRef<HTMLHeadingElement, { selecionados: Incomodo[]; onC
     // 450ms das respostas não cobria esta tela.
     const montou = useRef(Date.now())
     function alternar(v: Incomodo) {
-      if (Date.now() - montou.current < 450) return
+      if (Date.now() - montou.current < 550) return
       setLista((atual) => {
         if (v === 'nenhum') return atual.includes('nenhum') ? [] : ['nenhum']
         const sem = atual.filter((i) => i !== 'nenhum')
