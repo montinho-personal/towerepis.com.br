@@ -313,6 +313,9 @@ export function FormularioCotacao() {
         type="button"
         ref={botaoAdicionar}
         onClick={() => {
+          // O Remover manda o foco para cá: Enter ou Espaço repetido no Remover
+          // caía neste botão e criava um item vazio (QA de 06/12).
+          if (Date.now() - ultimoRemover.current < 700) return
           const novo = novoItem()
           setItens((l) => [...l, novo])
           // Foco na categoria do item novo, que é o próximo passo.

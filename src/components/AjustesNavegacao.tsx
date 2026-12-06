@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 /**
  * Dois ajustes do site inteiro, num lugar só (QA das ferramentas de 04/12).
  *
- * 1. DUPLO CLIQUE NO WHATSAPP. Dois cliques ou dois toques rápidos num link
+ * 1. DUPLO CLIQUE NO WHATSAPP (e em todo link que abre nova aba). Dois cliques ou dois toques rápidos num link
  *    de WhatsApp abriam duas abas — em todos os botões do site, menos na barra,
  *    que tinha a trava própria desde 28/11. Um ouvinte só, na fase de captura,
  *    cobre cabeçalho, menu, rodapé, CTAs do corpo e ferramentas: o segundo
@@ -19,17 +19,21 @@ import { useEffect } from 'react'
  */
 export function AjustesNavegacao() {
   useEffect(() => {
-    let ultimo = 0
+    // Um relógio por destino: todo WhatsApp conta como um só; os demais, por endereço.
+    const ultimo = new Map<string, number>()
     const aoClicar = (ev: MouseEvent) => {
       const a = (ev.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
-      if (!a || !/^(wa\.me|(api|web)\.whatsapp\.com)$/.test(a.hostname)) return
+      // WhatsApp e qualquer link que abre em nova aba (política de
+      // privacidade no orçamento abria duas abas, QA de 06/12).
+      if (!a || !(/^(wa\.me|(api|web)\.whatsapp\.com)$/.test(a.hostname) || a.target === '_blank')) return
+      const chave = /whatsapp|wa\.me/.test(a.hostname) ? 'whatsapp' : a.href
       const agora = Date.now()
-      if (agora - ultimo < 1000) {
+      if (agora - (ultimo.get(chave) ?? 0) < 1000) {
         ev.preventDefault()
         ev.stopImmediatePropagation()
         return
       }
-      ultimo = agora
+      ultimo.set(chave, agora)
     }
     let relogio = 0
     const aoVoltar = () => {
