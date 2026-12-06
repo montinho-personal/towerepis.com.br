@@ -139,8 +139,13 @@ function completo(r: Parcial): r is Respostas {
  * por cima da tela num dos caminhos — e o Playwright acusar "elemento
  * instável". Aqui fora, os botões só remontam quando a tela muda.
  */
+// Cor de borda e fundo ficam em opcao(): com as duas no mesmo className, a
+// border-rule-strong vencia a border-ink pela ordem do CSS e a resposta
+// escolhida não aparecia marcada ao voltar (QA de 06/12).
+const opcao = (ativo: boolean) =>
+  `${OPCAO} ${ativo ? 'border-ink bg-paper-2 ring-1 ring-ink' : 'border-rule-strong bg-paper'}`
 const OPCAO =
-  'group flex w-full items-center gap-4 border border-rule-strong bg-paper px-5 py-4 text-left font-display text-[1.02rem] font-semibold leading-snug transition-colors hover:border-ink hover:bg-paper-2 focus-visible:border-ink focus-visible:bg-paper-2 min-h-[3.5rem]'
+  'group flex w-full items-center gap-4 border px-5 py-4 text-left font-display text-[1.02rem] font-semibold leading-snug transition-colors hover:border-ink hover:bg-paper-2 focus-visible:border-ink focus-visible:bg-paper-2 min-h-[3.5rem]'
 
 function Botoes<T extends string>({
   opcoes,
@@ -164,7 +169,7 @@ function Botoes<T extends string>({
         <button
           key={o.valor}
           type="button"
-          className={`${OPCAO} ${atual === o.valor ? 'border-ink bg-paper-2' : ''}`}
+          className={opcao(atual === o.valor)}
           aria-pressed={atual === o.valor}
           onClick={() => responder(campo, o.valor)}
         >
@@ -221,7 +226,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
 
   // Foco na pergunta a cada tela — sem deixar o focus() rolar, porque ele
   // usa a posição de antes do layout assentar. A rolagem é feita depois,
-  // pela posição real, com margem para o cabeçalho fixo (scroll-mt-24).
+  // pela posição real, com margem para o cabeçalho fixo (scroll-mt-4).
   // Na primeira renderização não mexe: a página abria já rolada até a
   // pergunta, com o foco nela, pulando o título e o aviso (QA 27/11/2026).
   const primeiraTela = useRef(true)
@@ -301,7 +306,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
 
   /* ------------------------------------------------------------ perguntas */
   return (
-    <div className="max-w-2xl [overflow-wrap:anywhere]" data-ferramenta={FERRAMENTA}>
+    <div className="max-w-2xl hyphens-auto [overflow-wrap:anywhere]" data-ferramenta={FERRAMENTA}>
       {/* Progresso: goal gradient. O contador é anunciado; a barra é decorativa. */}
       <div className="mb-8">
         <p className="eyebrow" aria-live="polite" aria-atomic="true">
@@ -320,20 +325,26 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'atividade' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-24 text-2xl focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-4 text-2xl focus:outline-none sm:text-3xl">
               Onde você trabalha?
             </h2>
             <p className="mt-2 text-sm text-ink-3">Não precisa saber termos técnicos. Nas perguntas de impacto, perfuração, eletricidade e produto químico dá para responder “não sei”.</p>
           </legend>
-          <div className="mt-6 grid gap-2 sm:grid-cols-2" role="group" aria-labelledby="pergunta">
+          <div className="mt-6 grid gap-2 sm:grid-cols-2">
             {ATIVIDADES.map((o) => (
               <button
                 key={o.valor}
                 type="button"
-                className={OPCAO}
+                className={opcao(r.atividade === o.valor)}
                 aria-pressed={r.atividade === o.valor}
                 onClick={() => {
-                  if (o.valor === 'outro') setR({ ...r, atividade: 'outro' })
+                  // O formulário do "Outro" fazia a página saltar (ancoragem de
+                  // rolagem) e o botão com foco ia para baixo do cabeçalho: o foco
+                  // vai direto ao campo (QA de 06/12).
+                  if (o.valor === 'outro') {
+                    setR({ ...r, atividade: 'outro' })
+                    requestAnimationFrame(() => document.getElementById('outro')?.focus())
+                  }
                   else responder('atividade', o.valor)
                 }}
               >
@@ -373,7 +384,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'para' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-24 text-2xl focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-4 text-2xl focus:outline-none sm:text-3xl">
               O calçado é para você ou para uma equipe?
             </h2>
           </legend>
@@ -384,7 +395,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'equipe' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-24 text-2xl focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-4 text-2xl focus:outline-none sm:text-3xl">
               Quantas pessoas, mais ou menos?
             </h2>
           </legend>
@@ -401,7 +412,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'impacto' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-24 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
               <span className="mt-1 shrink-0 text-tower-red"><IconeImpacto /></span>
               <span>Existe risco de algo pesado cair ou prensar o seu pé?</span>
             </h2>
@@ -414,7 +425,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'perfuracao' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-24 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
               <span className="mt-1 shrink-0 text-tower-red"><IconePerfuracao /></span>
               <span>Há material pontiagudo no chão?</span>
             </h2>
@@ -427,7 +438,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'piso' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-24 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
               <span className="mt-1 shrink-0 text-tower-red"><IconeAgua /></span>
               <span>Como é o piso onde você passa a maior parte do dia?</span>
             </h2>
@@ -449,7 +460,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'oleo' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-24 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
               <span className="mt-1 shrink-0 text-tower-red"><IconeOleo /></span>
               <span>Tem óleo, graxa ou gordura no piso?</span>
             </h2>
@@ -470,7 +481,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'eletricidade' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-24 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
               <span className="mt-1 shrink-0 text-tower-red"><IconeEletricidade /></span>
               <span>Você trabalha próximo a eletricidade?</span>
             </h2>
@@ -483,7 +494,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'quimico' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-24 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
               <span className="mt-1 shrink-0 text-tower-red"><IconeQuimico /></span>
               <span>Tem contato com produto químico?</span>
             </h2>
@@ -506,7 +517,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'jornada' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-24 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
               <span className="mt-1 shrink-0 text-tower-red"><IconeCaminhada /></span>
               <span>Como é o seu dia em pé?</span>
             </h2>
@@ -528,7 +539,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'calor' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-24 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
               <span className="mt-1 shrink-0 text-tower-red"><IconeCalor /></span>
               <span>O ambiente é muito quente?</span>
             </h2>
@@ -548,7 +559,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       <div className="mt-8 flex items-center justify-between">
         {passo > 0 ? (
           <button type="button" onClick={voltar} className="inline-flex min-h-11 items-center font-display text-sm font-bold text-ink-2 underline underline-offset-4">
-            ← Voltar
+            <span aria-hidden="true">←</span> Voltar
           </button>
         ) : (
           <span className="text-sm text-ink-3">Leva menos de 1 minuto. Resultado gratuito, sem cadastro.</span>
@@ -592,13 +603,13 @@ const Incomodos = forwardRef<HTMLHeadingElement, { selecionados: Incomodo[]; onC
     return (
       <fieldset>
         <legend className="w-full">
-          <h2 id="pergunta" ref={ref} tabIndex={-1} className="flex scroll-mt-24 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
+          <h2 id="pergunta" ref={ref} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
             <span className="mt-1 shrink-0 text-tower-red"><IconeConforto /></span>
             <span>O que mais incomoda em calçado de trabalho?</span>
           </h2>
           <p className="mt-2 text-sm text-ink-3">Pode escolher mais de um. Última pergunta.</p>
         </legend>
-        <div className="mt-6 grid gap-2 sm:grid-cols-2" role="group" aria-labelledby="pergunta">
+        <div className="mt-6 grid gap-2 sm:grid-cols-2">
           {INCOMODOS.map((o) => {
             const ativo = lista.includes(o.valor)
             return (
@@ -686,7 +697,7 @@ function Resultado({
   const cartao = 'border border-rule bg-paper p-5'
 
   return (
-    <div className="max-w-3xl [overflow-wrap:anywhere]" data-ferramenta={FERRAMENTA} data-resultado={res.familia.chave}>
+    <div className="max-w-3xl hyphens-auto [overflow-wrap:anywhere]" data-ferramenta={FERRAMENTA} data-resultado={res.familia.chave}>
       <p className="eyebrow eyebrow-red">Seu perfil de calçado</p>
       <h2 ref={foco} tabIndex={-1} className="mt-3 scroll-mt-28 text-2xl focus:outline-none sm:text-3xl lg:text-4xl">
         {res.insuficiente ? 'Seu cenário precisa de uma avaliação mais específica' : res.familia.nome}
@@ -800,6 +811,7 @@ function Resultado({
           >
             <IconeWhatsApp />
             {b2b ? 'Solicitar orçamento para minha equipe' : 'Falar com a Tower no WhatsApp'}
+            <span className="sr-only">{b2b ? ' (WhatsApp, abre em nova aba)' : ' (abre em nova aba)'}</span>
           </a>
           {b2b && (
             <Link href={`/ferramentas/grade-de-numeracao/?calcado=${res.familia.chave}`} className="btn btn-linha" onClick={() => rastrearCta('montar-grade', CAMINHO)}>
@@ -897,6 +909,7 @@ function Resultado({
         <button type="button" onClick={compartilhar} className="inline-flex min-h-11 items-center font-display text-sm font-bold underline underline-offset-4">
           {copiado ? 'Link copiado' : 'Compartilhar meu resultado'}
         </button>
+        <span role="status" className="sr-only">{copiado ? 'Link do resultado copiado.' : ''}</span>
         <button type="button" onClick={refazer} className="inline-flex min-h-11 items-center font-display text-sm font-bold text-ink-2 underline underline-offset-4">
           Refazer o teste
         </button>
