@@ -65,6 +65,8 @@ export function FormularioCotacao() {
   const [falhaCopia, setFalhaCopia] = useState(false)
   const ultimoEnvio = useRef(0)
   const botaoAdicionar = useRef<HTMLButtonElement>(null)
+  // Remover renumera os itens: o leitor de tela ouvia nada (QA de 06/12).
+  const [avisoRemocao, setAvisoRemocao] = useState('')
   // Só algarismos, até 5: "-3", "1e3", "1.5" e números enormes não entram.
   // Guarda o que a pessoa digitou. Tirar a pontuação trocava o número em
   // silêncio: "1,5" virava 15, "-3" virava 3 e colar 100.000 mandava 10.000
@@ -179,11 +181,18 @@ export function FormularioCotacao() {
                       // subia para o lugar do botão (QA de 03/12).
                       if (Date.now() - ultimoRemover.current < 700) return
                       ultimoRemover.current = Date.now()
+                      const vizinho = itens[indice + 1] ?? itens[indice - 1]
                       setItens((l) => l.filter((i) => i.id !== item.id))
-                      // O botão some junto com o item; sem isto o foco caía no body.
-                      // Sem rolar: a rolagem suave até o fim da lista punha o segundo
-                      // toque em outro alvo.
-                      requestAnimationFrame(() => botaoAdicionar.current?.focus({ preventScroll: true }))
+                      setAvisoRemocao(`Item ${indice + 1} removido. ${itens.length - 1 === 1 ? 'Resta 1 item.' : `Restam ${itens.length - 1} itens.`}`)
+                      // O botão some junto com o item; o foco ia para "Adicionar",
+                      // no fim da lista e fora da tela (QA de 06/12). Vai para a
+                      // categoria do item que subiu para o lugar, ou do anterior.
+                      // Sem rolagem suave: ela punha o segundo toque em outro alvo.
+                      requestAnimationFrame(() => {
+                        const el = vizinho ? document.getElementById(`cat-${vizinho.id}`) : botaoAdicionar.current
+                        el?.focus({ preventScroll: true })
+                        el?.scrollIntoView({ block: 'nearest' })
+                      })
                     }}
                     aria-label={`Remover o item ${indice + 1}`}
                     className="inline-flex min-h-11 items-center font-display text-sm font-semibold text-ink-3 underline underline-offset-4 hover:text-tower-red"
@@ -222,9 +231,10 @@ export function FormularioCotacao() {
                         Detalhe, do seu jeito<span className="sr-only"> (item {indice + 1})</span>{' '}
                         <span className="font-normal text-ink-3">(opcional)</span>
                       </label>
-                      <p className="mt-1 text-sm text-ink-3">{cat.exemplo}</p>
+                      <p id={`desc-dica-${item.id}`} className="mt-1 text-sm text-ink-3">{cat.exemplo}</p>
                       <input
                         id={`desc-${item.id}`}
+                        aria-describedby={`desc-dica-${item.id}`}
                         type="text"
                         value={item.descricao}
                         onChange={(e) => atualizar(item.id, { descricao: e.target.value })}
@@ -239,11 +249,11 @@ export function FormularioCotacao() {
                         <legend className={rotulo}>
                           Quantos pares de cada numeração?<span className="sr-only"> (item {indice + 1})</span>
                         </legend>
-                        <p className="mt-1 text-sm text-ink-3">
+                        <p id={`grade-dica-${item.id}`} className="mt-1 text-sm text-ink-3">
                           Preencha só as que precisar. Se for um par só, marque 1 na sua
                           numeração.
                         </p>
-                        <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8">
+                        <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2 sm:grid-cols-8">
                           {NUMERACOES.map((n) => (
                             <label key={n} className="block">
                               <span className="block text-center font-display text-xs font-bold text-ink-2">
@@ -258,7 +268,7 @@ export function FormularioCotacao() {
                                   atualizarNumeracao(item.id, n, entrada(e.target.value))
                                 }
                                 aria-invalid={invalida(item.numeracao[n]) || undefined}
-                                aria-describedby={invalida(item.numeracao[n]) ? `grade-erro-${item.id}` : undefined}
+                                aria-describedby={invalida(item.numeracao[n]) ? `grade-erro-${item.id}` : `grade-dica-${item.id}`}
                                 className={`mt-1 min-h-11 w-full border ${invalida(item.numeracao[n]) ? 'border-tower-red' : 'border-campo'} bg-paper px-1 py-2 text-center text-base focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink`}
                               />
                             </label>
@@ -309,6 +319,7 @@ export function FormularioCotacao() {
         })}
       </ol>
 
+      <p role="status" className="sr-only">{avisoRemocao}</p>
       <button
         type="button"
         ref={botaoAdicionar}

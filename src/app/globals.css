@@ -469,6 +469,9 @@
     min-height: 3.25rem;
   }
   .faq-item > summary::-webkit-details-marker { display: none; }
+  /* Texto a 200% em 320px: palavra longa da pergunta empurrava o sinal para
+     fora da tela (QA de 06/12). */
+  .faq-item > summary > span:first-child { min-width: 0; overflow-wrap: anywhere; }
   .faq-item > summary:hover { color: var(--color-tower-red); }
 
   /* O marcador: um "+" que vira "−" ao abrir. Só transform, que é

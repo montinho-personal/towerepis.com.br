@@ -191,7 +191,7 @@ export default function QualCalcadoUsar() {
       </Secao>
 
       <Secao className="wrap">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <div>
             <Perguntas perguntas={PERGUNTAS} />
           </div>
