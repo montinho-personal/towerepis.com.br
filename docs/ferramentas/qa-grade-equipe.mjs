@@ -126,7 +126,7 @@ async function rodar(vp) {
     await p.fill('#p-nome', 'Maria Lima'); await p.selectOption('#p-numero', 'pendente'); await p.fill('#p-grupo', 'Limpeza')
     await p.keyboard.press('Enter')
     await p.getByText('Colar uma lista ou importar planilha').click()
-    await p.fill('#colar', 'João Pereira, 42, Logística\nAna Dias; 36; Limpeza\nZé; 52\nCarlos Souza, 40, Expedição')
+    await p.fill('#colar', 'nome, numeração, setor\nJoão Pereira, 42, Logística\nAna Dias; 36; Limpeza\nZé; 52\nCarlos Souza, 40, Expedição')
     await p.getByRole('button', { name: 'Interpretar lista' }).click()
     if (!(await p.getByText('3 pessoas adicionadas.').count())) problemas.push(`${n}: importação não disse 3 adicionadas`)
     if (!(await p.getByText(/fora da faixa/).count())) problemas.push(`${n}: linha fora da faixa sem aviso`)

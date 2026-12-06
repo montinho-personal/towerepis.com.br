@@ -207,7 +207,9 @@ if (!/fora da faixa/.test(imp.ignoradas[0]?.motivo ?? '')) f('importação: moti
   eq(tab('Setor\tNº\tNome\nLimpeza\t36\tXenia Barros\tAuxiliar\t'), [['Limpeza Xenia Barros Auxiliar', 36, '']], 'coluna a mais: tudo vira nome')
   eq(g.interpretarLista('Xavier,40\rAna,41').pessoas.map((p) => p.numero), [40, 41], 'quebra de linha só com CR')
   // campo entre aspas com vírgula
-  eq(g.interpretarLista('"Silva, João";40;Expedição').pessoas.map((p) => [p.nome, p.grupo]), [['Silva, João', 'Expedição']], 'campo entre aspas com vírgula')
+  eq(g.interpretarLista('nome;numeração;setor\n"Silva, João";40;Expedição').pessoas.map((p) => [p.nome, p.grupo]), [['Silva, João', 'Expedição']], 'campo entre aspas com vírgula')
+  // Sem cabeçalho, todo texto vira nome: nada sai como setor (decisão de 06/12/2026).
+  eq(g.interpretarLista('Limpeza; 40; Carlos Souza\n"Silva, João";40;Expedição').pessoas.map((p) => [p.nome, p.grupo ?? '']), [['Limpeza Carlos Souza', ''], ['Silva, João Expedição', '']], 'sem cabeçalho: tudo vira nome')
   // emoji cortado não derruba a mensagem
   const emo = 'x'.repeat(79) + '😀'
   const setor = 'y'.repeat(39) + '😀'

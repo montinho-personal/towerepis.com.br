@@ -430,8 +430,9 @@ export const novoId = () => `p${Date.now().toString(36)}${(seq++).toString(36)}`
  *   Carlos,40            Carlos; 40; Expedição       40
  *   João — 42 — Logística  Ana<TAB>36<TAB>Limpeza      Paulo, ?
  *
- * A numeração é o único campo que é número inteiro dentro da faixa. O
- * primeiro texto antes dela é o nome; o primeiro texto depois, o grupo.
+ * A numeração é o único campo que é número inteiro dentro da faixa. Sem
+ * cabeçalho, todo texto da linha é nome; o setor só vem de uma linha de
+ * títulos ("nome; numeração; setor") ou do campo da tela.
  * Número fora da faixa (uma matrícula, por exemplo) conta como texto. Linha
  * sem numeração válida não vira chute: vai para a lista de ignoradas, a não
  * ser que diga explicitamente que o número está pendente.
@@ -522,13 +523,12 @@ export function interpretarLista(texto: string): Importacao {
       // Linha que não bate com o cabeçalho: não dá para saber qual texto é o
       // setor. PRIVACIDADE: tudo vira nome, que nunca sai do navegador.
       nome = [...antes, ...depois].join(' ') || undefined
-    } else if (!antes.length && depois.length >= 2) {
-      // Número primeiro e dois textos depois, sem cabeçalho: não dá para saber
-      // qual é o nome e qual é o setor. Tudo vira nome, que nunca sai daqui.
-      nome = depois.join(' ')
     } else {
-      nome = antes.length ? antes.join(' ') : depois.shift()
-      grupo = depois[0]
+      // Sem cabeçalho não dá para saber qual texto é o nome e qual é o setor
+      // ("Limpeza; 40; Carlos"). PRIVACIDADE: tudo vira nome, que nunca sai do
+      // navegador. Para separar por setor, a lista começa com uma linha de
+      // títulos (decisão do Renato, 06/12/2026).
+      nome = [...antes, ...depois].join(' ') || undefined
     }
     pessoas.push({
       id: novoId(),

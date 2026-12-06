@@ -305,8 +305,11 @@ Correções:
 - Testes ajustados: `qa-tamanho-botina` espera a trava de 450 ms depois de
   cada troca e de cada erro; `qa-tamanho-botina-logica` e
   `qa-grade-equipe-logica` ganharam os casos de duas casas e de lista do Excel.
-- Pendente: sem cabeçalho, "Limpeza; 40; Carlos" ainda faz do texto depois do
-  número um setor (regra declarada; decisão do Renato). Com texto a 200% em
+- 06/12, decisão do Renato: sem linha de títulos, todo texto da linha vira
+  nome ("Limpeza; 40; Carlos" não manda mais "Carlos" como setor). Setor vem do
+  cabeçalho ou do campo da tela; a ajuda e o exemplo da caixa mostram a linha
+  de títulos.
+- Pendente: com texto a 200% em
   320px, a coluna de perguntas frequentes das páginas ainda rola para o lado
   (zoom de 400% passa). Lista com milhares de linhas leva segundos para
   importar.

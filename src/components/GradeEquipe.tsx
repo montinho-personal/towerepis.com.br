@@ -691,9 +691,10 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
       <details className="mt-5 border border-rule p-4">
         <summary className="flex min-h-11 cursor-pointer items-center font-display font-bold">Colar uma lista ou importar planilha</summary>
         <p className="mt-2 text-sm text-ink-2">
-          Uma pessoa por linha, com a numeração em qualquer posição: <code>Carlos, 40</code>,{' '}
-          <code>Ana; 36; Limpeza</code> ou só <code>40</code>. Para quem ainda não sabe, escreva{' '}
-          <code>?</code> ou <code>pendente</code>.
+          Uma pessoa por linha, com a numeração em qualquer posição: <code>Carlos, 40</code> ou só{' '}
+          <code>40</code>. Para quem ainda não sabe, escreva <code>?</code> ou <code>pendente</code>. Para
+          separar por setor, comece com a linha de títulos <code>nome, numeração, setor</code> (em
+          qualquer ordem).
         </p>
         <label htmlFor="colar" className="sr-only">
           Lista para colar
@@ -703,7 +704,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
           value={colado}
           onChange={(e) => setColado(e.target.value)}
           rows={5}
-          placeholder={'Carlos, 40, Expedição\nJoão, 42, Logística\nAna, 36, Limpeza'}
+          placeholder={'nome, numeração, setor\nCarlos, 40, Expedição\nJoão, 42, Logística'}
           className="mt-3 w-full border border-campo bg-paper p-3 font-mono text-sm focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
         />
         <div className="mt-3 flex flex-wrap items-center gap-3">
