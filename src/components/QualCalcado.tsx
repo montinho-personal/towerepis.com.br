@@ -323,7 +323,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
             <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-24 text-2xl focus:outline-none sm:text-3xl">
               Onde você trabalha?
             </h2>
-            <p className="mt-2 text-sm text-ink-3">Não precisa saber termos técnicos. Você pode escolher “não sei” nas próximas.</p>
+            <p className="mt-2 text-sm text-ink-3">Não precisa saber termos técnicos. Nas perguntas de impacto, perfuração, eletricidade e produto químico dá para responder “não sei”.</p>
           </legend>
           <div className="mt-6 grid gap-2 sm:grid-cols-2" role="group" aria-labelledby="pergunta">
             {ATIVIDADES.map((o) => (
@@ -855,7 +855,10 @@ function Resultado({
         <div className="mt-10">
           <h3 className="eyebrow">Para entender melhor cada escolha</h3>
           <ul className="mt-4 flex flex-wrap gap-2">
-            {[...(res.paginaAtividade ? [res.paginaAtividade] : []), ...res.leituras].map((l) => (
+            {[...(res.paginaAtividade ? [res.paginaAtividade] : []), ...res.leituras]
+              // A página da atividade pode repetir uma leitura (área elétrica): uma vez só (QA de 06/12).
+              .filter((l, i, todas) => todas.findIndex((x) => x.href === l.href) === i)
+              .map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="inline-block border border-rule-strong px-4 py-3 font-display text-[0.8rem] font-semibold transition-colors hover:border-ink hover:bg-paper-2">
                   {l.rotulo}

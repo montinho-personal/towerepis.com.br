@@ -472,7 +472,7 @@ export function calcular(r: Respostas): Resultado {
     // quando a pessoa também respondia piso molhado (QA de 03/12).
     if (molhado || r.piso === 'submerso')
       alertas.push(
-        'Calçado isolante elétrico é ensaiado em ambiente seco. Piso molhado, poça e pé dentro de líquido ficam fora dessa condição, e isso precisa entrar na especificação do responsável técnico.',
+        'O calçado isolante de couro (classe I, NBR 16603) é ensaiado em ambiente seco. Piso molhado, poça e pé dentro de líquido ficam fora dessa condição; bota isolante de borracha segue outras normas. Isso precisa entrar na especificação do responsável técnico.',
       )
     leituras.push({ href: '/conhecimento/epi-para-eletricista-o-que-muda/', rotulo: 'EPI para eletricista: o que muda' })
   } else if (r.eletricidade === 'nao-sei') {
