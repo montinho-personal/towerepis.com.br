@@ -216,7 +216,7 @@ export default function Home() {
           <div className="grid gap-10 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-20">
             <div>
               <p className="eyebrow eyebrow-red">Principal parceria em calçado</p>
-              <p className="numeral mt-4 text-6xl sm:text-7xl">Bompel</p>
+              <p className="numeral mt-4 text-6xl [overflow-wrap:anywhere] sm:text-7xl">Bompel</p>
             </div>
             <div className="lg:pb-3">
               <p className="max-w-lg text-lg leading-relaxed text-paper/80">
@@ -237,7 +237,7 @@ export default function Home() {
             <div className="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-baseline lg:gap-20">
               <div>
                 <p className="eyebrow text-paper/50">Também trabalhamos</p>
-                <p className="numeral mt-3 text-3xl sm:text-4xl">Sticky Shoes</p>
+                <p className="numeral mt-3 text-3xl [overflow-wrap:anywhere] sm:text-4xl">Sticky Shoes</p>
               </div>
               <div>
                 <p className="max-w-lg leading-relaxed text-paper/70">

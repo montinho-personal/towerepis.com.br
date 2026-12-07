@@ -51,6 +51,11 @@ const EVENTO = 'tower:consentimento'
 
 type Registro = { estado: Estado; versao: number; em: string }
 
+// Escolha desta navegação, para quando o armazenamento está bloqueado: o
+// banner aceitava, a medição ligava, e a política dizia "você ainda não
+// respondeu" (QA de 07/12). Vale só até recarregar, como já era.
+let memoria: Estado | null | undefined
+
 /**
  * `null` significa "ainda não escolheu" — que é diferente de "recusou".
  * Enquanto for null o banner aparece e nada de medição carrega.
@@ -59,21 +64,22 @@ export function lerConsentimento(): Estado | null {
   if (typeof window === 'undefined') return null
   try {
     const bruto = window.localStorage.getItem(CHAVE)
-    if (!bruto) return null
+    if (!bruto) return memoria ?? null
     const r = JSON.parse(bruto) as Registro
     // Registro de versão antiga vale como não respondido: se a finalidade
     // mudou, o consentimento anterior não cobre a finalidade nova.
     if (r.versao !== VERSAO) return null
     return r.estado === 'aceito' || r.estado === 'recusado' ? r.estado : null
   } catch {
-    // Navegador com armazenamento bloqueado cai aqui. O site funciona:
-    // trata como não respondido e nada de medição carrega.
-    return null
+    // Navegador com armazenamento bloqueado cai aqui. O site funciona: vale
+    // a escolha feita nesta navegação, ou "não respondido".
+    return memoria ?? null
   }
 }
 
 export function gravarConsentimento(estado: Estado) {
   if (typeof window === 'undefined') return
+  memoria = estado
   try {
     const r: Registro = { estado, versao: VERSAO, em: new Date().toISOString() }
     window.localStorage.setItem(CHAVE, JSON.stringify(r))
@@ -90,6 +96,7 @@ export function gravarConsentimento(estado: Estado) {
  */
 export function limparConsentimento() {
   if (typeof window === 'undefined') return
+  memoria = null
   try {
     window.localStorage.removeItem(CHAVE)
   } catch {

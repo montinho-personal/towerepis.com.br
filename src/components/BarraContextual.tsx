@@ -158,6 +158,14 @@ export function BarraContextual() {
     if (!naTela || !altura) return
     const raiz = document.documentElement
     raiz.style.scrollPaddingBottom = `${Math.ceil(altura)}px`
+    // A barra aparece depois de o Tab já ter rolado: o elemento com foco
+    // ficava embaixo dela (WCAG 2.4.11, QA de 07/12). Com a folga aplicada,
+    // 'nearest' só rola se ele estiver coberto.
+    const ativo = document.activeElement
+    if (ativo instanceof HTMLElement && ativo !== document.body && !ativo.closest('[aria-label="Atendimento rápido"]')) {
+      const r = ativo.getBoundingClientRect()
+      if (r.bottom > window.innerHeight - altura) ativo.scrollIntoView({ block: 'nearest' })
+    }
     return () => {
       raiz.style.scrollPaddingBottom = ''
     }

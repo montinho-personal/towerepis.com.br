@@ -86,7 +86,7 @@ export function Footer() {
                 className="text-paper underline underline-offset-4"
               >
                 {empresa.whatsapp.exibicao}
-                <span className="sr-only"> (abre em nova aba)</span>
+                <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
               </a>
             </p>
             <p className="mt-1 text-[0.95rem] text-paper/70">

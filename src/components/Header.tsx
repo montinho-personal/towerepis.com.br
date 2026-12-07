@@ -100,11 +100,15 @@ export function Header() {
   // ou zoom de 400% o cabeçalho fixo tomava um terço da tela e, com o
   // banner, escondia o foco (WCAG 2.4.11, QA de 07/12).
   return (
-    <header className={`degrade-marca relative top-0 [@media(min-height:40rem)]:sticky ${aberto ? 'z-50' : 'z-30'} border-b-2 border-ink text-paper`}>
-      {/* Menu aberto fica acima da barra contextual (z-40): no celular baixo a barra
+    <header className={`degrade-marca relative top-0 [@media(min-height:40rem)]:sticky ${aberto ? 'z-[60]' : 'z-30'} border-b-2 border-ink text-paper`}>
+      {/* Menu aberto fica acima da barra contextual (z-40) e do banner de
+          consentimento (z-50, QA de 07/12): no celular baixo a barra
           cobria "Pedir orçamento" e "Falar no WhatsApp" do fim do menu (QA de 28/11). */}
       {/* FITA */}
+      {/* Recolhida, a fita sai do Tab: o link do WhatsApp recebia foco invisível
+          (opacidade 0, QA de 07/12). */}
       <div
+        inert={rolou || undefined}
         className={`overflow-hidden bg-black/25 transition-[max-height,opacity] duration-200 ${
           rolou ? 'max-h-0 opacity-0' : 'max-h-10 opacity-100'
         }`}

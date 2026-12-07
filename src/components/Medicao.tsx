@@ -109,13 +109,21 @@ export function Medicao() {
     if (ultimaVista.current === pathname) return
     ultimaVista.current = pathname
     const local = enderecoSemParametros()
+    const caminho = pathname
     const referenciador = anterior.current ? `${window.location.origin}${anterior.current}` : referenciadorSemParametros()
     window.gtag?.('set', { page_location: local, page_referrer: referenciador })
-    window.gtag?.('event', 'page_view', {
-      page_path: pathname,
-      page_location: local,
-      page_title: document.title,
-    })
+    // Na troca pelo cliente o Next aplica o <title> novo depois deste efeito:
+    // o page_view saía com título vazio (QA de 07/12). Espera o título, até 1s.
+    let tentativas = 0
+    const enviar = () => {
+      if (!document.title && tentativas++ < 20) return void window.setTimeout(enviar, 50)
+      window.gtag?.('event', 'page_view', {
+        page_path: caminho,
+        page_location: local,
+        page_title: document.title,
+      })
+    }
+    window.setTimeout(enviar, 0)
   }, [pathname, estado])
 
   // O banner some ao responder, e com ele o botão que tinha o foco. Quem usa
@@ -197,7 +205,14 @@ function Banner({ onResponder: responderFora }: { onResponder: (e: Estado) => vo
   // O botão que tinha o foco some com o banner. Sem isto o foco caía no
   // <body> e o Tab seguinte voltava ao topo (QA de 28/11). Vai para o início
   // do conteúdo, que é o ponto previsível.
+  // O banner que volta depois de "Apagar minha resposta" aparece sob o dedo:
+  // o segundo toque do duplo toque gravava uma recusa (QA de 07/12).
+  const montouEm = useRef(0)
+  useEffect(() => {
+    montouEm.current = Date.now()
+  }, [])
   const onResponder = (e: Estado) => {
+    if (Date.now() - montouEm.current < 500) return
     const tinhaFoco = !!caixa.current?.contains(document.activeElement)
     responderFora(e)
     if (!tinhaFoco) return
