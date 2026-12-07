@@ -206,8 +206,9 @@ export default function Privacidade() {
             A medição é o único tratamento deste site que depende de você autorizar. O
             pedido é destacado e específico, não vem embutido em nenhum outro aceite, e
             pode ser retirado a qualquer momento na{' '}
-            <Link href="/politica-de-cookies/">política de cookies</Link>, com o mesmo
-            número de cliques que custou dar. Retirar não afeta o que foi tratado
+            <Link href="/politica-de-cookies/">política de cookies</Link>, que fica no
+            rodapé de todas as páginas (link “Cookies”); lá, retirar é um clique, o mesmo
+            que custou dar. Retirar não afeta o que foi tratado
             licitamente antes.
           </p>
           <p>

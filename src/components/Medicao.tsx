@@ -94,12 +94,23 @@ export function Medicao() {
   // Um page_view por página: aceitar de novo na mesma página mandava outro
   // (QA de 04/12).
   const ultimaVista = useRef<string | null>(null)
+  // Na troca de página pelo cliente o document.referrer não muda, e todo
+  // page_view levava o referenciador de entrada (a busca, por exemplo) em
+  // vez da página anterior do site (auditoria de 07/12).
+  const anterior = useRef<string | null>(null)
+  const atual = useRef(pathname)
+  useEffect(() => {
+    if (atual.current === pathname) return
+    anterior.current = atual.current
+    atual.current = pathname
+  }, [pathname])
   useEffect(() => {
     if (estado !== 'aceito' || !carregado.current) return
     if (ultimaVista.current === pathname) return
     ultimaVista.current = pathname
     const local = enderecoSemParametros()
-    window.gtag?.('set', { page_location: local, page_referrer: referenciadorSemParametros() })
+    const referenciador = anterior.current ? `${window.location.origin}${anterior.current}` : referenciadorSemParametros()
+    window.gtag?.('set', { page_location: local, page_referrer: referenciador })
     window.gtag?.('event', 'page_view', {
       page_path: pathname,
       page_location: local,

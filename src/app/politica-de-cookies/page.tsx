@@ -87,8 +87,8 @@ export default function PoliticaCookies() {
 
           <h2 id="tabela">A tabela completa</h2>
           <p>
-            Estes são todos os cookies que este site pode criar. Os dois primeiros só
-            existem depois do seu aceite.
+            Estes são todos os cookies que este site pode criar. Os dois só existem
+            depois do seu aceite.
           </p>
           <table>
             <thead>
@@ -243,7 +243,7 @@ export default function PoliticaCookies() {
           </p>
 
           <p className="text-sm text-ink-3">
-            Última atualização: novembro de 2026. Veja também a{' '}
+            Última atualização: dezembro de 2026. Veja também a{' '}
             <Link href="/politica-de-privacidade/">política de privacidade</Link> e os{' '}
             <Link href="/termos-de-uso/">termos de uso</Link>.
           </p>
