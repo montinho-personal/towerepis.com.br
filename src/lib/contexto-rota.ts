@@ -59,7 +59,12 @@ const MAPA: Record<string, Destino> = {
       'Olá! Vim pelo site da Tower. Preciso de proteção respiratória e gostaria de consultar o que vocês têm disponível.',
   },
   '/a-tower/': { contexto: 'historia' },
-  '/a-tower/helano/': { contexto: 'historia' },
+  // A barra desta página diz "Perguntar ao Helano": a mensagem acompanha a
+  // dúvida técnica, não a apresentação da empresa (auditoria de 07/12).
+  '/a-tower/helano/': {
+    contexto: 'historia',
+    mensagem: 'Olá! Vim pelo site da Tower. Tenho uma dúvida técnica sobre EPI e gostaria de falar com o Helano.',
+  },
   '/conhecimento/': { contexto: 'artigo' },
   '/epi-por-cidade/': { contexto: 'epi-por-cidade' },
   '/contato/': { contexto: 'contato' },

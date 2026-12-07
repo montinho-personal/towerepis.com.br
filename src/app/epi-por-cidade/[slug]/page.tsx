@@ -277,9 +277,11 @@ function PaginaCidade({ slug }: { slug: string }) {
         <CtaLinha
           contexto={c.contexto}
           secao="cidade-meio"
-          mensagem={c.mensagemWhats}
+          // O botão pede orientação, não orçamento: a mensagem acompanha (auditoria
+          // de 07/12). A credencial sai de empresa.ts (regra 9).
+          mensagem={`Olá! Vim pelo site da Tower. Sou de ${c.nome} e queria orientação para escolher o EPI certo para a minha operação.`}
           texto="Não sabe qual item atende a sua operação?"
-          rotulo="Falar com um técnico de segurança"
+          rotulo={`Falar com um ${empresa.socios.helano.credencial.toLowerCase().replace('segurança do trabalho', 'segurança')}`}
         />
       </Secao>
 
