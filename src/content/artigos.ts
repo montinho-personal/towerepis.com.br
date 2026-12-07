@@ -4005,8 +4005,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'Os cinco dados que fazem o primeiro pedido de EPI andar, na ordem em que se levantam. E o que não precisa estar pronto para pedir orçamento.',
     publicado: '2026-09-05',
-    atualizado: '2026-10-21',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-07',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Compra',
     blocos: [
       {
@@ -4176,6 +4176,11 @@ export const ARTIGOS: Artigo[] = [
         ],
       },
       {
+        tipo: 'p',
+        texto:
+          'Quem prefere planilha tem dois atalhos prontos no site. A <a href="/ferramentas/grade-de-numeracao/">grade de numeração da equipe</a> soma os pares por número e baixa um arquivo CSV que abre no Excel. O <a href="/orcamento/">formulário de orçamento</a> monta a mensagem com os itens e a numeração de cada um.',
+      },
+      {
         tipo: 'h2',
         texto: 'O que não precisa estar pronto',
       },
@@ -4281,6 +4286,11 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'Como levantar a numeração sem medir todo mundo?',
         resposta:
           'Perguntando, com uma ressalva. Muita gente informa o número que calça em tênis, e calçado profissional costuma calçar diferente. Um par de amostra por faixa, deixado com a equipe por alguns dias, resolve o que a lista sozinha não resolve.',
+      },
+      {
+        pergunta: 'Existe planilha ou modelo de pedido de EPI?',
+        resposta:
+          'O modelo é uma lista curta: empresa e cidade, cada função com quantas pessoas, os itens, a numeração, o prazo e o CA do que já usa. Para a numeração, a grade da equipe do site soma os pares por número e baixa um CSV que abre no Excel.',
       },
       {
         pergunta: 'Preciso saber o nome do produto para pedir?',

@@ -1,0 +1,51 @@
+{
+ "data": "2026-12-07",
+ "primeiro-pedido-de-epi-como-montar": {
+  "busca": "como fazer pedido de epi",
+  "autocompletar_de": "pedido de epi",
+  "autocompletar": [
+   "pedido de epila",
+   "epic games pedido de amizade",
+   "planilha de pedido de epi",
+   "modelo de pedido de epi",
+   "episodio pedido de casamento monica e chandler",
+   "episodio pedido de casamento b99",
+   "episodio pedido de casamento barney e robin",
+   "episodio pedido de casamento jim e pam",
+   "pedido de tenepes conselho de epicons",
+   "episodio pedido de casamento jake e amy",
+   "id de pedido epic games",
+   "numero de pedido epic games"
+  ],
+  "pessoas_tambem_perguntam": [],
+  "outras_pesquisas": [],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Ipea",
+    "titulo": "https://www.ipea.gov.br/ouvidoria/index.php?option..."
+   },
+   {
+    "pos": 2,
+    "fonte": "Betha Sistemas - Soluções Web",
+    "titulo": "https://e-gov.betha.com.br/baseskin01012/requisito..."
+   },
+   {
+    "pos": 3,
+    "fonte": "Camara Municipal de Pradópolis",
+    "titulo": "req-almoxarifado-janeiro-2018.pdf"
+   },
+   {
+    "pos": 4,
+    "fonte": "in.gov.br",
+    "titulo": "http://www.in.gov.br/autenticiPaPe.html"
+   },
+   {
+    "pos": 5,
+    "fonte": "sistema DPP",
+    "titulo": "https://dpp.anp.gov.br/Iengine/Manual/Visualizar/082"
+   }
+  ]
+ }
+}
