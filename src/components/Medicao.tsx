@@ -249,7 +249,7 @@ function Banner({ onResponder: responderFora }: { onResponder: (e: Estado) => vo
       role="dialog"
       aria-modal="false"
       aria-labelledby="consentimento-titulo"
-      className="band-ink fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-y-auto border-t-2 border-ink focus:outline-none [@media(max-height:500px)]:max-h-[45vh]"
+      className="band-ink fixed inset-x-0 bottom-0 z-50 max-h-[50vh] overflow-y-auto border-t-2 border-ink focus:outline-none [@media(min-height:40rem)]:max-h-[85vh]"
     >
       <div className="wrap py-3 sm:py-6">
         <div className="grid gap-2 sm:gap-5 lg:grid-cols-[1.35fr_1fr] lg:items-start lg:gap-12">
@@ -326,7 +326,10 @@ function Banner({ onResponder: responderFora }: { onResponder: (e: Estado) => vo
 
           {/* Os dois botões dividem a largura em partes iguais: a escolha não
               tem lado favorito. */}
-          <div className="grid grid-cols-2 gap-3 lg:pt-8">
+          {/* Os botões ficam presos ao pé do banner quando ele rola por dentro
+              (tela baixa, zoom, texto ampliado): sem isso só apareciam rolando
+              (QA de 07/12). Coluna em rem: com texto a 200% viram uma coluna. */}
+          <div className="sticky bottom-0 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3 bg-grafite-800 py-2 lg:static lg:pt-8">
             <button
               type="button"
               onClick={() => onResponder('recusado')}

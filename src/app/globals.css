@@ -174,7 +174,10 @@
 
   /* Cabeçalho fixo (56/64px): o foco que sobe com Shift+Tab ficava embaixo
      dele. Na grade da equipe, o placar fixo soma mais ~70px (WCAG 2.4.11). */
-  html { scroll-padding-top: 5rem; }
+  /* Só com o cabeçalho fixo, que agora depende da altura da tela. */
+  @media (min-height: 40rem) {
+    html { scroll-padding-top: 5rem; }
+  }
   /* O placar só fica fixo em tela alta (min-height em rem: fonte grande ou
      zoom também desligam). Fora disso, a folga extra esconderia o foco. */
   @media (min-height: 40rem) {

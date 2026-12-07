@@ -22,14 +22,29 @@ import {
  * esperar recarregar: consentimento retirado que só vale na próxima visita
  * não é consentimento retirado.
  */
+function textoDoEstado(estado: Estado | null) {
+  return estado === 'aceito'
+    ? 'Você aceitou a medição de audiência. O Google Analytics está ativo neste navegador.'
+    : estado === 'recusado'
+      ? 'Você recusou a medição de audiência. Nada do Google é carregado neste navegador.'
+      : 'Você ainda não respondeu. Enquanto isso, nada de medição é carregado.'
+}
+
 export function ControleConsentimento() {
   const [estado, setEstado] = useState<Estado | null>(null)
   const [montou, setMontou] = useState(false)
 
+  // O texto do estado não é região viva: ele mudava de vazio para o estado
+  // gravado logo depois de carregar e era anunciado a cada visita (QA de
+  // 07/12). Só as mudanças feitas aqui ou em outra aba vão para o anúncio.
+  const [anuncio, setAnuncio] = useState('')
   useEffect(() => {
     setEstado(lerConsentimento())
     setMontou(true)
-    return ouvirConsentimento(setEstado)
+    return ouvirConsentimento((e) => {
+      setEstado(e)
+      setAnuncio(textoDoEstado(e))
+    })
   }, [])
 
   function recusar() {
@@ -52,16 +67,11 @@ export function ControleConsentimento() {
   return (
     <div className="border-l-[3px] border-tower-red bg-paper-2 p-5">
       <p className="eyebrow eyebrow-red">Sua escolha</p>
-      <p role="status" className="mt-3 text-[0.95rem] leading-relaxed">
+      <p className="mt-3 text-[0.95rem] leading-relaxed">
         {/* Antes de hidratar não dá para saber, e chutar seria pior. */}
-        {!montou
-          ? '' // vazio até ler a escolha: "Verificando…" era anunciado a cada carga (QA de 04/12)
-          : estado === 'aceito'
-            ? 'Você aceitou a medição de audiência. O Google Analytics está ativo neste navegador.'
-            : estado === 'recusado'
-              ? 'Você recusou a medição de audiência. Nada do Google é carregado neste navegador.'
-              : 'Você ainda não respondeu. Enquanto isso, nada de medição é carregado.'}
+        {montou ? textoDoEstado(estado) : ''}
       </p>
+      <p role="status" className="sr-only">{anuncio}</p>
 
       <div className="mt-4 flex flex-wrap gap-3">
         <button

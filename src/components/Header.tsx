@@ -96,8 +96,11 @@ export function Header() {
   const alturaMarca = rolou ? 'h-9 sm:h-10' : 'h-11 sm:h-14'
   const linha = { top: `${REGUA_DA_MARCA * 100}%` }
 
+  // Fixo só em tela alta (40rem, que cresce com a fonte): com texto a 200%
+  // ou zoom de 400% o cabeçalho fixo tomava um terço da tela e, com o
+  // banner, escondia o foco (WCAG 2.4.11, QA de 07/12).
   return (
-    <header className={`degrade-marca sticky top-0 ${aberto ? 'z-50' : 'z-30'} border-b-2 border-ink text-paper`}>
+    <header className={`degrade-marca relative top-0 [@media(min-height:40rem)]:sticky ${aberto ? 'z-50' : 'z-30'} border-b-2 border-ink text-paper`}>
       {/* Menu aberto fica acima da barra contextual (z-40): no celular baixo a barra
           cobria "Pedir orçamento" e "Falar no WhatsApp" do fim do menu (QA de 28/11). */}
       {/* FITA */}
