@@ -57,6 +57,21 @@ export function BarraContextual() {
 
   const [visivel, setVisivel] = useState(false)
   const [fechada, setFechada] = useState(false)
+  const [focoNaBarra, setFocoNaBarra] = useState(false)
+  // Duplo toque no Fechar: a barra fica inert na hora e ainda desliza por
+  // 300ms, e o segundo toque abria o que estava atrás (QA de 07/12). Por
+  // 500ms depois de fechar, toque e clique em qualquer lugar são engolidos.
+  const fechouEm = useRef(0)
+  useEffect(() => {
+    const engolir = (ev: Event) => {
+      if (Date.now() - fechouEm.current >= 500) return
+      ev.preventDefault()
+      ev.stopPropagation()
+    }
+    const tipos = ['pointerdown', 'mousedown', 'click'] as const
+    tipos.forEach((t) => window.addEventListener(t, engolir, true))
+    return () => tipos.forEach((t) => window.removeEventListener(t, engolir, true))
+  }, [])
   const [ctaNaTela, setCtaNaTela] = useState(false)
   // Começa bloqueada quando existe medição configurada: o servidor não sabe se
   // a pessoa já respondeu, e aparecer sob o banner por um instante é pior do
@@ -173,7 +188,9 @@ export function BarraContextual() {
 
   if (!barra) return null
 
-  const mostrando = visivel && !fechada && !ctaNaTela && !aguardandoBanner
+  // Com o foco dentro, a barra não recolhe por causa de um CTA na tela: ficar
+  // inert tirava o foco para o <body> (WCAG 2.4.3, QA de 07/12).
+  const mostrando = visivel && !fechada && (!ctaNaTela || focoNaBarra) && !aguardandoBanner
 
   return (
     <>
@@ -195,6 +212,10 @@ export function BarraContextual() {
         // aparece — barra invisível que ainda recebe foco é armadilha.
         inert={!mostrando}
         aria-hidden={!mostrando}
+        onFocus={() => setFocoNaBarra(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocoNaBarra(false)
+        }}
       >
         <div className="wrap flex flex-wrap items-center gap-3 py-3 sm:gap-6 sm:py-3.5">
           {/* `break-words` não é enfeite: em 320px a coluna de texto tem 96px,
@@ -243,6 +264,8 @@ export function BarraContextual() {
               // A barra fica inert ao fechar e o foco caía no <body>. Quem fechou
               // pelo teclado volta ao início do conteúdo (QA de 28/11).
               const peloTeclado = ev.detail === 0
+              if (!peloTeclado) fechouEm.current = Date.now()
+              setFocoNaBarra(false)
               setFechada(true)
               if (peloTeclado) {
                 const main = document.getElementById('conteudo')

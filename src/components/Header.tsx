@@ -105,12 +105,12 @@ export function Header() {
           consentimento (z-50, QA de 07/12): no celular baixo a barra
           cobria "Pedir orçamento" e "Falar no WhatsApp" do fim do menu (QA de 28/11). */}
       {/* FITA */}
-      {/* Recolhida, a fita sai do Tab: o link do WhatsApp recebia foco invisível
-          (opacidade 0, QA de 07/12). */}
+      {/* Recolhida, a fita abre quando o link dela recebe foco: ele recebia foco
+          invisível (opacidade 0). Tirar do Tab com inert levava o foco para o
+          <body> ao rolar (QA de 07/12). */}
       <div
-        inert={rolou || undefined}
         className={`overflow-hidden bg-black/25 transition-[max-height,opacity] duration-200 ${
-          rolou ? 'max-h-0 opacity-0' : 'max-h-10 opacity-100'
+          rolou ? 'max-h-0 opacity-0 focus-within:max-h-10 focus-within:opacity-100' : 'max-h-10 opacity-100'
         }`}
       >
         <div className="wrap flex h-8 items-center justify-between gap-4 font-display text-[0.66rem] font-bold uppercase tracking-[0.16em] text-paper">
