@@ -348,3 +348,43 @@ especialistas, no build de produção. Correções:
   renumera a mensagem ("item 3" na tela, "2)" na mensagem); totais sem ponto
   de milhar; limite conta caracteres, não o tamanho do link; "Quantidade: N"
   sem unidade. Link do Qual calçado aceita incomodos=nenhum.peso.
+
+**07/12/2026 — rodada 9: barra contextual e WhatsApp; consentimento e medição.**
+Seis especialistas, no build de produção (:3000) e no de prévia com GA4 de
+teste (:3001). Correções:
+
+- Barra e WhatsApp: duplo toque no Fechar abria o que estava atrás da barra
+  (18 de 18 toques atravessavam; 6 trocaram de página) — por 500 ms depois
+  de fechar, toque e clique são engolidos; 0 de 6 depois. Foco dentro da barra
+  ia para o <body> quando ela recolhia diante de um CTA: com foco, ela fica.
+  A barra que aparece depois do Tab cobria o foco: rola o elemento coberto.
+  Link do WhatsApp da fita recolhida recebia foco invisível: a fita abre com
+  o foco. Página do Helano ganhou mensagem própria; o botão de orientação das
+  cidades pede orientação, com a credencial de empresa.ts. Rodapé: WhatsApp
+  no nome acessível.
+- Consentimento: com texto a 200% ou zoom de 400%, banner (85%) e cabeçalho
+  fixo escondiam até 51 de 59 paradas de foco — cabeçalho e folga de rolagem
+  fixos só em tela com 40rem de altura, banner com teto de 50% nessa condição
+  e botões presos ao pé do banner. Com o banner aberto, o fim do menu do
+  celular (WhatsApp, Pedir orçamento) ficava sob ele: menu acima (z-60).
+  page_view saía com título vazio na troca de página (20 de 20; 0 de 6
+  depois) e o page_referrer era sempre o de entrada (agora a página anterior).
+  "Apagar minha resposta" com duplo toque gravava recusa: o banner ignora
+  toque nos primeiros 500 ms. Com armazenamento bloqueado a política dizia
+  "não respondeu" depois do aceite: a escolha vale em memória até recarregar.
+  O estado do controle deixou de ser anunciado a cada carga. Políticas: "os
+  dois primeiros" cookies (são dois); caminho real para retirar o aceite.
+- Site inteiro: itens de grade sem largura mínima automática, e itens de
+  listas e cartões com flex — com texto a 200% a 320px a home tinha 504px de
+  largura; agora 320 nas 10 rotas medidas. A primeira tentativa (todo flex)
+  apertou o menu a 1024px (390 ocorrências no qa-larguras) e foi restrita.
+- Contas conferidas: barra/WhatsApp, 130 rotas × 2 aparelhos, 1.070 links
+  pelo auditor e 1.200 pelo QA (0 número errado, 0 parâmetro extra, 0 dado
+  pessoal, 0 abertura dupla em 1.050 acionamentos); consentimento, 1.300
+  cargas (130 rotas × 5 estados × 2 servidores): 0 cookie e 0 host antes do
+  aceite e depois da recusa, 1 page_view por página, URLs sem parâmetros.
+- Pendente: validade real dos cookies do GA e a medição aprimorada (page_view
+  em dobro?) só no DebugView com rede aberta; credencial "técnico de segurança
+  do trabalho" ainda escrita à mão em 9 arquivos (regra 9); barra da
+  /marcas/3m/ diz "Consultar disponibilidade" (conferir com a regra 5);
+  qa-privacidade cobre 9 rotas, não todas.

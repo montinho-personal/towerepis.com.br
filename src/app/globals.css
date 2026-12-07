@@ -187,7 +187,7 @@
   /* Item de grade com min-width:auto crescia até a palavra mais longa e
      empurrava a página para o lado com texto a 200% ("Bompel" a 136px na
      home, QA de 07/12). Especificidade zero: utilitário ganha. */
-  :where(.grid, .flex) > * { min-width: 0; }
+  :where(.grid) > *, :where(li.flex) > :where(span, a, p, div), :where(a.flex) > div { min-width: 0; }
 
   ::selection {
     background: var(--color-tower-red);
