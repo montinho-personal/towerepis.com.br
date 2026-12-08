@@ -420,18 +420,18 @@ function milhar(v: number) {
 
 function Placar({ r, estado }: { r: Resultado; estado: Estado }) {
   return (
-    <div data-placar className="z-10 mb-6 grid grid-cols-3 border border-ink bg-paper text-center [@media(min-height:40rem)]:sticky [@media(min-height:40rem)]:top-14 sm:[@media(min-height:40rem)]:top-16" aria-live="polite" aria-atomic="true">
+    <div data-placar className="z-10 mb-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,5.5rem),1fr))] border border-ink bg-paper text-center [@media(min-height:40rem)]:sticky [@media(min-height:40rem)]:top-14 sm:[@media(min-height:40rem)]:top-16" aria-live="polite" aria-atomic="true">
       <p className="border-r border-rule px-2 py-2">
-        <span className="block font-display text-xl font-bold tabular-nums sm:text-2xl">{milhar(r.pessoas)}</span>
+        <span className="block font-display text-xl font-bold tabular-nums [overflow-wrap:normal] sm:text-2xl">{milhar(r.pessoas)}</span>
         <span className="block hyphens-auto break-words text-xs text-ink-2">com numeração</span>
       </p>
       <p className="border-r border-rule px-2 py-2">
-        <span className="block font-display text-xl font-bold tabular-nums sm:text-2xl">{milhar(r.pendentes)}</span>
+        <span className="block font-display text-xl font-bold tabular-nums [overflow-wrap:normal] sm:text-2xl">{milhar(r.pendentes)}</span>
         <span className="block hyphens-auto break-words text-xs text-ink-2">pendentes</span>
       </p>
       <p className="px-2 py-2">
-        <span className="block font-display text-xl font-bold tabular-nums sm:text-2xl">{milhar(r.pedido)}</span>
-        <span className="block hyphens-auto break-words text-xs text-ink-2">{estado.reserva.tipo === 'nenhuma' && estado.paresPorPessoa === 1 ? 'pares' : 'pares no pedido'}</span>
+        <span className="block font-display text-xl font-bold tabular-nums [overflow-wrap:normal] sm:text-2xl">{milhar(r.pedido)}</span>
+        <span className="block hyphens-auto break-words text-xs text-ink-2">{estado.reserva.tipo === 'nenhuma' && estado.paresPorPessoa === 1 ? r.pedido === 1 ? 'par' : 'pares' : 'pares no pedido'}</span>
       </p>
     </div>
   )
@@ -1149,9 +1149,9 @@ function EtapaPedido({
       {/* Conferência antes de gerar */}
       <div className="mt-10 border border-ink bg-paper-2 p-5 sm:p-6">
         <h3 className="font-display text-lg font-bold">Confira sua equipe</h3>
-        <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
-          <Dado rotulo="Com numeração" valor={String(resultado.pessoas)} />
-          <Dado rotulo="Pendentes" valor={String(resultado.pendentes)} />
+        <dl className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,6.5rem),1fr))] gap-x-6 gap-y-3 sm:grid-cols-4">
+          <Dado rotulo="Com numeração" valor={resultado.pessoas.toLocaleString('pt-BR')} />
+          <Dado rotulo="Pendentes" valor={resultado.pendentes.toLocaleString('pt-BR')} />
           <Dado rotulo="Maior concentração" valor={resultado.maisFrequentes.join(' e ') || '—'} />
           <Dado rotulo="Faixa" valor={resultado.faixa ? `${resultado.faixa.min}–${resultado.faixa.max}` : '—'} />
         </dl>
@@ -1186,8 +1186,8 @@ function EtapaPedido({
 function Dado({ rotulo, valor }: { rotulo: string; valor: string }) {
   return (
     <div>
-      <dt className="text-xs uppercase tracking-wide text-ink-2">{rotulo}</dt>
-      <dd className="mt-1 font-display text-2xl font-bold tabular-nums">{valor}</dd>
+      <dt className="hyphens-auto text-xs uppercase tracking-wide text-ink-2">{rotulo}</dt>
+      <dd className="mt-1 font-display text-2xl font-bold tabular-nums [overflow-wrap:normal]">{valor}</dd>
     </div>
   )
 }
@@ -1283,7 +1283,7 @@ function ResultadoGrade({
         Grade da sua equipe
       </h2>
 
-      <dl className="mt-6 grid grid-cols-2 border border-ink sm:grid-cols-5">
+      <dl className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,6.5rem),1fr))] border border-ink sm:grid-cols-5">
         {[
           ['Pessoas com numeração', r.pessoas],
           ['Pares por pessoa', r.paresPorPessoa],
@@ -1291,13 +1291,13 @@ function ResultadoGrade({
           ['Reserva', r.reserva],
         ].map(([k, v]) => (
           <div key={k} className="border-b border-r border-rule px-4 py-3">
-            <dt className="text-xs uppercase tracking-wide text-ink-2">{k}</dt>
-            <dd className="mt-1 font-display text-2xl font-bold tabular-nums">{v}</dd>
+            <dt className="hyphens-auto text-xs uppercase tracking-wide text-ink-2">{k}</dt>
+            <dd className="mt-1 font-display text-2xl font-bold tabular-nums [overflow-wrap:normal]">{Number(v).toLocaleString('pt-BR')}</dd>
           </div>
         ))}
-        <div className="col-span-2 bg-ink px-4 py-3 text-paper sm:col-span-1">
+        <div className="col-span-full bg-ink px-4 py-3 text-paper sm:col-span-1">
           <dt className="text-xs uppercase tracking-wide text-paper/75">Total do pedido</dt>
-          <dd className="mt-1 font-display text-3xl font-bold tabular-nums" data-total>
+          <dd className="mt-1 font-display text-3xl font-bold tabular-nums [overflow-wrap:normal]" data-total>
             {pares(r.pedido)}
           </dd>
         </div>
@@ -1472,6 +1472,7 @@ function ResultadoGrade({
           >
             <IconeWhatsApp />
             Enviar grade para a Tower
+            <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
           </a>
         </div>
         <details className="mt-5 text-xs text-paper/60">
