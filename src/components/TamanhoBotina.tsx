@@ -173,6 +173,9 @@ export function TamanhoBotina() {
       primeiraEtapa.current = false
       return
     }
+    // Abrir por link também troca de etapa (para o resultado), e a trava
+    // engolia o primeiro toque de quem já estava na página (QA de 08/12).
+    if (!interagiu.current) return
     travar()
   }, [etapa])
 
