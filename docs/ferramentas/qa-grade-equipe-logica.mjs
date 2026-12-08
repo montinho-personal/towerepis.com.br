@@ -211,6 +211,12 @@ if (!/fora da faixa/.test(imp.ignoradas[0]?.motivo ?? '')) f('importação: moti
   eq(tab('Nome\tFunção\tSetor\tNumeração\nAna\tSoldador\tLimpeza\t42'), [['Ana', 42, 'Limpeza']], 'Função e Setor: vale Setor')
   eq(tab('Numeração\tObservação\n41\tFerivx'), [['', 41, '']], 'Numeração e coluna desconhecida')
   eq(tab('Ramal\tNº\n2257\t41'), [['', 41, '']], 'Ramal e Nº')
+  // QA de 08/12: título que fala de pessoa vira nome; linha curta fora do Excel vira nome.
+  eq(tab('Membro da equipe;Nº calçado\nAna;38'), [['Ana', 38, '']], 'Membro da equipe é nome')
+  eq(tab('Responsável pela área;Tamanho\nAna;38'), [['Ana', 38, '']], 'Responsável pela área é nome')
+  eq(tab('Equipe;Calçado\nManutenção;38'), [['', 38, 'Manutenção']], 'Equipe sozinha é grupo')
+  eq(tab('Setor;Numeração;Nome\nAna;40'), [['Ana', 40, '']], 'linha curta com ; vira nome')
+  eq(tab('Nome;Tam.;Setor\nAna;40;Limpeza'), [['Ana', 40, 'Limpeza']], 'Tam. é numeração')
   eq(g.interpretarLista('Xavier,40\rAna,41').pessoas.map((p) => p.numero), [40, 41], 'quebra de linha só com CR')
   // campo entre aspas com vírgula
   eq(g.interpretarLista('nome;numeração;setor\n"Silva, João";40;Expedição').pessoas.map((p) => [p.nome, p.grupo]), [['Silva, João', 'Expedição']], 'campo entre aspas com vírgula')

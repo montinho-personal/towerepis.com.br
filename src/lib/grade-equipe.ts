@@ -379,10 +379,14 @@ function papelDaColuna(t: string): 'nome' | 'numero' | 'grupo' | null {
   const x = t.trim()
   if (!x || x.length > 40) return null
   // "Nome completo", "Colaborador(a)", "Funcionária"…
-  if (/(^|[^a-zà-ú])(nome|colaborador|funcion[aá]ri)/i.test(x)) return 'nome'
+  // Palavra de pessoa em qualquer lugar do título vira nome ("Membro da
+  // equipe", "Responsável pela área"): na dúvida, nome, que nunca sai daqui
+  // (QA de 08/12).
+  if (/(^|[^a-zà-ú])(nome|colaborador|funcion[aá]ri|membro|integrante|trabalhador|pessoa|empregad|respons[aá]vel|operador|operári)/i.test(x)) return 'nome'
   // "Nº calçado", "Numeração", "Tamanho do calçado"…
-  if (/(^|\s)(n[uú]mer|numera[cç]|tamanho|cal[cç]ado|n[ºo°]\.?(\s|$))/i.test(x)) return 'numero'
-  if (/(^|[^a-zà-ú])(setor|grupo|[aá]rea|departamento|fun[cç][aã]o|cargo|equipe|turno|unidade)/i.test(x)) return 'grupo'
+  if (/(^|\s)(n[uú]mer|numera[cç]|tamanho|tam\.|num\.|cal[cç]ado|n[ºo°]\.?(\s|$))/i.test(x)) return 'numero'
+  // Grupo só quando o título COMEÇA pela palavra ("Setor", "Área de trabalho").
+  if (/^(setor|grupo|[aá]rea|departamento|fun[cç][aã]o|cargo|equipe|turno|unidade)/i.test(x)) return 'grupo'
   return null
 }
 
@@ -527,7 +531,11 @@ export function interpretarLista(texto: string): Importacao {
     // Sem separador ("Mariana 38 Cozinha"), as palavras separadas valem como colunas.
     const cel = brutas.length === 1 ? [...partes] : [...brutas]
     if (ordem) while (cel.length > ordem.length && !cel[cel.length - 1]) cel.pop()
-    if (ordem && cel.length <= ordem.length && ordem[cel.findIndex((b) => b === partes[pos])] === 'numero') {
+    // Menos células que o cabeçalho só vale no colado do Excel (tabulação), que
+    // mantém as posições; em "Ana;40" sob "Setor;Numeração;Nome" não dá para
+    // saber qual coluna faltou (QA de 08/12).
+    const cabe = cel.length === ordem?.length || (bruta.includes('\t') && cel.length < (ordem?.length ?? 0))
+    if (ordem && cabe && ordem[cel.findIndex((b) => b === partes[pos])] === 'numero') {
       // Com cabeçalho, cada coluna é o que o título diz.
       nome = cel.filter((_, k) => ordem![k] === 'nome').join(' ').trim() || undefined
       grupo = cel.find((_, k) => ordem![k] === 'grupo') || undefined

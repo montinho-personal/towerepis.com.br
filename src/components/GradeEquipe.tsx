@@ -85,7 +85,7 @@ const CHIP = (ativo: boolean) =>
   }`
 
 const pares = (n: number) => `${n} ${n === 1 ? 'par' : 'pares'}`
-const pessoas = (n: number) => `${n} ${n === 1 ? 'pessoa' : 'pessoas'}`
+const pessoas = (n: number) => `${n.toLocaleString('pt-BR')} ${n === 1 ? 'pessoa' : 'pessoas'}`
 
 export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
   const [estado, setEstado] = useState<Estado>(ESTADO_INICIAL)
@@ -120,6 +120,12 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
     setCarregado(true)
   }, [])
 
+  // Sair por um link interno nos 300ms depois de digitar perdia a última
+  // edição: a navegação do Next não dispara pagehide (QA de 08/12). Ao
+  // desmontar, salva o que estiver pendente.
+  const salvarJa = useRef<() => void>(() => {})
+  useEffect(() => () => salvarJa.current(), [])
+
   // Salva a cada mudança, sem os nomes. Grade vazia não deixa rastro.
   useEffect(() => {
     if (!carregado) return
@@ -140,6 +146,7 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
       } catch {}
     }
     window.addEventListener('pagehide', agora)
+    salvarJa.current = agora
     return () => {
       clearTimeout(t)
       window.removeEventListener('pagehide', agora)
@@ -586,7 +593,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
     ev.preventDefault()
     if (!numero) return
     // Duplo clique em "Adicionar" criava a pessoa e uma cópia sem nome.
-    if (Date.now() - ultimoAdd.current < 400) return
+    if (Date.now() - ultimoAdd.current < 700) return
     ultimoAdd.current = Date.now()
     mudar({
       pessoas: [
@@ -656,7 +663,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
           <label htmlFor="p-nome" className="block font-display text-sm font-bold">
             Nome <span className="font-normal text-ink-3">(opcional)</span>
           </label>
-          <input id="p-nome" ref={nomeRef} value={nome} onChange={(e) => setNome(cortar(e.target.value, 60))} autoComplete="off" className={`${CAMPO_TXT} mt-1`} />
+          <input id="p-nome" ref={nomeRef} value={nome} onChange={(e) => setNome(cortar(e.target.value, 60))} onKeyDown={(e) => e.repeat && e.key === 'Enter' && e.preventDefault()} autoComplete="off" className={`${CAMPO_TXT} mt-1`} />
         </div>
         <div>
           <label htmlFor="p-numero" className="block font-display text-sm font-bold">
@@ -789,6 +796,9 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
                 <button
                   type="button"
                   data-remover
+                  // Enter ou Espaço segurado repetia o clique e apagava várias
+                  // pessoas (QA de 08/12).
+                  onKeyDown={(e) => e.repeat && e.preventDefault()}
                   onClick={() => {
                     // Duplo toque: a linha de baixo subia para baixo do dedo e o
                     // segundo toque apagava outra pessoa (QA de 05/12).
