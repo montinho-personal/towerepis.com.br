@@ -13,8 +13,8 @@ cada três dias.
 
 | # | Ferramenta | Rota | Testes próprios | Contas que precisam fechar | Última rodada |
 |---|---|---|---|---|---|
-| 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-05 (0ee1ac4) |
-| 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-05 (0ee1ac4) |
+| 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-08 (c754873) |
+| 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-08 (c754873) |
 | 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-06 (2abbfeb) |
 | 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-06 (2abbfeb) |
 | 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-07 (9b15590) |
@@ -388,3 +388,37 @@ teste (:3001). Correções:
   do trabalho" ainda escrita à mão em 9 arquivos (regra 9); barra da
   /marcas/3m/ diz "Consultar disponibilidade" (conferir com a regra 5);
   qa-privacidade cobre 9 rotas, não todas.
+
+**08/12/2026 — rodada 10: tamanho de botina e grade da equipe.** Seis
+especialistas, no build de produção. Correções:
+
+- Botina: duplo toque ao desmarcar "Medi os dois pés" calculava sozinho (9 de
+  9; o resultado saía da medida errada) — a caixa agora trava a ferramenta
+  como as trocas de etapa; 0 de 3 depois. A trava passou a 650 ms e engole o
+  toque em qualquer ponto (a rolagem tirava o dedo de dentro da ferramenta);
+  Enter segurado não repete; abrir por link não trava o primeiro toque.
+  Diferença entre os pés com duas casas (0,45 cm aparecia como "0,5" e dava
+  o aviso; 28 divergências do auditor). A caixa dos dois pés e o campo com
+  erro voltam à vista quando o layout muda. Mensagem de "26 4": faltou a
+  vírgula ou milímetros.
+- Grade, privacidade: título com palavra de pessoa ("Membro da equipe",
+  "Responsável pela área") virava setor e o nome saía na mensagem — agora é
+  nome; grupo só quando o título começa por setor, área, equipe etc.; com
+  duas colunas de grupo vale "Setor"; linha com menos células que o
+  cabeçalho, fora do Excel, vira nome; "Nº + coluna desconhecida" é
+  cabeçalho; "Tam." e "Num." reconhecidos.
+- Grade: Enter segurado apagava ou criava pessoas (trava do Adicionar 700 ms,
+  repetição de tecla ignorada); sair por link interno perdia a última edição
+  (salva ao desmontar); números do placar, do Confira e do resultado
+  quebravam dígito a dígito com texto a 200% (efeito da regra global de
+  largura da rodada 9) — colunas em rem e números sem quebra; milhar em todos
+  os totais; "1 par"; WhatsApp com aviso de nova aba no leitor.
+- Contas conferidas: botina, 37.546 comparações em 974 percursos (0 na
+  numeração; 28 no aviso de diferença, corrigidas); grade, 425 casos e 507
+  grades, 13.733 comparações e 18.507 linhas de nome e setor (0 conta
+  errada; 2 defeitos de cabeçalho, corrigidos).
+- Testes ajustados: qa-tamanho-botina espera 700 ms nos pontos de trava
+  (registrado no LEIA-ME); lógicas com os casos novos de cabeçalho e de
+  diferença entre pés.
+- Pendente: o placar anuncia a cada tecla (região viva); erro repetido não é
+  reanunciado; Voltar do navegador sai das ferramentas (decisão de produto).
