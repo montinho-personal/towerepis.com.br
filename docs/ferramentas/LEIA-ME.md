@@ -236,6 +236,10 @@ Para testar antes disso, gerar o build de prévia:
   Confere número, foco no campo e no resultado, resultado na tela, mensagem,
   recarregar, duplo clique, alvos de 44 px, console e scroll horizontal.
   Precisa do build de prévia no ar em :3000.
+  A ferramenta engole toque, clique e Enter por 650 ms depois de cada troca
+  de etapa, de cada erro e da caixa "dois pés" (trava contra duplo toque); o
+  teste espera 700 ms nesses pontos. Sem a espera, o clique seguinte do
+  Playwright é engolido e o teste falha sem defeito no site (08/12/2026).
 
 ## Calculadora de grade de numeração da equipe
 

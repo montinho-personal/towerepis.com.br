@@ -140,12 +140,25 @@ export function TamanhoBotina() {
   const raiz = useRef<HTMLDivElement>(null)
   const travadaAte = useRef(0)
   const travar = () => {
-    travadaAte.current = performance.now() + 450
+    // 650ms: a rolagem suave da troca de etapa dura ~450ms, e um toque logo
+    // depois ainda caía em outro controle (QA de 08/12).
+    travadaAte.current = performance.now() + 650
   }
   useEffect(() => {
     const engolir = (ev: Event) => {
+      // Tecla segurada repete sozinha e vencia a trava (QA de 08/12): a
+      // repetição automática dentro da ferramenta nunca vale.
+      if (ev instanceof KeyboardEvent && ev.repeat && (ev.key === 'Enter' || ev.key === ' ')) {
+        if (ev.target instanceof Node && raiz.current?.contains(ev.target)) {
+          ev.preventDefault()
+          ev.stopPropagation()
+        }
+        return
+      }
       if (performance.now() >= travadaAte.current) return
-      if (!(ev.target instanceof Node) || !raiz.current?.contains(ev.target)) return
+      // Durante a trava, o toque é engolido em qualquer lugar: a rolagem da
+      // troca de etapa tirava o ponto sob o dedo de dentro da ferramenta.
+      if (ev instanceof KeyboardEvent && (!(ev.target instanceof Node) || !raiz.current?.contains(ev.target))) return
       if (ev instanceof KeyboardEvent && ev.key !== 'Enter' && ev.key !== ' ') return
       ev.preventDefault()
       ev.stopPropagation()
@@ -379,6 +392,9 @@ export function TamanhoBotina() {
                 type="checkbox"
                 checked={doisPes}
                 onChange={(e) => {
+                  // Marcar ou desmarcar muda o formulário de altura: o segundo
+                  // toque caía em "Calcular" ou no "Pé direito" (QA de 08/12).
+                  travar()
                   setDoisPes(e.target.checked)
                   setErro(null)
                 }}
