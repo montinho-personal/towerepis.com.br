@@ -205,6 +205,12 @@ if (!/fora da faixa/.test(imp.ignoradas[0]?.motivo ?? '')) f('importação: moti
   eq(tab('Área;Calçado;Colaborador(a)\nExpedição;40;Wilson Quintana'), [['Wilson Quintana', 40, 'Expedição']], 'cabeçalho: Área/Colaborador(a)')
   eq(tab('Setor;Nº calçado;Nome\nExpedição;40;Wilson Quintana;'), [['Wilson Quintana', 40, 'Expedição']], 'cabeçalho: ; no fim da linha')
   eq(tab('Setor\tNº\tNome\nLimpeza\t36\tXenia Barros\tAuxiliar\t'), [['Limpeza Xenia Barros Auxiliar', 36, '']], 'coluna a mais: tudo vira nome')
+  // Auditoria de 08/12: duas colunas de agrupamento (vale "setor") e título de
+  // numeração com coluna desconhecida.
+  eq(tab('nome,Turno,numeração,setor\nDorodoq Peluz,Manhãx,42,Expedição'), [['Dorodoq Peluz', 42, 'Expedição']], 'Turno e Setor: vale Setor')
+  eq(tab('Nome\tFunção\tSetor\tNumeração\nAna\tSoldador\tLimpeza\t42'), [['Ana', 42, 'Limpeza']], 'Função e Setor: vale Setor')
+  eq(tab('Numeração\tObservação\n41\tFerivx'), [['', 41, '']], 'Numeração e coluna desconhecida')
+  eq(tab('Ramal\tNº\n2257\t41'), [['', 41, '']], 'Ramal e Nº')
   eq(g.interpretarLista('Xavier,40\rAna,41').pessoas.map((p) => p.numero), [40, 41], 'quebra de linha só com CR')
   // campo entre aspas com vírgula
   eq(g.interpretarLista('nome;numeração;setor\n"Silva, João";40;Expedição').pessoas.map((p) => [p.nome, p.grupo]), [['Silva, João', 'Expedição']], 'campo entre aspas com vírgula')

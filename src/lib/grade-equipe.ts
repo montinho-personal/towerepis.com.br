@@ -477,10 +477,22 @@ export function interpretarLista(texto: string): Importacao {
     const pareceCabecalho =
       !temNumero &&
       (partes.every(ehTitulo) ||
-        (brutas.some((p) => papelDaColuna(p) === 'numero') && partes.filter(ehTitulo).length >= 2))
+        // Título curto de numeração e outra coluna qualquer ("Nº, Ramal"): a
+        // linha de títulos era recusada e a coluna desconhecida virava nome
+        // (auditoria de 08/12).
+        (partes.length >= 2 &&
+          brutas.some((p) => papelDaColuna(p) === 'numero' && p.trim().split(/\s+/).length <= 3)))
     if (pareceCabecalho) {
       cabecalhos++
       const papeis = brutas.map(papelDaColuna)
+      // Duas colunas de agrupamento ("Turno" e "Setor"): vale a que se chama
+      // setor ou grupo; as outras ficam de fora, para nenhum texto delas sair
+      // na mensagem (auditoria de 08/12).
+      const grupos = papeis.flatMap((x, k) => (x === 'grupo' ? [k] : []))
+      if (grupos.length > 1) {
+        const preferida = grupos.find((k) => /(^|[^a-zà-ú])(setor|grupo)/i.test(brutas[k])) ?? grupos[0]
+        for (const k of grupos) if (k !== preferida) papeis[k] = null
+      }
       if (papeis.includes('numero')) ordem = papeis
       return
     }
