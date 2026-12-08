@@ -1,0 +1,64 @@
+{
+ "data": "2026-12-08",
+ "epi-para-terceirizados-de-quem-e-a-obrigacao": {
+  "busca": "epi para terceirizados de quem é a obrigação",
+  "autocompletar_de": "epi terceirizado",
+  "autocompletar": [
+   "epi para terceirizados",
+   "epi para terceiros",
+   "epi termo",
+   "epi te",
+   "epi tec"
+  ],
+  "pessoas_tambem_perguntam": [
+   "O que acontece se a empresa não fornecer EPI?",
+   "Quais são as responsabilidades do empregado?",
+   "Quais os EPIs mais usados pelos trabalhadores?",
+   "O que diz a NR 6 sobre o uso de EPI ao empregado?"
+  ],
+  "outras_pesquisas": [],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "static.even3.com",
+    "titulo": "A Obrigatoriedade do Uso de Equipamentos de Proteção Individual (EPI) Yuri da Silva Guimarães 1 Ramon Eduardo Lopes Torres 2 - Even3"
+   },
+   {
+    "pos": 2,
+    "fonte": "Brainly",
+    "titulo": "Qual é a responsabilidade do empregador na aquisição de Equipamentos de Proteção Individual (EPI) para"
+   },
+   {
+    "pos": 3,
+    "fonte": "FETRACONSPAR",
+    "titulo": "Empresa não disponibilizou EPI: Quais são os direitos do trabalhador?"
+   },
+   {
+    "pos": 4,
+    "fonte": "Sami Saúde",
+    "titulo": "Equipamentos de Proteção Individual (EPIs): saiba tudo sobre o tema"
+   },
+   {
+    "pos": 5,
+    "fonte": "Sindilojas-SP",
+    "titulo": "EPI´s e a responsabilidade da loja de móveis"
+   },
+   {
+    "pos": 6,
+    "fonte": "YouTube · Jornal Hoje em Dia",
+    "titulo": "A importância da utilização dos equipamentos de proteção individual"
+   },
+   {
+    "pos": 7,
+    "fonte": "LCD Condomínios",
+    "titulo": "EPIs: Condomínios são responsáveis por equipamentos de segurança"
+   },
+   {
+    "pos": 8,
+    "fonte": "Brainly",
+    "titulo": "Qual é a responsabilidade do empregado em relação ao uso e conservação do Equipamento de Proteção"
+   }
+  ]
+ }
+}

@@ -9546,8 +9546,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'Quem compra e entrega o EPI do terceirizado, o que a Lei 6.019 e a NR-1 cobram da contratante e o que conferir no contrato antes do primeiro dia de serviço.',
     publicado: '2026-10-22',
-    atualizado: '2026-10-22',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-08',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Normas',
     blocos: [
       {
@@ -9717,6 +9717,16 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'A contratante responde por acidente com terceirizado?',
         resposta:
           'A Lei 6.019 dá à contratante a responsabilidade de garantir as condições de segurança, higiene e salubridade no local (artigo 5º-A, parágrafo 3º) e a torna subsidiariamente responsável pelas obrigações trabalhistas do período (parágrafo 5º). O alcance disso num caso concreto é pergunta para advogado trabalhista.',
+      },
+      {
+        pergunta: 'E se a prestadora não entregar o EPI?',
+        resposta:
+          'Fornecer é obrigação da empregadora, a prestadora (CLT, artigo 166, e NR-6). Mas, quando o serviço é feito dentro da contratante, a Lei 6.019 cobra dela as condições de segurança no local (artigo 5º-A, parágrafo 3º) e ela responde subsidiariamente pelas obrigações trabalhistas do período (parágrafo 5º). Por isso vale conferir a entrega antes do primeiro dia de trabalho.',
+      },
+      {
+        pergunta: 'O terceirizado segue as regras de EPI da contratante?',
+        resposta:
+          'Segue as da empregadora e as do local. Pela NR-6, cabe ao trabalhador usar o EPI que a organização dele fornece e cumprir as orientações de uso (item 6.6.1). E, enquanto o serviço é feito nas dependências da contratante, ele tem as mesmas medidas de proteção dos empregados dela (Lei 6.019, artigo 4º-C, inciso II), por isso as regras de segurança do local valem para ele também.',
       },
       {
         pergunta: 'E o trabalhador temporário?',
