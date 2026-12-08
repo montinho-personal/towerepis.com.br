@@ -44,7 +44,7 @@ CA do EPI e NCM da botina (outubro e novembro de 2026).
 | 33 | `quantos-pares-por-ano-calcular-a-reposicao` | 2026-10-07 | 2026-12-05 (sem mudança) |
 | 34 | `epi-para-trabalho-portuario-e-nr-29` | 2026-10-15 | 2026-12-06 (709cab1) |
 | 35 | `primeiro-pedido-de-epi-como-montar` | 2026-10-21 | 2026-12-07 (45e4918) |
-| 36 | `epi-para-terceirizados-de-quem-e-a-obrigacao` | 2026-10-22 | |
+| 36 | `epi-para-terceirizados-de-quem-e-a-obrigacao` | 2026-10-22 | 2026-12-08 (0d40491) |
 | 37 | `quem-escolhe-o-epi-sesmt-cipa-ou-compras` | 2026-10-22 | |
 | 38 | `perneira-de-seguranca-quando-usar` | 2026-10-23 | |
 | 39 | `biqueira-de-composite-ou-de-aco-qual-escolher` | 2026-10-24 | |
