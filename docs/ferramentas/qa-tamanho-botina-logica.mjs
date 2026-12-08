@@ -138,6 +138,8 @@ for (const [cm, txt, fmtd] of [[26.45, '39 ou 40', '26,45'], [26.46, '39 ou 40',
   if (t.textoEstimativa(e) !== txt) falha(`estimar(${cm}) = ${t.textoEstimativa(e)}, esperado ${txt}`)
   if (t.formatarCm(cm) !== fmtd) falha(`formatarCm(${cm}) = ${t.formatarCm(cm)}, esperado ${fmtd}`)
 }
+// Diferença com duas casas (auditoria de 08/12): 0,45 cm não chega a 0,5.
+{ const d = t.maiorPe(22.65, 23.1).diferenca; if (d !== 0.45) falha(`maiorPe(22,65; 23,10).diferenca = ${d}, esperado 0.45`) }
 const p = t.maiorPe(26.1, 26.5)
 if (!(p.maior === 26.5 && p.lado === 'direito' && p.diferenca === 0.4)) falha(`maiorPe(26,1; 26,5) = ${JSON.stringify(p)}`)
 if (t.maiorPe(26, 26).lado !== 'iguais') falha('maiorPe com pés iguais')

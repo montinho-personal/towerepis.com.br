@@ -173,7 +173,9 @@ export function numeroNoModelo(cm: number, t: TabelaDeModelo): number | null {
 export function maiorPe(esquerdo: number, direito: number) {
   const maior = Math.max(esquerdo, direito)
   const lado = esquerdo === direito ? 'iguais' : esquerdo > direito ? 'esquerdo' : 'direito'
-  const diferenca = Math.round(Math.abs(esquerdo - direito) * 10) / 10
+  // Duas casas, como as medidas: arredondar para uma dava "0,5 cm" e o aviso
+  // para 0,45 cm (auditoria de 08/12).
+  const diferenca = Math.round(Math.abs(esquerdo - direito) * 100) / 100
   return { maior, lado, diferenca } as const
 }
 
