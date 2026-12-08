@@ -199,7 +199,12 @@ export function TamanhoBotina() {
     setErro({ campo, leitura })
     rastrearFerramentaMedidaInvalida(FERRAMENTA, leitura.erro)
     const id = campo === 'unico' ? 'medida' : campo === 'esq' ? 'medida-esq' : 'medida-dir'
-    document.getElementById(id)?.focus()
+    // focus() sozinho concorria com a rolagem suave do Tab e deixava o campo
+    // fora da tela no celular deitado (QA de 08/12): foca sem rolar e rola
+    // até ele.
+    const el = document.getElementById(id)
+    el?.focus({ preventScroll: true })
+    el?.scrollIntoView({ block: 'nearest', behavior: 'auto' })
   }
 
   function calcular(ev: React.FormEvent) {
@@ -396,6 +401,10 @@ export function TamanhoBotina() {
                   // toque caía em "Calcular" ou no "Pé direito" (QA de 08/12).
                   travar()
                   setDoisPes(e.target.checked)
+                  // O campo que entra ou sai acima empurra a caixa para fora da
+                  // tela com texto ampliado (QA de 08/12): ela volta à vista.
+                  const caixa = e.currentTarget
+                  requestAnimationFrame(() => caixa.scrollIntoView({ block: 'nearest', behavior: 'auto' }))
                   setErro(null)
                 }}
                 className="h-5 w-5 accent-[var(--color-ink)]"
