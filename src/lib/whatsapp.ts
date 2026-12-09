@@ -9,6 +9,7 @@
  * alguém crie um botão sem pensar na mensagem que ele gera.
  */
 import { empresa } from '@/config/empresa'
+import { CATEGORIAS_COTACAO } from '@/content/cotacao'
 
 const ABERTURA = 'Olá! Vim pelo site da Tower.'
 
@@ -191,11 +192,14 @@ export function mensagemCotacao(dados: {
     if (grade.length) {
       const total = grade.reduce((s, [, q]) => s + q, 0)
       linhas.push(
-        `   Numeração: ${grade.map(([n, q]) => `${n}x${q}`).join(', ')} (${total} ${total === 1 ? 'par' : 'pares'})`,
+        `   Numeração: ${grade.map(([n, q]) => `${n}x${q}`).join(', ')} (${total.toLocaleString('pt-BR')} ${total === 1 ? 'par' : 'pares'})`,
       )
     } else {
       const q = quantidadeValida(item.quantidade)
-      if (q !== null) linhas.push(`   Quantidade: ${q}`)
+      // Com a unidade, como na tela (QA de 03/12 a 09/12): "30" sozinho não
+      // dizia se eram pares, unidades ou peças.
+      const unidade = CATEGORIAS_COTACAO.find((c) => c.valor === item.categoria)?.unidade
+      if (q !== null) linhas.push(`   Quantidade: ${q.toLocaleString('pt-BR')}${unidade ? ` ${unidade}` : ''}`)
     }
   })
 

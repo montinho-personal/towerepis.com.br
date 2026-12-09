@@ -22,7 +22,8 @@ const ts = require(join(process.cwd(), 'node_modules/typescript'))
 const dir = mkdtempSync(join(tmpdir(), 'orc-'))
 const tr = (arq) => ts.transpileModule(readFileSync(arq, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true } }).outputText
 writeFileSync(join(dir, 'empresa.cjs'), tr('src/config/empresa.ts'))
-writeFileSync(join(dir, 'wa.cjs'), tr('src/lib/whatsapp.ts').replace('"@/config/empresa"', JSON.stringify(join(dir, 'empresa.cjs'))))
+writeFileSync(join(dir, 'cotacao.cjs'), tr('src/content/cotacao.ts'))
+writeFileSync(join(dir, 'wa.cjs'), tr('src/lib/whatsapp.ts').replace('"@/config/empresa"', JSON.stringify(join(dir, 'empresa.cjs'))).replace('"@/content/cotacao"', JSON.stringify(join(dir, 'cotacao.cjs'))))
 const w = require(join(dir, 'wa.cjs'))
 
 const falhas = []
@@ -69,11 +70,12 @@ for (let k = 0; k < 5000; k++) {
         }
       }
       itens.push(item({ id: `i${i}`, numeracao }))
-      esperado.push(pares.length ? `Numeração: ${pares.join(', ')} (${total} ${total === 1 ? 'par' : 'pares'})` : null)
+      esperado.push(pares.length ? `Numeração: ${pares.join(', ')} (${total.toLocaleString('pt-BR')} ${total === 1 ? 'par' : 'pares'})` : null)
     } else {
       const q = Math.floor(rnd() * 500)
       itens.push(item({ id: `i${i}`, categoria: 'Luvas', quantidade: String(q) }))
-      esperado.push(q > 0 ? `Quantidade: ${q}` : null)
+      // Com a unidade da categoria (QA de 09/12): Luvas → pares.
+      esperado.push(q > 0 ? `Quantidade: ${q} pares` : null)
     }
   }
   const m = w.mensagemCotacao({ ...base, itens })

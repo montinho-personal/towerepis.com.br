@@ -292,7 +292,7 @@ export function FormularioCotacao() {
                         )}
                         <p aria-live="polite" className="mt-3 text-sm font-semibold">
                           {totalPares > 0
-                            ? `${totalPares} ${totalPares === 1 ? 'par' : 'pares'} no total`
+                            ? `${totalPares.toLocaleString('pt-BR')} ${totalPares === 1 ? 'par' : 'pares'} no total`
                             : 'Nenhum par informado ainda'}
                         </p>
                       </fieldset>
