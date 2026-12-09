@@ -559,6 +559,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
           ref={foco}
           selecionados={r.incomodos ?? []}
           onConfirmar={(lista) => responder('incomodos', lista)}
+          onMudar={(lista) => setR((atual) => ({ ...atual, incomodos: lista }))}
         />
       )}
 
@@ -591,9 +592,20 @@ const INCOMODOS: { valor: Incomodo; icone?: React.ReactNode }[] = [
   { valor: 'nenhum' },
 ]
 
-const Incomodos = forwardRef<HTMLHeadingElement, { selecionados: Incomodo[]; onConfirmar: (l: Incomodo[]) => void }>(
-  function Incomodos({ selecionados, onConfirmar }, ref) {
+const Incomodos = forwardRef<HTMLHeadingElement, { selecionados: Incomodo[]; onConfirmar: (l: Incomodo[]) => void; onMudar: (l: Incomodo[]) => void }>(
+  function Incomodos({ selecionados, onConfirmar, onMudar }, ref) {
     const [lista, setLista] = useState<Incomodo[]>(selecionados)
+    // As marcações ficam guardadas mesmo sem confirmar: Voltar e avançar de
+    // novo zerava a lista, e "Ver meu resultado" saía com "nenhum" (QA de 09/12).
+    const primeira = useRef(true)
+    useEffect(() => {
+      if (primeira.current) {
+        primeira.current = false
+        return
+      }
+      onMudar(lista)
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [lista])
     // O segundo toque de um duplo toque na pergunta anterior caía aqui e
     // marcava um incômodo que a pessoa nem viu (QA de 03/12). A trava de
     // 450ms das respostas não cobria esta tela.
@@ -784,7 +796,7 @@ function Resultado({
       )}
 
       {/* CTA principal */}
-      <div className="mt-10 band-ink p-6 sm:p-8">
+      <div className="mt-10 band-ink p-[min(1.5rem,5vw)] sm:p-8">
         <h3 className="text-xl sm:text-2xl">
           {b2b ? 'Vai comprar para a equipe?' : 'Ficou em dúvida entre dois modelos?'}
         </h3>

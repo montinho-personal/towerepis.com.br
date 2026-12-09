@@ -254,8 +254,15 @@
     min-height: 3rem;
     /* Texto ampliado (200%) a 320px: o botão não passa da coluna. */
     max-width: 100%;
+    /* Com texto a 200% o recuo em rem comia a largura e o rótulo quebrava
+       letra a letra (QA de 09/12): o recuo lateral não passa de 5% da tela,
+       o rótulo quebra só entre palavras e o ícone não encolhe. */
+    padding-inline: min(1.4rem, 5vw);
+    overflow-wrap: normal;
+    hyphens: auto;
   }
 
+  .btn > svg { flex-shrink: 0; }
   .btn-zap { background: var(--color-zap); color: #fff; }
   .btn-zap:hover { background: var(--color-zap-deep); }
 
