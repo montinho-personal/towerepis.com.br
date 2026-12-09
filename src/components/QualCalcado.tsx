@@ -348,8 +348,18 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
                   // rolagem) e o botão com foco ia para baixo do cabeçalho: o foco
                   // vai direto ao campo (QA de 06/12).
                   if (o.valor === 'outro') {
+                    // Também conta na trava: dois Enter seguidos enviavam o
+                    // campo vazio sem a pessoa ver (QA de 09/12).
+                    if (Date.now() - ultimaResposta.current < 500) return
+                    ultimaResposta.current = Date.now()
                     setR({ ...r, atividade: 'outro' })
-                    requestAnimationFrame(() => document.getElementById('outro')?.focus())
+                    // Sem a rolagem automática do focus(): a página pulava 200px
+                    // e o segundo toque caía fora do campo (QA de 09/12).
+                    requestAnimationFrame(() => {
+                      const campo = document.getElementById('outro')
+                      campo?.focus({ preventScroll: true })
+                      campo?.scrollIntoView({ block: 'nearest', behavior: 'auto' })
+                    })
                   }
                   else responder('atividade', o.valor)
                 }}

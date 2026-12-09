@@ -616,6 +616,9 @@ export function desserializar(qs: string): Respostas | null {
       // Object.hasOwn, e não `in`: "constructor" e "__proto__" passavam e
       // iam para a mensagem como "function Object()..." (QA 27/11/2026).
       if (!lista.every((i) => Object.hasOwn(ROTULO_INCOMODO, i))) return null
+      // "nenhum" junto com outro incômodo é link montado à mão: a tela nunca
+      // gera isso (QA de 09/12).
+      if (lista.includes('nenhum') && lista.length > 1) return null
       out[k] = [...new Set(lista)]
       continue
     }

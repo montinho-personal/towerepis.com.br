@@ -207,7 +207,10 @@ repetição.
   resultado dentro da tela ao concluir, mensagem do WhatsApp com o perfil
   (inclusive o texto livre do "Outro"), link compartilhado reproduzindo o
   resultado, console sem erro e ausência de scroll horizontal. Precisa do
-  site no ar em :3000.
+  site no ar em :3000. Espera 600 ms em cada tela (a dos incômodos ignora
+  toque nos primeiros 550 ms) e confere quantos incômodos ficaram marcados:
+  com 500 ms o primeiro se perdia e o teste dava TUDO OK assim mesmo (falso
+  negativo achado em 09/12/2026).
 - `qa-qual-calcado-logica.mjs` — não abre navegador: transpila
   `src/lib/qual-calcado.ts` e avalia as 1,7 milhão de combinações de
   resposta contra as regras que o resultado nunca pode quebrar. Roda em

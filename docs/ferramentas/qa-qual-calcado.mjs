@@ -65,16 +65,21 @@ async function percorrer(nomeCaminho, respostas, viewport) {
     // 500ms, e não 150: desde 27/11/2026 a ferramenta ignora resposta dada
     // menos de 450ms depois da anterior (trava de duplo clique). Uma pessoa
     // não lê a pergunta e responde nesse tempo; o teste precisa do mesmo ritmo.
-    await p.waitForTimeout(500)
+    // 600ms: a tela dos incômodos ignora toque nos primeiros 550ms (QA de
+    // 09/12: com 500 o primeiro incômodo se perdia e o teste não via).
+    await p.waitForTimeout(600)
     if ((await pergunta.count()) !== 1) { problemas.push(`${nomeCaminho}: tela sem h2#pergunta único`); break }
     const focado = await p.evaluate(() => document.activeElement?.id === 'pergunta')
     anterior = await pergunta.textContent()
     passos.push({ pergunta: (anterior ?? '').slice(0, 40), focado })
     if (Array.isArray(r)) {
       for (const item of r) await clicar(p, item)
+      const marcados = await p.locator('fieldset button[aria-pressed="true"]').count()
+      if (marcados !== r.length) problemas.push(`${nomeCaminho}: ${marcados} incômodos marcados, esperados ${r.length}`)
       await p.getByRole('button', { name: /Ver meu resultado/ }).click()
     } else if (r === 'Outro') {
       await clicar(p, 'Outro')
+      await p.waitForTimeout(600) // o Outro entra na trava de 500ms (QA de 09/12)
       await p.fill('#outro', 'lavagem de carros')
       await p.getByRole('button', { name: /Continuar/ }).click()
     } else {
