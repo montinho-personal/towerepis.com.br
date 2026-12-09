@@ -9744,8 +9744,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'O que a NR-6 diz sobre quem seleciona o EPI, quem precisa ser ouvido, o que fica registrado e onde compras entra quando chega uma proposta mais barata.',
     publicado: '2026-10-22',
-    atualizado: '2026-10-22',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-09',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Normas',
     blocos: [
       {
@@ -9909,6 +9909,11 @@ export const ARTIGOS: Artigo[] = [
     ctaTexto:
       'Diga as funções e a faixa de numeração. A gente separa amostras para o teste com quem vai usar, com o CA de cada item para o registro da seleção.',
     perguntas: [
+      {
+        pergunta: 'Quem faz a escolha do EPI na empresa?',
+        resposta:
+          'A organização, com a participação do SESMT quando houver, depois de ouvir os empregados que vão usar e a CIPA ou o nomeado (NR-6, item 6.5.2.2). O técnico de segurança participa pelo SESMT; compras executa a compra do que foi escolhido.',
+      },
       {
         pergunta: 'A CIPA escolhe o EPI?',
         resposta:

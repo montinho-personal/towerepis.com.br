@@ -1,0 +1,64 @@
+{
+ "data": "2026-12-09",
+ "quem-escolhe-o-epi-sesmt-cipa-ou-compras": {
+  "busca": "quem escolhe o epi na empresa",
+  "autocompletar_de": "quem escolhe o epi",
+  "autocompletar": [
+   "quem escolhe o episcopado na bíblia",
+   "quem escolhe o episcopado",
+   "em empresa sem sesmt quem escolhe o epi",
+   "quem escolhe os epis",
+   "quem escolhe o escolhido"
+  ],
+  "pessoas_tambem_perguntam": [
+   "De quem é a obrigação de fornecer o EPI?",
+   "O que a CLT diz sobre EPI?",
+   "Quem faz a escolha da indicação dos EPIs?",
+   "O que a NR 32 exige sobre EPIs?"
+  ],
+  "outras_pesquisas": [],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "AN Advogados",
+    "titulo": "EPI - Equipamento de Proteção Individual: Não Basta Fornecer, É Preciso Fiscalizar"
+   },
+   {
+    "pos": 2,
+    "fonte": "SCC Sociedade de Advogados",
+    "titulo": "EPI: saiba quais são as responsabilidades do empregador"
+   },
+   {
+    "pos": 3,
+    "fonte": "tapss.com.br",
+    "titulo": "Uso do EPI nas empresas: conheça os mitos e verdades - TAP"
+   },
+   {
+    "pos": 4,
+    "fonte": "Portal Contabeis",
+    "titulo": "EPI - Departamento Pessoal e RH"
+   },
+   {
+    "pos": 5,
+    "fonte": "Instagram · galferbr_epi",
+    "titulo": "A segurança do seu time começa na escolha certa do EPI! 🛡️ Confira 4 passos essenciais para garantir a proteção adequada na sua empresa"
+   },
+   {
+    "pos": 6,
+    "fonte": "Volk do Brasil",
+    "titulo": "Quem deve fazer o fornecimento de EPI? - Protection for Beauty"
+   },
+   {
+    "pos": 7,
+    "fonte": "Grupo Bplan",
+    "titulo": "Quem fornece EPI para terceirizado: o cliente ou a prestadora?"
+   },
+   {
+    "pos": 8,
+    "fonte": "Didática EAD",
+    "titulo": "A Importância Do Uso De EPIs Na Segurança Do Trabalho"
+   }
+  ]
+ }
+}
