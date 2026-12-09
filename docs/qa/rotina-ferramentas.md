@@ -15,8 +15,8 @@ cada três dias.
 |---|---|---|---|---|---|
 | 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-08 (c754873) |
 | 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-08 (c754873) |
-| 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-06 (2abbfeb) |
-| 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-06 (2abbfeb) |
+| 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-09 (820d5cd) |
+| 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-09 (820d5cd) |
 | 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-07 (9b15590) |
 | 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-07 (9b15590) |
 
@@ -422,3 +422,34 @@ especialistas, no build de produção. Correções:
   diferença entre pés.
 - Pendente: o placar anuncia a cada tecla (região viva); erro repetido não é
   reanunciado; Voltar do navegador sai das ferramentas (decisão de produto).
+
+**09/12/2026 — rodada 11: qual calçado usar e formulário de orçamento.**
+Seis especialistas, no build de produção. Correções:
+
+- Qual calçado: incômodos marcados se perdiam ao Voltar e avançar (25 de 25;
+  a mensagem saía com "nenhum") — a marcação fica guardada sem confirmar.
+  Dois Enter em "Outro" enviavam o campo vazio (10 de 10): o Outro entra na
+  trava de 500 ms. Duplo toque em "Outro" tirava o foco do campo (a página
+  pulava 209 px): foco sem rolagem automática. Link com "nenhum" junto de
+  outro incômodo passa a ser inválido. "Como o teste decide" cita perfuração
+  e calor. Botões com texto a 200% quebravam letra a letra (WhatsApp com 26
+  linhas a 320 px): recuo lateral limitado a 5% da tela, rótulo quebra só
+  entre palavras, ícone não encolhe (vale para todos os .btn do site).
+- Orçamento: foco ia para o <body> ao remover quando o vizinho era o
+  primeiro item (id sorteado diferente no servidor e na hidratação): id fixo.
+  Enter segurado abria uma aba por segundo: repetição ignorada. Aviso de
+  cópia reinicia a cada cópia; aviso de remoção repetido é anunciado; seletor
+  com recuo limitado (cortava a categoria). Pendências antigas resolvidas:
+  "Quantidade: N" agora leva a unidade (pares, unidades, peças) e os totais
+  têm ponto de milhar, na tela e na mensagem.
+- Contas conferidas: Qual calçado, 470 percursos e 45.029 comparações no
+  navegador mais 1.600 links e 36.800 comparações (0 divergência); orçamento,
+  303 orçamentos e 9.853 checagens (0 divergência).
+- Testes ajustados: qa-qual-calcado espera 600 ms por tela e confere os
+  incômodos marcados (perdia o primeiro e dava TUDO OK — registrado no
+  LEIA-ME); qa-orcamento-logica com a unidade e o milhar.
+- Pendente: item sem categoria no meio renumera a mensagem; limite da
+  mensagem conta caracteres, não o tamanho do link; com texto a 200% em
+  320 px o seletor de categoria ainda corta o nome; rolagem suave interrompe
+  a rolagem do foco pelo Tab (13 px cortados, 2.4.12 AAA); a description do
+  Qual calçado diz "11 perguntas" (para equipe são 12; campo congelado).
