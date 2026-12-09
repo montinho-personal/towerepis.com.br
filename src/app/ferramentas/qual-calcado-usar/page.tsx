@@ -204,8 +204,9 @@ export default function QualCalcadoUsar() {
               <p className="eyebrow">Como o teste decide</p>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-2">
                 A primeira decisão é a categoria. Ela sai do risco de queda de objeto pesado sobre
-                o pé, com uma exceção: pé dentro de líquido leva à bota impermeável. Depois entram piso, óleo, água, eletricidade e
-                produto químico, que ajustam solado, cabedal e cano. Por último, jornada e
+                o pé, com uma exceção: pé dentro de líquido leva à bota impermeável. Depois entram material perfurante,
+                piso, óleo, água, eletricidade, produto químico e calor, que ajustam solado,
+                proteção da sola, cabedal e cano. Por último, jornada e
                 incômodos, que decidem se o calçado vai continuar no pé. Onde a resposta é “não
                 sei”, o teste lista o que confirmar em vez de adivinhar.
               </p>
