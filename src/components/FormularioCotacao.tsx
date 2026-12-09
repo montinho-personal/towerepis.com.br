@@ -51,7 +51,9 @@ const NUMERACOES_ITEM_INVALIDAS = (item: ItemCotacao) =>
 
 const rotulo = 'block font-display text-sm font-bold'
 const campo =
-  'mt-2 w-full border border-campo bg-paper px-4 py-3 text-base focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink'
+  // Recuo lateral limitado pela tela: com texto a 200% o px-4 dobrava e o
+  // seletor cortava a categoria escolhida (QA de 09/12).
+  'mt-2 w-full border border-campo bg-paper px-[min(1rem,3vw)] py-3 text-base focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink'
 
 export function FormularioCotacao() {
   // O primeiro item sai no HTML do servidor: com id sorteado, a hidratação
@@ -174,7 +176,7 @@ export function FormularioCotacao() {
           )
 
           return (
-            <li key={item.id} className="border border-rule-strong bg-paper p-5 sm:p-7">
+            <li key={item.id} className="border border-rule-strong bg-paper p-[min(1.25rem,4vw)] sm:p-7">
               <div className="flex items-start justify-between gap-4">
                 <p className="numeral text-2xl text-tower-red">
                   {String(indice + 1).padStart(2, '0')}
@@ -189,7 +191,10 @@ export function FormularioCotacao() {
                       ultimoRemover.current = Date.now()
                       const vizinho = itens[indice + 1] ?? itens[indice - 1]
                       setItens((l) => l.filter((i) => i.id !== item.id))
-                      setAvisoRemocao(`Item ${indice + 1} removido. ${itens.length - 1 === 1 ? 'Resta 1 item.' : `Restam ${itens.length - 1} itens.`}`)
+                      // Esvazia antes: o mesmo texto duas vezes não era anunciado (QA de 09/12).
+                      const aviso = `Item ${indice + 1} removido. ${itens.length - 1 === 1 ? 'Resta 1 item.' : `Restam ${itens.length - 1} itens.`}`
+                      setAvisoRemocao('')
+                      window.setTimeout(() => setAvisoRemocao(aviso), 50)
                       // O botão some junto com o item; o foco ia para "Adicionar",
                       // no fim da lista e fora da tela (QA de 06/12). Vai para a
                       // categoria do item que subiu para o lugar, ou do anterior.
