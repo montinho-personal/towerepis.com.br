@@ -54,7 +54,9 @@ const campo =
   'mt-2 w-full border border-campo bg-paper px-4 py-3 text-base focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink'
 
 export function FormularioCotacao() {
-  const [itens, setItens] = useState<ItemCotacao[]>([novoItem()])
+  // O primeiro item sai no HTML do servidor: com id sorteado, a hidratação
+  // sorteava outro e o foco depois de "Remover" caía no <body> (QA de 09/12).
+  const [itens, setItens] = useState<ItemCotacao[]>(() => [{ ...novoItem(), id: 'item1' }])
   const [cidade, setCidade] = useState('')
   const [prazo, setPrazo] = useState('')
   const [nome, setNome] = useState('')
@@ -121,6 +123,8 @@ export function FormularioCotacao() {
 
   const longaDemais = mensagem.length > LIMITE_MENSAGEM
 
+  const relogioCopia = useRef(0)
+
   function abrirWhatsApp() {
     // Duplo clique abria o WhatsApp duas vezes (QA 27/11/2026).
     if (Date.now() - ultimoEnvio.current < 1000) return
@@ -147,7 +151,9 @@ export function FormularioCotacao() {
       await navigator.clipboard.writeText(mensagem)
       setFalhaCopia(false)
       setCopiado(true)
-      setTimeout(() => setCopiado(false), 2500)
+      // Copiar de novo reinicia o tempo do aviso (QA de 09/12).
+      window.clearTimeout(relogioCopia.current)
+      relogioCopia.current = window.setTimeout(() => setCopiado(false), 2500)
     } catch {
       // Com a mensagem longa, este é o único caminho que sobra: falhar calado
       // deixava o cliente sem saída.
@@ -462,7 +468,9 @@ export function FormularioCotacao() {
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               {!longaDemais && (
-                <button type="button" onClick={abrirWhatsApp} className="btn btn-zap">
+                <button type="button" onClick={abrirWhatsApp}
+            // Enter segurado abria uma aba por segundo (QA de 09/12).
+            onKeyDown={(e) => e.repeat && e.preventDefault()} className="btn btn-zap">
                   <IconeWhatsApp />
                   Enviar pelo WhatsApp
                   <span className="sr-only"> (abre em nova aba)</span>
