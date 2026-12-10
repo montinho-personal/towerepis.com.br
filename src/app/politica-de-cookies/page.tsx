@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Trilha, CabecalhoPagina, SumarioLegal, Secao } from '@/components/Blocos'
 import { ControleConsentimento } from '@/components/ControleConsentimento'
 import { AvisoMedicaoInativa } from '@/components/AvisoMedicao'
+import { MEDICAO_CONFIGURADA } from '@/lib/consentimento'
 
 /**
  * Política de cookies.
@@ -128,7 +129,9 @@ export default function PoliticaCookies() {
 
           <h2 id="registro">O registro da sua resposta</h2>
           <p>
-            Uma coisa é guardada mesmo se você recusar: <strong>a sua resposta</strong>.
+            {/* Sem medição no ar não há banner nem botão: o texto não pode
+                apontar para eles (auditoria de 10/12). */}
+            {MEDICAO_CONFIGURADA ? 'Uma' : 'Com a medição ativa, uma'} coisa é guardada mesmo se você recusar: <strong>a sua resposta</strong>.
             Ela fica em <code>localStorage</code>, com a chave{' '}
             <code>tower-consentimento</code>, no seu próprio navegador. Não é cookie, não
             vai para servidor nenhum e não identifica você — guarda só se foi
@@ -138,7 +141,8 @@ export default function PoliticaCookies() {
           </p>
           <p>
             Ela existe justamente para respeitar a sua escolha: sem esse registro, o site
-            perguntaria de novo a cada página, o que seria pior para quem recusou. O botão{' '}
+            perguntaria de novo a cada página, o que seria pior para quem recusou.{' '}
+            {MEDICAO_CONFIGURADA ? 'O botão' : 'Quando a medição estiver ativa, o botão'}{' '}
             <em>Apagar minha resposta</em>, acima, remove esse registro — e aí o banner
             volta a perguntar.
           </p>
