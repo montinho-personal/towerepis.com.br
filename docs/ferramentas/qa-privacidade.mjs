@@ -201,6 +201,41 @@ async function semMedidaNaUrl() {
   return ok;
 }
 
+/**
+ * 6. Duas abas: aceitar na A, apagar a resposta na B. A aba A não pode seguir
+ * medindo. QA de 10/12/2026: a escolha guardada em memória (para navegador sem
+ * armazenamento) religava o GA4 na A depois do "Apagar" na B.
+ */
+async function duasAbas() {
+  console.log(`\n── 6. duas abas: aceitar na A, apagar na B ${'─'.repeat(17)}`);
+  const ctx = await navegador.newContext();
+  const a = await ctx.newPage();
+  const b = await ctx.newPage();
+  await a.goto(B + '/', { waitUntil: 'networkidle' });
+  await b.goto(B + '/politica-de-cookies/', { waitUntil: 'networkidle' });
+  await clicar('Aceitar')(a);
+  await b.waitForTimeout(400);
+  await b.getByRole('button', { name: 'Apagar minha resposta' }).click();
+  await a.waitForTimeout(600);
+  const antes = await a.evaluate(() => (window.dataLayer || []).filter((x) => x && x[0] === 'event' && x[1] === 'page_view').length);
+  await a.evaluate(() => document.querySelector('a[href="/conhecimento/"]')?.click());
+  await a.waitForTimeout(1500);
+  const r = await a.evaluate(() => {
+    const dl = window.dataLayer || [];
+    const updates = dl.filter((x) => x && x[0] === 'consent' && x[1] === 'update');
+    return {
+      pv: dl.filter((x) => x && x[0] === 'event' && x[1] === 'page_view').length,
+      ultimo: updates.at(-1)?.[2]?.analytics_storage,
+      banner: !!document.querySelector('[aria-labelledby="consentimento-titulo"]'),
+    };
+  });
+  await ctx.close();
+  console.log(`page_view novo na A: ${r.pv - antes} | último consent: ${r.ultimo} | banner na A: ${r.banner ? 'sim' : 'não'}`);
+  const ok = r.pv === antes && r.ultimo === 'denied' && r.banner;
+  console.log(ok ? 'RESULTADO: OK' : 'RESULTADO: FALHOU — a aba A continuou medindo depois de apagar a resposta na B');
+  return ok;
+}
+
 const semResposta = await medir('1. sem responder ao banner', null);
 let tudoOk = relatar(semResposta, 'limpo');
 
@@ -209,6 +244,7 @@ if (semResposta.temBanner) {
   tudoOk = relatar(await medir('3. depois de aceitar', clicar('Aceitar')), 'medindo') && tudoOk;
   tudoOk = (await revogar()) && tudoOk;
   tudoOk = (await semMedidaNaUrl()) && tudoOk;
+  tudoOk = (await duasAbas()) && tudoOk;
 } else {
   console.log(
     '\nSem banner: `NEXT_PUBLIC_GA_ID` não está configurada neste build, então não há',

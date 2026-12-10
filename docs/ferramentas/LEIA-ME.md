@@ -128,6 +128,10 @@ Medição rápida demais mede o próprio atraso.
 
 ## Privacidade e consentimento
 
+Todas as ferramentas desta pasta rodam a partir da raiz do repositório: o
+`qa-navegador` lê `src/config/empresa.ts` por caminho relativo e falha com
+ENOENT se rodado de outra pasta (QA de 10/12/2026).
+
 ```
 npm run build && npx next start -p 3000
 node docs/ferramentas/qa-privacidade.mjs        # site sem medição
@@ -160,6 +164,10 @@ especialistas acharam o que as três não viam:
 5. **link compartilhado da calculadora (`?pe=26.3`) com aceite** — o
    `page_view` levava a URL inteira, com a medida do pé. Confere que nenhum
    item do `dataLayer` contém o valor do link.
+6. **duas abas: aceitar na A, apagar a resposta na B** — a escolha guardada
+   em memória (para navegador sem armazenamento) religava o GA4 na aba A
+   depois do "Apagar" na B (QA de 10/12/2026). Confere que a A não manda
+   page_view, fica com o consentimento negado e mostra o banner.
 
 `BASE=http://localhost:3001` aponta o script para outro servidor (o build com
 medição, por exemplo), sem precisar editar o arquivo.

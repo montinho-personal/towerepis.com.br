@@ -65,10 +65,13 @@ export function BarraContextual() {
   useEffect(() => {
     const engolir = (ev: Event) => {
       if (Date.now() - fechouEm.current >= 500) return
+      // Espaço ou Enter repetido depois de fechar pelo teclado rolava a página
+      // (QA de 10/12); outras teclas seguem normais.
+      if (ev instanceof KeyboardEvent && ev.key !== ' ' && ev.key !== 'Enter') return
       ev.preventDefault()
       ev.stopPropagation()
     }
-    const tipos = ['pointerdown', 'mousedown', 'click'] as const
+    const tipos = ['pointerdown', 'mousedown', 'click', 'keydown'] as const
     tipos.forEach((t) => window.addEventListener(t, engolir, true))
     return () => tipos.forEach((t) => window.removeEventListener(t, engolir, true))
   }, [])
@@ -191,6 +194,10 @@ export function BarraContextual() {
   // Com o foco dentro, a barra não recolhe por causa de um CTA na tela: ficar
   // inert tirava o foco para o <body> (WCAG 2.4.3, QA de 07/12).
   const mostrando = visivel && !fechada && (!ctaNaTela || focoNaBarra) && !aguardandoBanner
+  const apareceuEm = useRef(0)
+  useEffect(() => {
+    if (mostrando) apareceuEm.current = Date.now()
+  }, [mostrando])
 
   return (
     <>
@@ -236,6 +243,13 @@ export function BarraContextual() {
             rel="noopener noreferrer"
             onClick={(ev) => {
               const agora = Date.now()
+              // A barra que acabou de surgir (logo depois de responder ao banner,
+              // por exemplo) aparecia sob o dedo e o toque seguinte abria o
+              // WhatsApp (QA de 10/12): 700ms de carência.
+              if (agora - apareceuEm.current < 700) {
+                ev.preventDefault()
+                return
+              }
               if (agora - ultimoClique.current < 1000) {
                 ev.preventDefault()
                 return
@@ -264,16 +278,16 @@ export function BarraContextual() {
             onClick={(ev) => {
               // A barra fica inert ao fechar e o foco caía no <body>. Quem fechou
               // pelo teclado volta ao início do conteúdo (QA de 28/11).
-              const peloTeclado = ev.detail === 0
-              if (!peloTeclado) fechouEm.current = Date.now()
+              fechouEm.current = Date.now()
               setFocoNaBarra(false)
               setFechada(true)
-              if (peloTeclado) {
-                const main = document.getElementById('conteudo')
-                if (main) {
-                  if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1')
-                  main.focus({ preventScroll: true })
-                }
+              // Teclado, toque ou clique: o foco vai ao início do conteúdo. No
+              // toque ia para o <body>, e um leitor de tela que toca perdia o
+              // lugar (QA de 10/12).
+              const main = document.getElementById('conteudo')
+              if (main) {
+                if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1')
+                main.focus({ preventScroll: true })
               }
               rastrearBarra('barra_fechada', { pagina: pathname, chamada: barra.chamada })
             }}

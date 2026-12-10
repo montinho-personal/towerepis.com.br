@@ -55,6 +55,7 @@ type Registro = { estado: Estado; versao: number; em: string }
 // banner aceitava, a medição ligava, e a política dizia "você ainda não
 // respondeu" (QA de 07/12). Vale só até recarregar, como já era.
 let memoria: Estado | null | undefined
+let gravacaoFalhou = false
 
 /**
  * `null` significa "ainda não escolheu" — que é diferente de "recusou".
@@ -64,7 +65,10 @@ export function lerConsentimento(): Estado | null {
   if (typeof window === 'undefined') return null
   try {
     const bruto = window.localStorage.getItem(CHAVE)
-    if (!bruto) return memoria ?? null
+    // Chave ausente com o armazenamento funcionando é "não respondeu": a
+    // memória só vale quando gravar falhou. Antes, apagar a resposta em outra
+    // aba religava o GA4 na aba que tinha aceitado (QA de 10/12).
+    if (!bruto) return gravacaoFalhou ? (memoria ?? null) : null
     const r = JSON.parse(bruto) as Registro
     // Registro de versão antiga vale como não respondido: se a finalidade
     // mudou, o consentimento anterior não cobre a finalidade nova.
@@ -83,7 +87,9 @@ export function gravarConsentimento(estado: Estado) {
   try {
     const r: Registro = { estado, versao: VERSAO, em: new Date().toISOString() }
     window.localStorage.setItem(CHAVE, JSON.stringify(r))
+    gravacaoFalhou = false
   } catch {
+    gravacaoFalhou = true
     // Sem conseguir gravar, a escolha vale para esta navegação e o banner
     // volta no próximo carregamento. Preferível a quebrar a página.
   }
@@ -110,7 +116,11 @@ export function ouvirConsentimento(fn: (estado: Estado | null) => void) {
   window.addEventListener(EVENTO, aoMudar)
   // Outra aba decidiu: respeita a decisão sem esperar recarregar.
   const aoStorage = (e: StorageEvent) => {
-    if (e.key === CHAVE) fn(lerConsentimento())
+    if (e.key === CHAVE) {
+      // Outra aba apagou ou mudou: a escolha guardada nesta aba não vale mais.
+      memoria = undefined
+      fn(lerConsentimento())
+    }
   }
   window.addEventListener('storage', aoStorage)
   return () => {
