@@ -4,6 +4,7 @@ import { Trilha, Secao } from '@/components/Blocos'
 import { Retrato } from '@/components/Retrato'
 import { FechamentoCta } from '@/components/WhatsAppCta'
 import { JsonLd, schemaPessoaHelano } from '@/lib/schema'
+import { destinoDaRota } from '@/lib/contexto-rota'
 import { ARTIGOS } from '@/content/artigos'
 
 export const metadata: Metadata = {
@@ -151,6 +152,8 @@ export default function PaginaHelano() {
       <FechamentoCta
         contexto="historia"
         secao="helano-fechamento"
+        // A mesma mensagem da barra desta página (auditoria de 10/12).
+        mensagem={destinoDaRota('/a-tower/helano/').mensagem}
         titulo="Tem uma dúvida técnica?"
         texto="Descreva a atividade e a que a pessoa fica exposta. A resposta vem de quem trabalha com isso desde antes de 1995."
         rotulo="Falar com a Tower"
