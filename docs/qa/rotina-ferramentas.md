@@ -17,8 +17,8 @@ cada três dias.
 | 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-08 (c754873) |
 | 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-09 (820d5cd) |
 | 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-09 (820d5cd) |
-| 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-07 (9b15590) |
-| 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-07 (9b15590) |
+| 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-10 (70ad7fa) |
+| 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-10 (70ad7fa) |
 
 ## Os especialistas
 
@@ -453,3 +453,41 @@ Seis especialistas, no build de produção. Correções:
   320 px o seletor de categoria ainda corta o nome; rolagem suave interrompe
   a rolagem do foco pelo Tab (13 px cortados, 2.4.12 AAA); a description do
   Qual calçado diz "11 perguntas" (para equipe são 12; campo congelado).
+
+**10/12/2026 — rodada 12: barra contextual e WhatsApp; consentimento e medição.**
+Seis especialistas, no build de produção (:3000) e na prévia com GA4 de teste
+(:3001). Correções:
+
+- Consentimento, privacidade: apagar a resposta numa aba religava o GA4 na
+  outra que tinha aceitado (4 de 4; page_view saía com o armazenamento vazio)
+  — efeito da memória criada na rodada 9 para navegador sem armazenamento;
+  agora ela só vale quando gravar falha e é descartada quando outra aba muda
+  a escolha. Nova trilha 6 no qa-privacidade (duas abas), que falha no build
+  antigo e passa no novo.
+- Banner: com zoom, texto ampliado ou detalhes abertos, os botões presos ao pé
+  cobriam o foco em "Ver detalhes" e no link da política (até 360×740) — a
+  rolagem interna reserva a altura deles e o botão volta à vista ao abrir e
+  fechar; 6/6 visível depois. Controle da política sem palavras partidas.
+  Política de cookies sem medição ativa não aponta mais para banner e botão
+  que não existem.
+- Barra: frase partia palavra sem hífen a 320 px (11 rotas) — coluna mínima
+  maior e hifenização; a partir de 640 px o nome acessível agora diz
+  "WhatsApp"; Fechar fica preso à vista quando a barra rola por dentro;
+  Espaço repetido depois de fechar não rola mais (682 px antes, 0 depois);
+  fechar por toque leva o foco ao conteúdo; 700 ms de carência quando a barra
+  surge (ela aparecia sob o dedo depois do Aceitar). Fechamento da página do
+  Helano com a mesma mensagem da barra. Telefone do rodapé sem quebra.
+- Contas conferidas: barra/WhatsApp, 1.200 links nas 130 rotas pelo auditor e
+  1.200 pelo QA (0 número, parâmetro ou codificação errados; 1 divergência de
+  mensagem, corrigida); consentimento, 1.300 cargas e 1.300 navegações pelo
+  auditor, 130 rotas × 5 estados pelo QA (0 cookie e 0 host antes do aceite e
+  depois da recusa; 1 page_view por página com título e referenciador certos).
+- Testes ajustados: trilha 6 no qa-privacidade; LEIA-ME diz que as
+  ferramentas rodam da raiz do repositório.
+- Pendente: validade real dos cookies do GA só no DebugView; links do corpo
+  dos artigos são <a> e não <Link> (carga completa a cada clique); rótulos da
+  barra "Pedir orçamento" onde a mensagem pede outra coisa (calçados de
+  segurança, Sticky Shoes, ficha de entrega); qa-privacidade cobre 9 rotas.
+  Página da 3M: a mensagem não cita a 3M e a página diz "sob consulta" — o
+  auditor considerou a pendência da regra 5 resolvida; fica para o Renato
+  confirmar.
