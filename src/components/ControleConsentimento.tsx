@@ -65,7 +65,7 @@ export function ControleConsentimento() {
   }
 
   return (
-    <div className="border-l-[3px] border-tower-red bg-paper-2 p-5">
+    <div className="hyphens-auto border-l-[3px] border-tower-red bg-paper-2 p-[min(1.25rem,4vw)]">
       <p className="eyebrow eyebrow-red">Sua escolha</p>
       <p className="mt-3 text-[0.95rem] leading-relaxed">
         {/* Antes de hidratar não dá para saber, e chutar seria pior. */}

@@ -226,7 +226,7 @@ export function BarraContextual() {
               coluna da frase chegava a 0px, uma letra por linha, e o fechar saía
               da tela (QA de 28/11). Agora a frase pega a linha inteira e os
               botões descem; no tamanho normal tudo cabe numa linha. */}
-          <p className="min-w-0 flex-1 basis-20 break-words text-[0.92rem] leading-snug sm:text-[1rem]">
+          <p className="min-w-0 flex-1 basis-32 hyphens-auto break-words text-[0.92rem] leading-snug sm:text-[1rem]">
             {barra.chamada}
           </p>
 
@@ -255,7 +255,8 @@ export function BarraContextual() {
                 contexto, e o botão precisa caber sem quebrar. */}
             <span className="hidden sm:inline">{barra.rotulo}</span>
             <span className="sm:hidden">WhatsApp</span>
-            <span className="sr-only"> (abre em nova aba)</span>
+            {/* A partir de 640px o rótulo não diz "WhatsApp" (QA de 10/12). */}
+            <span className="sr-only"> (<span className="hidden sm:inline">WhatsApp, </span>abre em nova aba)</span>
           </a>
 
           <button
@@ -277,7 +278,7 @@ export function BarraContextual() {
               rastrearBarra('barra_fechada', { pagina: pathname, chamada: barra.chamada })
             }}
             aria-label="Fechar atendimento rápido"
-            className="-mr-1 flex h-11 w-11 shrink-0 items-center justify-center text-paper/55 transition-colors hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+            className="sticky bottom-0 -mr-1 flex h-11 w-11 shrink-0 self-end items-center justify-center bg-grafite-800 text-paper/55 sm:self-center transition-colors hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
           >
             <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
               <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="2" />

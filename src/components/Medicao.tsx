@@ -201,6 +201,20 @@ function referenciadorSemParametros() {
 function Banner({ onResponder: responderFora }: { onResponder: (e: Estado) => void }) {
   const [detalhe, setDetalhe] = useState(false)
   const caixa = useRef<HTMLDivElement>(null)
+  // Os botões presos ao pé cobriam o que recebia o foco dentro do banner
+  // quando ele rola por dentro (zoom, texto ampliado, detalhes abertos; QA de
+  // 10/12): a rolagem do próprio banner reserva a altura deles.
+  const pe = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = pe.current
+    const box = caixa.current
+    if (!el || !box || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => {
+      box.style.scrollPaddingBottom = `${Math.ceil(el.getBoundingClientRect().height) + 8}px`
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
 
   // O botão que tinha o foco some com o banner. Sem isto o foco caía no
   // <body> e o Tab seguinte voltava ao topo (QA de 28/11). Vai para o início
@@ -290,7 +304,12 @@ function Banner({ onResponder: responderFora }: { onResponder: (e: Estado) => vo
 
             <button
               type="button"
-              onClick={() => setDetalhe((v) => !v)}
+              onClick={(ev) => {
+                const botao = ev.currentTarget
+                setDetalhe((v) => !v)
+                // O botão desce ou sobe com os detalhes e ficava sob os botões presos.
+                requestAnimationFrame(() => botao.scrollIntoView({ block: 'nearest', behavior: 'auto' }))
+              }}
               aria-expanded={detalhe}
               className="inline-flex min-h-11 items-center text-[0.9rem] sm:mt-2 underline underline-offset-4 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
             >
@@ -344,7 +363,7 @@ function Banner({ onResponder: responderFora }: { onResponder: (e: Estado) => vo
           {/* Os botões ficam presos ao pé do banner quando ele rola por dentro
               (tela baixa, zoom, texto ampliado): sem isso só apareciam rolando
               (QA de 07/12). Coluna em rem: com texto a 200% viram uma coluna. */}
-          <div className="sticky bottom-0 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3 bg-grafite-800 py-2 lg:static lg:pt-8">
+          <div ref={pe} className="sticky bottom-0 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3 bg-grafite-800 py-2 lg:static lg:pt-8">
             <button
               type="button"
               onClick={() => onResponder('recusado')}

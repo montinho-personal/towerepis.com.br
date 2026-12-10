@@ -85,7 +85,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="text-paper underline underline-offset-4"
               >
-                {empresa.whatsapp.exibicao}
+                <span className="whitespace-nowrap">{empresa.whatsapp.exibicao}</span>
                 <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
               </a>
             </p>
