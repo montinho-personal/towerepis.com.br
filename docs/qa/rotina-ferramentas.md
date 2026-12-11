@@ -13,8 +13,8 @@ cada três dias.
 
 | # | Ferramenta | Rota | Testes próprios | Contas que precisam fechar | Última rodada |
 |---|---|---|---|---|---|
-| 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-08 (c754873) |
-| 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-08 (c754873) |
+| 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-11 (feb5408) |
+| 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-11 (feb5408) |
 | 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-09 (820d5cd) |
 | 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-09 (820d5cd) |
 | 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-10 (70ad7fa) |
@@ -491,3 +491,45 @@ Seis especialistas, no build de produção (:3000) e na prévia com GA4 de teste
   Página da 3M: a mensagem não cita a 3M e a página diz "sob consulta" — o
   auditor considerou a pendência da regra 5 resolvida; fica para o Renato
   confirmar.
+
+**11/12/2026 — rodada 13: tamanho de botina e grade da equipe.** Seis
+especialistas. Antes das correções da rodada, o QA da botina achou um defeito
+em produção vindo da rodada 12: a barra contextual chamava hooks depois de um
+`return null`, e a troca de página pelo menu ou por link para uma rota com
+barra derrubava a página de destino (erro 310 do React), no ar desde 10/12.
+Corrigido no mesmo dia (3af7cd5), com o teste novo `qa-troca-de-pagina` (103
+pares de rotas em 1280 e 390 px; dezenas de quebras no build antigo, zero no
+novo).
+
+- Calculadora de botina: ao desmarcar "Medi os dois pés", "Calcular" subia
+  para o lugar da caixa e o toque seguinte, depois da trava de 650 ms,
+  calculava com a medida antiga do campo único (12 de 12 a partir de 650 ms;
+  "39" em vez de "41") — a página agora rola o quanto o formulário mudou e a
+  caixa fica sob o dedo (0 de 18 depois). Com texto a 200%, o campo cortava
+  o número e o resultado partia "41" e palavras sem hífen — fontes e
+  espaçamentos com teto pela largura da tela, hifenização, números inteiros.
+  Erro repetido e "Resultado copiado." na segunda cópia voltam a ser
+  anunciados. Medida colada com "mm", ponto final ou espaço invisível.
+- Grade: totais em pares sem separador de milhar (ao lado de "Pessoas" com);
+  com "Grupo" antes de "Setor" o site ficava com Grupo; linha curta com
+  tabulação sem a célula do nome punha o nome como setor e ele saía na
+  mensagem e no que fica salvo (privacidade); "Encarregado", "Líder" e
+  "Equipe" sozinha viram nome; duplo Espaço ou Enter depois de trocar de
+  etapa e de abrir a confirmação de limpar; "+" dos pendentes passava do
+  limite; "−" que zera devolve o foco ao "+"; reserva por numeração com texto
+  a 200%; placar sem região viva que repetia a cada tecla. O texto da reserva
+  prometia "nenhum nas pontas" e a regra dá +1 na ponta quando ela é das mais
+  pedidas — o texto agora diz "nenhum nos menos pedidos".
+- Contas conferidas: botina, 32.863 comparações contra oráculo próprio
+  (161 medidas com vírgula e ponto, 1.601 por link de centésimo em
+  centésimo, 260 + 500 pares de pés, tabela e FAQ), 0 divergência do site;
+  grade, 400 casos e 85.763 comparações, 0 conta errada (os 2 defeitos foram
+  de importação, acima).
+- Testes ajustados: novo `qa-troca-de-pagina`; casos novos de texto colado no
+  `qa-tamanho-botina-logica` e de importação no `qa-grade-equipe-logica`;
+  totais com milhar no lógico da grade.
+- Pendente: "Medir novamente" mantém "dois pés" marcado (preferência de quem
+  já marcou; decisão do Renato); `<details>` abre e fecha com duplo toque
+  (comportamento nativo); o limiar de 0,5 cm do aviso de pés diferentes não
+  está escrito na página; com os dois campos vazios só o esquerdo ganha
+  marca de erro; cancelar a folha de compartilhar copia mesmo assim.

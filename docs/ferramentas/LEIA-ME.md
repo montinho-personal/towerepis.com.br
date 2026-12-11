@@ -255,6 +255,8 @@ Para testar antes disso, gerar o build de prévia:
   medida de 18 a 34 cm de décimo em décimo, que a tabela da página e a
   calculadora não se contradizem, o link compartilhado, a URL adulterada e o
   tamanho da mensagem. Reprova a versão que soma 1 cm de folga ao pé.
+  Desde 11/12/2026, também o texto colado: "264 mm" sugere 26,4 cm, ponto
+  final e espaço invisível (U+200B, U+FEFF) não recusam a medida.
 - `qa-tamanho-botina.mjs` — navegador real, os cinco casos do briefing (só
   26 cm; dois pés diferentes; pé largo; modelo sem tabela; equipe) mais erros
   de digitação e chegada pelo teste de calçado, em 360, 390, 412 e 1280 px.
@@ -274,6 +276,11 @@ Para testar antes disso, gerar o build de prévia:
   mil grades sorteadas conferindo soma, multiplicação e a distribuição pelos
   maiores restos, importação de lista colada, e que nenhum nome de
   colaborador sai na mensagem, no texto, no CSV ou no que fica salvo.
+  Totais com separador de milhar ("5.300 pares"). Desde 11/12/2026: com
+  "Grupo" e "Setor" no cabeçalho, vale Setor em qualquer ordem; linha curta
+  com tabulação sem a célula do nome vira nome inteira. "Equipe" sozinha no
+  título é nome (pedido do Renato, 06/12); o caso antigo "Equipe é grupo"
+  saiu do teste.
   Reprova a reserva calculada sobre pessoas e o arredondamento para baixo.
 - `qa-grade-equipe.mjs` — navegador real, 34 percursos em 360, 390, 412 e
   1280 px: os mesmos casos, lista por pessoa com duplicado e linha fora da
