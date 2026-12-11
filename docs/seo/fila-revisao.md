@@ -47,7 +47,7 @@ CA do EPI e NCM da botina (outubro e novembro de 2026).
 | 36 | `epi-para-terceirizados-de-quem-e-a-obrigacao` | 2026-10-22 | 2026-12-08 (0d40491) |
 | 37 | `quem-escolhe-o-epi-sesmt-cipa-ou-compras` | 2026-10-22 | 2026-12-09 (d359f48) |
 | 38 | `perneira-de-seguranca-quando-usar` | 2026-10-23 | 2026-12-10 (sem mudança) |
-| 39 | `biqueira-de-composite-ou-de-aco-qual-escolher` | 2026-10-24 | |
+| 39 | `biqueira-de-composite-ou-de-aco-qual-escolher` | 2026-10-24 | 2026-12-11 (ee10cfc) |
 | 40 | `bota-de-pvc-quando-e-a-resposta-certa` | 2026-10-24 | |
 | 41 | `botina-bota-ou-sapato-de-seguranca` | 2026-10-24 | |
 | 42 | `botina-isolante-para-eletricista` | 2026-10-24 | |
