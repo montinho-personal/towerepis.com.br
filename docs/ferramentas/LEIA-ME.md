@@ -126,6 +126,20 @@ esperava 60ms, leu a barra no meio do caminho e reportou gatilho de 78% onde o
 real era 30%, além de "nunca apareceu" em dez páginas onde ela aparece.
 Medição rápida demais mede o próprio atraso.
 
+## Troca de página pelo cliente
+
+```
+node docs/ferramentas/qa-troca-de-pagina.mjs      # site em :3000
+```
+
+Clica em links do próprio site entre rotas com e sem barra contextual, nos
+dois sentidos, em 1280 e 390 px, e confere que a página de destino não
+quebra. Existe pela QA de 11/12/2026: um hook declarado depois de `return
+null` na barra derrubava a página ("This page couldn't load", erro React
+#310) ao sair das ferramentas, do orçamento ou das políticas. Os outros
+testes abrem cada rota do zero e não viam. Rodado contra o build com o
+defeito, acusa dezenas de pares; com a correção, 103 pares e TUDO OK.
+
 ## Privacidade e consentimento
 
 Todas as ferramentas desta pasta rodam a partir da raiz do repositório: o

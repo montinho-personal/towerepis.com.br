@@ -189,15 +189,18 @@ export function BarraContextual() {
     }
   }, [naTela, altura])
 
-  if (!barra) return null
-
   // Com o foco dentro, a barra não recolhe por causa de um CTA na tela: ficar
   // inert tirava o foco para o <body> (WCAG 2.4.3, QA de 07/12).
-  const mostrando = visivel && !fechada && (!ctaNaTela || focoNaBarra) && !aguardandoBanner
+  const mostrando = !!barra && visivel && !fechada && (!ctaNaTela || focoNaBarra) && !aguardandoBanner
+  // Hooks SEMPRE antes do `return null`: com o useRef depois dele, a troca
+  // entre rota sem barra e rota com barra mudava o número de hooks e o React
+  // derrubava a página ("This page couldn't load", erro #310; QA de 11/12).
   const apareceuEm = useRef(0)
   useEffect(() => {
     if (mostrando) apareceuEm.current = Date.now()
   }, [mostrando])
+
+  if (!barra) return null
 
   return (
     <>
