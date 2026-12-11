@@ -1078,7 +1078,7 @@ function EtapaPedido({
           <div className="mt-4">
             <p className="max-w-2xl text-sm text-ink-2">
               Começamos com um par a mais nos números que, juntos, somam metade da equipe — os mais
-              frequentes — e nenhum nas pontas. Ajuste como quiser.
+              frequentes — e nenhum nos menos pedidos. Ajuste como quiser.
             </p>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {usados.map((l) => {

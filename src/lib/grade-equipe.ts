@@ -497,7 +497,12 @@ export function interpretarLista(texto: string): Importacao {
       // na mensagem (auditoria de 08/12).
       const grupos = papeis.flatMap((x, k) => (x === 'grupo' ? [k] : []))
       if (grupos.length > 1) {
-        const preferida = grupos.find((k) => /(^|[^a-zà-ú])(setor|grupo)/i.test(brutas[k])) ?? grupos[0]
+        // Setor primeiro, depois grupo: "Grupo" antes de "Setor" ficava com o
+        // grupo (auditoria de 11/12).
+        const preferida =
+          grupos.find((k) => /(^|[^a-zà-ú])setor/i.test(brutas[k])) ??
+          grupos.find((k) => /(^|[^a-zà-ú])grupo/i.test(brutas[k])) ??
+          grupos[0]
         for (const k of grupos) if (k !== preferida) papeis[k] = null
       }
       if (papeis.includes('numero')) ordem = papeis
@@ -537,7 +542,13 @@ export function interpretarLista(texto: string): Importacao {
     // Menos células que o cabeçalho só vale no colado do Excel (tabulação), que
     // mantém as posições; em "Ana;40" sob "Setor;Numeração;Nome" não dá para
     // saber qual coluna faltou (QA de 08/12).
-    const cabe = cel.length === ordem?.length || (bruta.includes('\t') && cel.length < (ordem?.length ?? 0))
+    // Mesmo com tabulação, a célula que falta pode ser a do meio: em "41⇥Ana"
+    // sob "Número⇥Equipe⇥Nome", o nome caía como setor e saía na mensagem
+    // (auditoria de 11/12). Só vale por posição se todas as colunas de nome
+    // estão presentes; senão, tudo vira nome.
+    const nomeCabe = !!ordem && ordem.every((x, k) => x !== 'nome' || k < cel.length)
+    const cabe =
+      cel.length === ordem?.length || (bruta.includes('\t') && cel.length < (ordem?.length ?? 0) && nomeCabe)
     if (ordem && cabe && ordem[cel.findIndex((b) => b === partes[pos])] === 'numero') {
       // Com cabeçalho, cada coluna é o que o título diz.
       nome = cel.filter((_, k) => ordem![k] === 'nome').join(' ').trim() || undefined

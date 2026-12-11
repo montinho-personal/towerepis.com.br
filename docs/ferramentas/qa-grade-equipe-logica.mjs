@@ -211,6 +211,10 @@ if (!/fora da faixa/.test(imp.ignoradas[0]?.motivo ?? '')) f('importação: moti
   eq(tab('Nome\tFunção\tSetor\tNumeração\nAna\tSoldador\tLimpeza\t42'), [['Ana', 42, 'Limpeza']], 'Função e Setor: vale Setor')
   eq(tab('Numeração\tObservação\n41\tFerivx'), [['', 41, '']], 'Numeração e coluna desconhecida')
   eq(tab('Ramal\tNº\n2257\t41'), [['', 41, '']], 'Ramal e Nº')
+  // Auditoria de 11/12/2026: Grupo antes de Setor, e linha curta com a célula do nome faltando.
+  eq(tab('Nome;Grupo;Nº;Setor\nZuq;Aaax;40;Bbbx'), [['Zuq', 40, 'Bbbx']], 'Grupo antes de Setor: vale Setor')
+  eq(tab('Número do calçado\tEquipe / turno\tNome do colaborador\n41\tNyteguq'), [['Nyteguq', 41, '']], 'tab curta sem coluna de nome: tudo vira nome')
+  eq(tab('Nome\tNº\tSetor\nAna\t40'), [['Ana', 40, '']], 'tab curta sem o setor do fim')
   // QA de 08/12: título que fala de pessoa vira nome; linha curta fora do Excel vira nome.
   eq(tab('Membro da equipe;Nº calçado\nAna;38'), [['Ana', 38, '']], 'Membro da equipe é nome')
   eq(tab('Responsável pela área;Tamanho\nAna;38'), [['Ana', 38, '']], 'Responsável pela área é nome')
