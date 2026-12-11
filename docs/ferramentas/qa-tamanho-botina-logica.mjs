@@ -48,6 +48,11 @@ const CASOS = [
   ['   ', { ok: false, erro: 'vazio' }], ['abc', { ok: false, erro: 'formato' }], ['-26', { ok: false, erro: 'formato' }],
   ['26,,4', { ok: false, erro: 'formato' }], ['26,456', { ok: false, erro: 'formato' }], ['2640', { ok: false, erro: 'formato' }],
   ['26 4', { ok: false, erro: 'mm', sugestaoCm: 26.4 }],
+  // Texto colado (QA de 11/12/2026): unidade mm, ponto final, espaço invisível.
+  ['264 mm', { ok: false, erro: 'mm', sugestaoCm: 26.4 }], ['264,5mm', { ok: false, erro: 'mm', sugestaoCm: 26.45 }],
+  ['26 mm', { ok: false, erro: 'fora' }], ['26,4 cm.', { ok: true, cm: 26.4 }], ['26.', { ok: true, cm: 26 }],
+  ['\u200b26,4', { ok: true, cm: 26.4 }], ['26,4\ufeff', { ok: true, cm: 26.4 }], ['.', { ok: false, erro: 'vazio' }],
+  ['26..', { ok: false, erro: 'formato' }],
 ]
 for (const [entrada, esperado] of CASOS) {
   const r = t.lerMedida(entrada)

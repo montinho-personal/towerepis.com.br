@@ -98,10 +98,24 @@ export type Leitura =
  * tela oferece a correção em vez de recusar.
  */
 export function lerMedida(texto: string): Leitura {
-  const t = texto.trim().toLowerCase().replace(/\s*cm$/, '').replace(/\s/g, '')
+  // Texto colado do WhatsApp traz espaço invisível e às vezes ponto final;
+  // "264 mm" é a medida em milímetros dita com todas as letras (QA de 11/12).
+  const limpo = texto
+    .replace(/[\u200B-\u200D\u2060\uFEFF]/g, '')
+    .trim()
+    .toLowerCase()
+    .replace(/\.$/, '')
+  const emMm = /\s*mm$/.test(limpo)
+  const t = limpo.replace(/\s*(cm|mm)$/, '').replace(/\s/g, '')
   if (!t) return { ok: false, erro: 'vazio' }
   if (!/^\d{1,3}([.,]\d{1,2})?$/.test(t)) return { ok: false, erro: 'formato' }
   const v = Number(t.replace(',', '.'))
+  if (emMm) {
+    if (v >= LIMITE_CM.min * 10 && v <= LIMITE_CM.max * 10) {
+      return { ok: false, erro: 'mm', sugestaoCm: Math.round(v * 10) / 100 }
+    }
+    return { ok: false, erro: 'fora' }
+  }
   if (v >= LIMITE_CM.min * 10 && v <= LIMITE_CM.max * 10 && Number.isInteger(v)) {
     return { ok: false, erro: 'mm', sugestaoCm: v / 10 }
   }
