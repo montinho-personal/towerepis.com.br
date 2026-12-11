@@ -1983,8 +1983,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'Composite e aço protegem os dedos do mesmo jeito pela norma. A escolha é pela atividade: risco elétrico, detector de metal, frio, peso na jornada e custo.',
     publicado: '2026-09-04',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-11',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Calçados',
     blocos: [
       {
@@ -2183,6 +2183,11 @@ export const ARTIGOS: Artigo[] = [
     mensagemWhats:
       'Olá! Vim pelo site da Tower. Li o texto sobre biqueira de composite e de aço e queria saber qual serve para a minha atividade.',
     perguntas: [
+      {
+        pergunta: 'De que material é feita a biqueira de composite?',
+        resposta:
+          'De material não metálico, feito de compostos como fibras e resinas. Não é plástico comum: para ser biqueira de proteção, passa pelo mesmo ensaio de impacto da de aço, e por isso costuma ser mais volumosa. O tipo de biqueira vem informado no CA do calçado.',
+      },
       {
         pergunta: 'Botina de segurança com bico de PVC protege?',
         resposta:
