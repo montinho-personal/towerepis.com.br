@@ -84,7 +84,7 @@ const CHIP = (ativo: boolean) =>
     ativo ? 'border-ink bg-ink text-paper' : 'border-rule-strong bg-paper hover:border-ink'
   }`
 
-const pares = (n: number) => `${n} ${n === 1 ? 'par' : 'pares'}`
+const pares = (n: number) => `${n.toLocaleString('pt-BR')} ${n === 1 ? 'par' : 'pares'}`
 const pessoas = (n: number) => `${n.toLocaleString('pt-BR')} ${n === 1 ? 'pessoa' : 'pessoas'}`
 
 export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
@@ -176,10 +176,25 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
   // embaixo do cursor, e o segundo clique o acionava — "Continuar" virava
   // "Voltar", "Gerar" virava "Ajustar" (QA 26/11/2026).
   const ultimaTroca = useRef(0)
+  // Enter ou Espaço repetido logo depois de trocar de etapa ou de abrir a
+  // confirmação de limpar: o segundo Espaço rolava a etapa nova para longe do
+  // título, e o segundo Enter cancelava a confirmação (QA de 11/12).
+  const travaTecla = useRef(0)
+  useEffect(() => {
+    const engolir = (ev: KeyboardEvent) => {
+      if ((ev.key === ' ' || ev.key === 'Enter') && Date.now() < travaTecla.current) {
+        ev.preventDefault()
+        ev.stopPropagation()
+      }
+    }
+    window.addEventListener('keydown', engolir, true)
+    return () => window.removeEventListener('keydown', engolir, true)
+  }, [])
   function irPara(e: Etapa) {
     const agora = Date.now()
     if (agora - ultimaTroca.current < 450) return
     ultimaTroca.current = agora
+    travaTecla.current = agora + 500
     interagiu.current = true
     setEtapa(e)
     document.body.style.pointerEvents = 'none'
@@ -228,7 +243,7 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
   const vazio = resultado.pessoas === 0 && resultado.pendentes === 0
 
   return (
-    <div className="max-w-4xl" data-ferramenta={FERRAMENTA}>
+    <div className="max-w-4xl hyphens-auto" data-ferramenta={FERRAMENTA}>
       <ol className="mb-6 grid grid-cols-3 gap-2" aria-label="Etapas da calculadora">
         {ETAPAS.map((x, i) => (
           <li key={x.id} aria-current={i === indice ? 'step' : undefined}>
@@ -362,7 +377,10 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
           tamanho={tamanho}
           editar={() => irPara('equipe')}
           ajustar={() => irPara('pedido')}
-          pedirLimpar={() => setLimpando(true)}
+          pedirLimpar={() => {
+            travaTecla.current = Date.now() + 500
+            setLimpando(true)
+          }}
         />
       )}
 
@@ -370,7 +388,10 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
         <div className="mt-10 border-t border-rule pt-5 text-sm print:hidden">
           <p className="text-ink-3">Seu progresso fica salvo neste navegador, sem os nomes.</p>
           {!limpando ? (
-            <button type="button" id="pedir-limpar" onClick={() => setLimpando(true)} className="mt-1 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-tower-red">
+            <button type="button" id="pedir-limpar" onClick={() => {
+              travaTecla.current = Date.now() + 500
+              setLimpando(true)
+            }} className="mt-1 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-tower-red">
               Limpar grade
             </button>
           ) : (
@@ -420,7 +441,7 @@ function milhar(v: number) {
 
 function Placar({ r, estado }: { r: Resultado; estado: Estado }) {
   return (
-    <div data-placar className="z-10 mb-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,5.5rem),1fr))] border border-ink bg-paper text-center [@media(min-height:40rem)]:sticky [@media(min-height:40rem)]:top-14 sm:[@media(min-height:40rem)]:top-16" aria-live="polite" aria-atomic="true">
+    <div data-placar className="z-10 mb-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,5.5rem),1fr))] border border-ink bg-paper text-center [@media(min-height:40rem)]:sticky [@media(min-height:40rem)]:top-14 sm:[@media(min-height:40rem)]:top-16">
       <p className="border-r border-rule px-2 py-2">
         <span className="block font-display text-xl font-bold tabular-nums [overflow-wrap:normal] sm:text-2xl">{milhar(r.pessoas)}</span>
         <span className="block hyphens-auto break-words text-xs text-ink-2">com numeração</span>
@@ -566,7 +587,7 @@ function ModoGrade({
             }}
             className={CAMPO_NUM}
           />
-          <button type="button" className={BOTAO_PASSO} onClick={() => mudar({ pendentes: estado.pendentes + 1 })} aria-label="Mais uma pessoa pendente">
+          <button type="button" className={BOTAO_PASSO} onClick={() => mudar({ pendentes: Math.min(LIMITE_POR_NUMERO, estado.pendentes + 1) })} aria-label="Mais uma pessoa pendente">
             +
           </button>
         </div>
@@ -938,7 +959,7 @@ function EtapaPedido({
         </div>
         {ppp > 1 && (
           <p className="mt-2 text-sm text-ink-2">
-            {resultado.pessoas} pessoas × {ppp} pares = {resultado.base} pares-base. Cada número é multiplicado igual: 10 pessoas no 40 viram {10 * ppp} pares.
+            {resultado.pessoas.toLocaleString('pt-BR')} {resultado.pessoas === 1 ? 'pessoa' : 'pessoas'} × {ppp} pares = {resultado.base.toLocaleString('pt-BR')} pares-base. Cada número é multiplicado igual: 10 pessoas no 40 viram {10 * ppp} pares.
           </p>
         )}
       </fieldset>
@@ -1064,18 +1085,30 @@ function EtapaPedido({
                 const n = String(l.numero)
                 const v = res.porNumero[n] ?? 0
                 return (
-                  <li key={n} className="flex items-center gap-2 border border-rule px-3 py-1.5">
-                    <span className="w-24 font-display font-bold">
-                      {n} <span className="text-xs font-normal text-ink-3">({l.pessoas})</span>
+                  <li key={n} className="flex flex-wrap items-center gap-2 border border-rule px-3 py-1.5">
+                    <span className="w-24 shrink-0 whitespace-nowrap font-display font-bold">
+                      {n} <span className="text-xs font-normal text-ink-3">({l.pessoas.toLocaleString('pt-BR')})</span>
                     </span>
-                    <button type="button" className={BOTAO_PASSO} onClick={() => porNumero(n, Math.max(0, v - 1))} disabled={!v} aria-label={`Menos um par de reserva no ${n}`}>
+                    <button
+                      type="button"
+                      className={BOTAO_PASSO}
+                      onClick={(ev) => {
+                        porNumero(n, Math.max(0, v - 1))
+                        // No 0 o botão desabilita e o foco caía no <body> (QA de
+                        // 11/12): passa para o "+" do mesmo número.
+                        const mais = ev.currentTarget.parentElement?.querySelector<HTMLButtonElement>('[data-mais]')
+                        if (v - 1 <= 0) requestAnimationFrame(() => mais?.focus())
+                      }}
+                      disabled={!v}
+                      aria-label={`Menos um par de reserva no ${n}`}
+                    >
                       −
                     </button>
                     <span className="w-8 text-center font-display text-lg font-bold tabular-nums" aria-hidden="true">
                       {v}
                     </span>
                     <span className="sr-only" aria-live="polite">{`Reserva no ${n}: ${v}`}</span>
-                    <button type="button" className={BOTAO_PASSO} onClick={() => porNumero(n, v + 1)} aria-label={`Mais um par de reserva no ${n}`}>
+                    <button type="button" data-mais className={BOTAO_PASSO} onClick={() => porNumero(n, v + 1)} aria-label={`Mais um par de reserva no ${n}`}>
                       +
                     </button>
                   </li>
@@ -1411,7 +1444,7 @@ function ResultadoGrade({
         <p className="mt-2 text-[0.95rem]">
           Produto: <strong>{modelo || (estado.calcado ? NOME_FAMILIA[estado.calcado as FamiliaOrigem] : 'a definir')}</strong>
         </p>
-        <ul className="mt-2 columns-2 gap-6 text-[0.95rem] tabular-nums sm:columns-3">
+        <ul className="mt-2 columns-[9rem] gap-6 text-[0.95rem] tabular-nums">
           {r.linhas
             .filter((l) => l.pedido > 0)
             .map((l) => (
@@ -1427,10 +1460,10 @@ function ResultadoGrade({
         <button type="button" onClick={copiar} className="btn btn-ghost">
           Copiar grade
         </button>
-        <button type="button" onClick={csv} className="btn btn-ghost">
+        <button type="button" onClick={csv} onKeyDown={(e) => e.repeat && e.preventDefault()} className="btn btn-ghost">
           Baixar CSV
         </button>
-        <button type="button" onClick={imprimir} className="btn btn-ghost">
+        <button type="button" onClick={imprimir} onKeyDown={(e) => e.repeat && e.preventDefault()} className="btn btn-ghost">
           Imprimir ou salvar em PDF
         </button>
         <span role="status" className="text-sm text-ink-2">

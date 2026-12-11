@@ -316,7 +316,7 @@ export function calcular(e: Estado): Resultado {
   }
 }
 
-const pares = (n: number) => `${n} ${n === 1 ? 'par' : 'pares'}`
+const pares = (n: number) => `${n.toLocaleString('pt-BR')} ${n === 1 ? 'par' : 'pares'}`
 const fmtDecimal = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 
 /* ------------------------------------------------------------ conferência */
@@ -382,7 +382,10 @@ function papelDaColuna(t: string): 'nome' | 'numero' | 'grupo' | null {
   // Palavra de pessoa em qualquer lugar do título vira nome ("Membro da
   // equipe", "Responsável pela área"): na dúvida, nome, que nunca sai daqui
   // (QA de 08/12).
-  if (/(^|[^a-zà-ú])(nome|colaborador|funcion[aá]ri|membro|integrante|trabalhador|pessoa|empregad|respons[aá]vel|operador|operári)/i.test(x)) return 'nome'
+  if (/(^|[^a-zà-ú])(nome|colaborador|funcion[aá]ri|membro|integrante|trabalhador|pessoa|empregad|respons[aá]vel|operador|operári|encarregad|l[ií]der|chefe|gestor|supervisor|gerente|coordenador|t[eé]cnico)/i.test(x)) return 'nome'
+  // "Equipe" sozinha costuma ser a lista de pessoas, não o nome do time: na
+  // dúvida, nome (QA de 11/12).
+  if (/^equipe$/i.test(x)) return 'nome'
   // "Nº calçado", "Numeração", "Tamanho do calçado"…
   if (/(^|\s)(n[uú]mer|numera[cç]|tamanho|tam\.|num\.|cal[cç]ado|n[ºo°]\.?(\s|$))/i.test(x)) return 'numero'
   // Grupo só quando o título COMEÇA pela palavra ("Setor", "Área de trabalho").

@@ -132,11 +132,11 @@ for (let k = 0; k < 20000; k++) {
   const m = g.mensagemWhatsApp(r, e)
   maiorMsg = Math.max(maiorMsg, m.length)
   if (m.length > 1400) f(`#${k} mensagem com ${m.length} caracteres`)
-  if (r.pedido && !m.includes(`Total: ${r.pedido} `)) f(`#${k} mensagem sem o total`)
+  if (r.pedido && !m.includes(`Total: ${r.pedido.toLocaleString('pt-BR')} `)) f(`#${k} mensagem sem o total`)
   const csv = g.csvGrade(r).trim().split('\r\n')
   const linhaTotal = csv.find((x) => x.startsWith('Total;'))
   if (!linhaTotal || !linhaTotal.endsWith(`;${r.pedido}`)) f(`#${k} CSV sem o total certo`)
-  if (r.pedido && !g.textoGrade(r, e).includes(`Total: ${r.pedido} `)) f(`#${k} texto sem o total`)
+  if (r.pedido && !g.textoGrade(r, e).includes(`Total: ${r.pedido.toLocaleString('pt-BR')} `)) f(`#${k} texto sem o total`)
 }
 
 /* ---- importação ---- */
@@ -214,9 +214,13 @@ if (!/fora da faixa/.test(imp.ignoradas[0]?.motivo ?? '')) f('importação: moti
   // QA de 08/12: título que fala de pessoa vira nome; linha curta fora do Excel vira nome.
   eq(tab('Membro da equipe;Nº calçado\nAna;38'), [['Ana', 38, '']], 'Membro da equipe é nome')
   eq(tab('Responsável pela área;Tamanho\nAna;38'), [['Ana', 38, '']], 'Responsável pela área é nome')
-  eq(tab('Equipe;Calçado\nManutenção;38'), [['', 38, 'Manutenção']], 'Equipe sozinha é grupo')
+  // Desde 11/12 "Equipe" sozinha é nome (privacidade): ver abaixo.
   eq(tab('Setor;Numeração;Nome\nAna;40'), [['Ana', 40, '']], 'linha curta com ; vira nome')
   eq(tab('Nome;Tam.;Setor\nAna;40;Limpeza'), [['Ana', 40, 'Limpeza']], 'Tam. é numeração')
+  // QA de 11/12: chefia e "Equipe" sozinha viram nome.
+  eq(tab('Equipe;Calçado\nCarlos;40'), [['Carlos', 40, '']], 'Equipe sozinha é nome')
+  eq(tab('Nome;Nº;Turno/Encarregado\nAna;40;Zé'), [['Ana Zé', 40, '']], 'Encarregado é nome')
+  eq(tab('Colaborador;Nº;Equipe do líder\nAna;40;Zé'), [['Ana Zé', 40, '']], 'líder é nome')
   eq(g.interpretarLista('Xavier,40\rAna,41').pessoas.map((p) => p.numero), [40, 41], 'quebra de linha só com CR')
   // campo entre aspas com vírgula
   eq(g.interpretarLista('nome;numeração;setor\n"Silva, João";40;Expedição').pessoas.map((p) => [p.nome, p.grupo]), [['Silva, João', 'Expedição']], 'campo entre aspas com vírgula')
