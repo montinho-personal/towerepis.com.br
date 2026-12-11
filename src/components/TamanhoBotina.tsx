@@ -411,8 +411,17 @@ export function TamanhoBotina() {
                   setDoisPes(e.target.checked)
                   // O campo que entra ou sai acima empurra a caixa para fora da
                   // tela com texto ampliado (QA de 08/12): ela volta à vista.
+                  // A trava não bastava: depois dela, o toque seguinte caía em
+                  // "Calcular", que subia para o lugar da caixa, e calculava com
+                  // a medida antiga do campo único (QA de 11/12). A página rola
+                  // o quanto o formulário mudou e a caixa fica sob o dedo.
                   const caixa = e.currentTarget
-                  requestAnimationFrame(() => caixa.scrollIntoView({ block: 'nearest', behavior: 'auto' }))
+                  const antes = caixa.getBoundingClientRect().top
+                  requestAnimationFrame(() => {
+                    const delta = caixa.getBoundingClientRect().top - antes
+                    if (delta) window.scrollBy({ top: delta, behavior: 'instant' })
+                    caixa.scrollIntoView({ block: 'nearest', behavior: 'auto' })
+                  })
                   setErro(null)
                 }}
                 className="h-5 w-5 accent-[var(--color-ink)]"
