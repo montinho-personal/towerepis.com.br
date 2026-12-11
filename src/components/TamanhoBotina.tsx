@@ -77,7 +77,7 @@ const MENSAGEM_ERRO: Record<Exclude<Leitura, { ok: true }>['erro'], string> = {
 }
 
 const CAMPO =
-  'w-full border border-campo bg-paper px-4 py-3 font-display text-3xl font-bold tabular-nums tracking-tight focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink'
+  'w-full min-w-0 border border-campo bg-paper px-[min(1rem,3vw)] py-3 font-display text-[min(1.875rem,8vw)] font-bold tabular-nums tracking-tight focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink'
 
 /** Rolagem suave só para quem não pediu menos movimento (QA de 03/12). */
 const suave = (): ScrollBehavior =>
@@ -90,7 +90,7 @@ export function TamanhoBotina() {
   const [textoEsq, setTextoEsq] = useState('')
   const [textoDir, setTextoDir] = useState('')
   const [para, setPara] = useState<Para | undefined>()
-  const [erro, setErro] = useState<{ campo: 'unico' | 'esq' | 'dir'; leitura: Exclude<Leitura, { ok: true }> } | null>(null)
+  const [erro, setErro] = useState<{ campo: 'unico' | 'esq' | 'dir'; leitura: Exclude<Leitura, { ok: true }>; vez: number } | null>(null)
   const [estado, setEstado] = useState<Estado | null>(null)
   const [calcado, setCalcado] = useState<FamiliaOrigem | undefined>()
   const [pes, setPes] = useState<{ esquerdo: number; direito: number } | null>(null)
@@ -199,7 +199,9 @@ export function TamanhoBotina() {
 
   function falhar(campo: 'unico' | 'esq' | 'dir', leitura: Exclude<Leitura, { ok: true }>) {
     travar()
-    setErro({ campo, leitura })
+    // vez muda a cada tentativa: o alerta remonta e o leitor de tela anuncia
+    // de novo o mesmo erro (QA de 11/12).
+    setErro({ campo, leitura, vez: Date.now() })
     rastrearFerramentaMedidaInvalida(FERRAMENTA, leitura.erro)
     const id = campo === 'unico' ? 'medida' : campo === 'esq' ? 'medida-esq' : 'medida-dir'
     // focus() sozinho concorria com a rolagem suave do Tab e deixava o campo
@@ -275,7 +277,7 @@ export function TamanhoBotina() {
   const indice = ETAPAS.findIndex((x) => x.id === etapa)
 
   return (
-    <div ref={raiz} className="max-w-3xl" data-ferramenta={FERRAMENTA}>
+    <div ref={raiz} className="max-w-3xl hyphens-auto" data-ferramenta={FERRAMENTA}>
       {/* Três etapas. A lista é a navegação visual; o anúncio é o parágrafo. */}
       <ol className="mb-8 grid grid-cols-3 gap-2" aria-label="Etapas da calculadora">
         {ETAPAS.map((x, i) => (
@@ -366,6 +368,7 @@ export function TamanhoBotina() {
                   if (erro) setErro(null)
                 }}
                 erro={erro?.campo === 'unico' ? erro.leitura : null}
+                vez={erro?.vez ?? 0}
                 aoAceitar={(cm) => aceitarSugestao('unico', cm)}
               />
             ) : (
@@ -379,6 +382,7 @@ export function TamanhoBotina() {
                     if (erro) setErro(null)
                   }}
                   erro={erro?.campo === 'esq' ? erro.leitura : null}
+                vez={erro?.vez ?? 0}
                   aoAceitar={(cm) => aceitarSugestao('esq', cm)}
                 />
                 <Campo
@@ -390,6 +394,7 @@ export function TamanhoBotina() {
                     if (erro) setErro(null)
                   }}
                   erro={erro?.campo === 'dir' ? erro.leitura : null}
+                vez={erro?.vez ?? 0}
                   aoAceitar={(cm) => aceitarSugestao('dir', cm)}
                 />
               </div>
@@ -483,6 +488,7 @@ function Campo({
   valor,
   aoMudar,
   erro,
+  vez,
   aoAceitar,
   autoFocus,
 }: {
@@ -491,6 +497,7 @@ function Campo({
   valor: string
   aoMudar: (v: string) => void
   erro: Exclude<Leitura, { ok: true }> | null
+  vez: number
   aoAceitar: (cm: number) => void
   autoFocus?: boolean
 }) {
@@ -523,7 +530,7 @@ function Campo({
           autoFocus={autoFocus}
           className={`${CAMPO} ${erro ? 'border-tower-red' : ''}`}
         />
-        <span className="flex items-center border border-l-0 border-rule-strong bg-paper-2 px-4 font-display text-xl font-bold text-ink-2" aria-hidden="true">
+        <span className="flex items-center border border-l-0 border-rule-strong bg-paper-2 px-[min(1rem,3vw)] font-display text-[min(1.25rem,5vw)] font-bold text-ink-2" aria-hidden="true">
           cm
         </span>
       </div>
@@ -531,7 +538,7 @@ function Campo({
         Pode usar vírgula ou ponto. Exemplo: 26,4.
       </p>
       {erro && (
-        <div id={msg} role="alert" className="mt-2 text-[0.95rem] font-semibold text-tower-red-deep">
+        <div key={vez} id={msg} role="alert" className="mt-2 text-[0.95rem] font-semibold text-tower-red-deep">
           {MENSAGEM_ERRO[erro.erro]}
           {erro.erro === 'mm' && (
             <button
@@ -593,10 +600,13 @@ function Resultado({
     }
     try {
       await navigator.clipboard.writeText(`${texto} ${url}`)
-      setCopia('ok')
+      // Limpa antes: a mesma frase de novo não seria anunciada (QA de 11/12).
+      setCopia('')
+      window.setTimeout(() => setCopia('ok'), 100)
     } catch {
       // Falhava calada (QA de 03/12); o orçamento já avisava desde 27/11.
-      setCopia('falhou')
+      setCopia('')
+      window.setTimeout(() => setCopia('falhou'), 100)
     }
   }
 
@@ -613,8 +623,10 @@ function Resultado({
         </div>
         <div className="px-6 py-8 text-center sm:py-10">
           <p
-            className={`font-display font-bold leading-none tracking-tight text-ink [overflow-wrap:anywhere] ${
-              e.tipo === 'unico' ? 'text-7xl sm:text-8xl' : 'text-5xl min-[360px]:text-6xl sm:text-7xl'
+            className={`font-display font-bold leading-none tracking-tight text-ink [overflow-wrap:normal] ${
+              e.tipo === 'unico'
+                ? 'text-[min(4.5rem,20vw)] sm:text-[min(6rem,20vw)]'
+                : 'text-[min(3rem,13vw)] min-[360px]:text-[min(3.75rem,13vw)] sm:text-[min(4.5rem,13vw)]'
             }`}
             data-numero
           >
