@@ -237,6 +237,15 @@ export function FormularioCotacao() {
                       </option>
                     ))}
                   </select>
+                  {/* O seletor tem uma linha só e cortava o nome no celular:
+                      "Calçado de" a 320 px com texto a 200%, sem dizer qual
+                      dos dois calçados (QA de 12/12). O nome inteiro aparece
+                      embaixo; o leitor de tela já lê o valor do seletor. */}
+                  {cat && (
+                    <p aria-hidden="true" className="mt-1 hyphens-auto text-sm text-ink-2 md:hidden">
+                      {cat.rotulo}
+                    </p>
+                  )}
                 </div>
 
                 {cat && (
@@ -389,6 +398,11 @@ export function FormularioCotacao() {
                 </option>
               ))}
             </select>
+            {prazo && (
+              <p aria-hidden="true" className="mt-1 hyphens-auto text-sm text-ink-2 md:hidden">
+                {prazo}
+              </p>
+            )}
           </div>
 
           <div>
@@ -441,7 +455,7 @@ export function FormularioCotacao() {
 
         {completo ? (
           <>
-            <pre className="mt-5 whitespace-pre-wrap [overflow-wrap:anywhere] border-l-4 border-zap bg-paper-2 px-5 py-5 font-serif text-[0.95rem] leading-relaxed">
+            <pre className="mt-5 hyphens-auto whitespace-pre-wrap [overflow-wrap:anywhere] border-l-4 border-zap bg-paper-2 px-[min(1.25rem,4vw)] py-5 font-serif text-[0.95rem] leading-relaxed">
               {mensagem}
             </pre>
 
