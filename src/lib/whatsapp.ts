@@ -199,7 +199,10 @@ export function mensagemCotacao(dados: {
       // Com a unidade, como na tela (QA de 03/12 a 09/12): "30" sozinho não
       // dizia se eram pares, unidades ou peças.
       const unidade = CATEGORIAS_COTACAO.find((c) => c.valor === item.categoria)?.unidade
-      if (q !== null) linhas.push(`   Quantidade: ${q.toLocaleString('pt-BR')}${unidade ? ` ${unidade}` : ''}`)
+      // "1 unidades" (auditoria de 12/12): com 1, a unidade vai no singular.
+      const SINGULAR: Record<string, string> = { pares: 'par', unidades: 'unidade', 'peças': 'peça' }
+      const rotulo = unidade && q === 1 ? (SINGULAR[unidade] ?? unidade) : unidade
+      if (q !== null) linhas.push(`   Quantidade: ${q.toLocaleString('pt-BR')}${rotulo ? ` ${rotulo}` : ''}`)
     }
   })
 

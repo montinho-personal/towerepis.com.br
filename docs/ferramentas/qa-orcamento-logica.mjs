@@ -43,6 +43,13 @@ const item = (x) => ({ id: 'i', categoria: 'Calçado de segurança', descricao: 
   if (/Quantidade/.test(q)) f(`quantidade inválida foi para a mensagem: ${q}`)
   const um = w.mensagemCotacao({ ...base, itens: [item({ numeracao: { 40: '1' } })] })
   if (!um.includes('(1 par)')) f(`singular: ${um}`)
+  // Auditoria de 12/12/2026: "1 unidades", "1 pares", "1 peças".
+  for (const [cat, u1, u2] of [['Luvas', 'par', 'pares'], ['Vestimenta', 'peça', 'peças'], ['Capacete', 'unidade', 'unidades']]) {
+    const m1 = w.mensagemCotacao({ ...base, itens: [item({ categoria: cat, quantidade: '1' })] }) + '\n'
+    const m2 = w.mensagemCotacao({ ...base, itens: [item({ categoria: cat, quantidade: '2' })] }) + '\n'
+    if (!m1.includes(`Quantidade: 1 ${u1}\n`)) f(`singular ${cat}: ${m1}`)
+    if (!m2.includes(`Quantidade: 2 ${u2}\n`)) f(`plural ${cat}: ${m2}`)
+  }
   if (/ENTREGA/.test(um)) f('título ENTREGA sem cidade nem prazo')
   const comCidade = w.mensagemCotacao({ ...base, cidade: 'Caucaia', itens: [item({ numeracao: { 40: '1' } })] })
   if (!/ENTREGA\nCidade: Caucaia/.test(comCidade)) f(`ENTREGA com cidade: ${comCidade}`)
@@ -75,10 +82,10 @@ for (let k = 0; k < 5000; k++) {
       const q = Math.floor(rnd() * 500)
       itens.push(item({ id: `i${i}`, categoria: 'Luvas', quantidade: String(q) }))
       // Com a unidade da categoria (QA de 09/12): Luvas → pares.
-      esperado.push(q > 0 ? `Quantidade: ${q} pares` : null)
+      esperado.push(q > 0 ? `Quantidade: ${q} ${q === 1 ? 'par' : 'pares'}\n` : null)
     }
   }
-  const m = w.mensagemCotacao({ ...base, itens })
+  const m = w.mensagemCotacao({ ...base, itens }) + '\n'
   maior = Math.max(maior, m.length)
   itens.forEach((it, i) => {
     if (!m.includes(`${i + 1}) ${it.categoria}`)) f(`sorteio ${k}: item ${i + 1} sumiu`)
