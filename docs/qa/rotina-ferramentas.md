@@ -15,8 +15,8 @@ cada três dias.
 |---|---|---|---|---|---|
 | 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-11 (feb5408) |
 | 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-11 (feb5408) |
-| 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-09 (820d5cd) |
-| 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-09 (820d5cd) |
+| 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-12 (35e9e4a) |
+| 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-12 (35e9e4a) |
 | 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-10 (70ad7fa) |
 | 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-10 (70ad7fa) |
 
@@ -533,3 +533,46 @@ novo).
   (comportamento nativo); o limiar de 0,5 cm do aviso de pés diferentes não
   está escrito na página; com os dois campos vazios só o esquerdo ganha
   marca de erro; cancelar a folha de compartilhar copia mesmo assim.
+
+**12/12/2026 — rodada 14: qual calçado usar e formulário de orçamento.** Seis
+especialistas.
+
+- Qual calçado: duplo toque em "Outro" deixava o foco no fundo da página e o
+  que a pessoa digitava se perdia (24 de 24 no Pixel 7 e iPhone 13) — a
+  correção da rodada 11 não pegou a causa, a ancoragem de rolagem do
+  navegador, que saltava 209 px quando o campo aparecia (0 px e 10 de 10
+  depois); Enter segurado nos incômodos alternava a cada repetição; espaço
+  invisível no "Outro" saía como "Outra atividade ()". A 768 px e em telas
+  altas, a pergunta seguinte ficava 26 px sob o cabeçalho, que encolhe no
+  meio da rolagem — a ferramenta confere a posição quando a rolagem termina
+  (30 a 38 px abaixo do cabeçalho depois). Cartão "Próximo passo" com texto
+  a 200% a 320 px deixava 92 px para o texto e partia "PASS|O" (212 px
+  depois). Resultado: com o incômodo "Calor", o cartão Conforto pedia "cano
+  baixo" com bota de cano alto (108 casos) ou botina (127); o sapato era
+  justificado por "jornada longa e calor" sem essas respostas; "pesa contra
+  cano alto" com pé dentro de líquido; o caso insuficiente prometia "o resto
+  do perfil". Todas as frases agora seguem as respostas.
+- Orçamento: Voltar do navegador devolvia categoria e prazo aos seletores
+  com o estado vazio — "Luvas" na tela sem campo de quantidade e sem Enviar
+  (8 de 8). Quantidade 1 saía "1 unidades", "1 pares", "1 peças" (26 de 520
+  orçamentos). No celular o seletor cortava o nome escolhido ("Calçado de"
+  a 320 px com texto a 200%, sem dizer qual dos dois): o nome inteiro aparece
+  embaixo abaixo de 768 px. A prévia da mensagem partia palavra sem hífen a
+  320 px com texto a 200% (14 palavras com 8 itens) — recuo com teto pela
+  largura e hifenização.
+- Contas conferidas: qual calçado, 1.950 casos contra oráculo próprio (1.800
+  por link, 150 clicados), 0 erro de decisão (categoria, biqueira, solado,
+  água, lista do que confirmar, mensagem, link e passagem à calculadora);
+  orçamento, 520 orçamentos e 7.257 comparações (tela × cópia × link), só a
+  divergência do singular.
+- Testes ajustados: `qa-qual-calcado-logica` com cinco regras de coerência
+  do texto; `qa-orcamento-logica` com o singular e comparação da linha
+  inteira.
+- Pendente: item sem categoria no meio renumera a mensagem ("item 3" na tela,
+  "2)" na mensagem); o limite de 1.400 mede o texto e não o link (um link de
+  11.833 caracteres com "€"; não foi possível testar o wa.me daqui); a grade
+  sai "40x1200" sem milhar ao lado do total com milhar; remover outro item
+  menos de 700 ms depois de uma remoção é ignorado sem aviso; borda das
+  opções do qual calçado e dos botões secundários do orçamento com 1,61:1
+  (o texto já identifica o controle); Shift+Tab ainda deixa 10 a 27 px do
+  campo sob a borda de cima com texto a 200% (AAA; o AA passa).

@@ -238,6 +238,18 @@ repetição.
   resposta contra as regras que o resultado nunca pode quebrar. Roda em
   segundos, sem site no ar. É a que pegou o caso "pé dentro de líquido com
   impacto 'não sei'" que nenhuma amostra tinha alcançado.
+  Desde 12/12/2026 também reprova frase do resultado que contradiz o
+  formato ou as respostas: conforto pedindo "cano baixo" com bota de cano
+  alto ou botina, sapato justificado por "jornada longa e calor" sem essas
+  respostas, "pesa contra cano alto" com pé dentro de líquido e "o resto do
+  perfil já dá para montar" no caso insuficiente (as cinco falhavam no código
+  anterior, de 3.960 a 261.360 combinações cada).
+- `qa-orcamento-logica.mjs` — não abre navegador: transpila
+  `src/lib/whatsapp.ts` e confere a leitura das quantidades, a grade com
+  valores inválidos e 5.000 orçamentos sorteados (semente 20261127) contra a
+  mensagem. Desde 12/12/2026 confere a unidade no singular com quantidade 1
+  ("1 par", "1 peça", "1 unidade") e compara a linha inteira: antes,
+  "Quantidade: 1 par" passava dentro de "Quantidade: 1 pares".
 
 - Desde 27/11/2026 a ferramenta ignora resposta dada menos de 450ms depois da
   anterior (trava de duplo clique). O `qa-qual-calcado.mjs` espera 500ms entre
