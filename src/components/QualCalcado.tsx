@@ -369,10 +369,24 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
                   // rolagem) e o botão com foco ia para baixo do cabeçalho: o foco
                   // vai direto ao campo (QA de 06/12).
                   if (o.valor === 'outro') {
+                    const campoOutro = () => document.getElementById('outro')
+                    // O segundo toque de um duplo toque tirava o foco do campo e
+                    // o que a pessoa digitava se perdia (QA de 12/12): com o
+                    // "Outro" já aberto, tocar nele de novo só devolve o foco.
+                    if (r.atividade === 'outro') {
+                      campoOutro()?.focus({ preventScroll: true })
+                      return
+                    }
                     // Também conta na trava: dois Enter seguidos enviavam o
                     // campo vazio sem a pessoa ver (QA de 09/12).
                     if (Date.now() - ultimaResposta.current < 500) return
                     ultimaResposta.current = Date.now()
+                    // A ancoragem de rolagem do navegador saltava ~209 px quando
+                    // o formulário aparecia, e o segundo toque caía no fundo do
+                    // formulário (QA de 12/12): desligada até ele montar.
+                    const html = document.documentElement
+                    html.style.overflowAnchor = 'none'
+                    window.setTimeout(() => (html.style.overflowAnchor = ''), 300)
                     setR({ ...r, atividade: 'outro' })
                     // Sem a rolagem automática do focus(): a página pulava 200px
                     // e o segundo toque caía fora do campo (QA de 09/12).
@@ -394,7 +408,9 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
               className="mt-6 border border-rule bg-paper-2 p-5"
               onSubmit={(e) => {
                 e.preventDefault()
-                responder('atividade', 'outro', { atividadeOutro: outroTexto.trim() || undefined })
+                // Espaço invisível colado saía como "Outra atividade ()" (QA de 12/12).
+                const limpo = outroTexto.replace(/[\u200B-\u200D\u2060\uFEFF]/g, '').trim()
+                responder('atividade', 'outro', { atividadeOutro: limpo || undefined })
               }}
             >
               <label htmlFor="outro" className="block font-display text-sm font-bold">
@@ -667,6 +683,11 @@ const Incomodos = forwardRef<HTMLHeadingElement, { selecionados: Incomodo[]; onC
                 type="button"
                 aria-pressed={ativo}
                 onClick={() => alternar(o.valor)}
+                // Enter segurado alternava a cada repetição e o estado final
+                // era sorte (QA de 12/12): a repetição da tecla não conta.
+                onKeyDown={(e) => {
+                  if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault()
+                }}
                 className={`flex min-h-[3.25rem] w-full items-center gap-3 border px-5 py-3 text-left font-display text-[1rem] font-semibold transition-colors ${
                   ativo ? 'border-ink bg-ink text-paper' : 'border-rule-strong bg-paper hover:border-ink hover:bg-paper-2'
                 }`}
