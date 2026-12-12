@@ -225,6 +225,9 @@ export function calcular(r: Respostas): Resultado {
   const molhado = r.piso === 'sempre' || r.piso === 'as-vezes'
   const temOleo = r.oleo !== 'nao'
   const emPe = r.jornada !== 'sentado'
+  /* ---- insuficiente: respostas que não sustentam orientação */
+  const insuficiente =
+    r.atividade === 'outro' && r.impacto === 'nao-sei' && r.perfuracao === 'nao-sei' && r.eletricidade === 'nao-sei'
   const jornadaPesada = r.jornada === 'pe-caminha' || r.jornada === 'pe-intenso'
   const quimico = r.quimico !== 'nao'
 
@@ -287,7 +290,13 @@ export function calcular(r: Respostas): Resultado {
       href: '/calcados/comparativo/',
     }
     confirmar.push('Se existe risco de queda ou prensagem de objeto pesado sobre o pé. É a resposta que define entre calçado ocupacional e de segurança.')
-    porque.push('A pergunta sobre impacto ficou sem resposta, e ela é a que separa as duas categorias. O resto do perfil já dá para montar.')
+    // Sem perfil montado (insuficiente), a frase prometia o que a tela não
+    // mostra (auditoria de 12/12).
+    porque.push(
+      insuficiente
+        ? 'A pergunta sobre impacto ficou sem resposta, e ela é a que separa as duas categorias.'
+        : 'A pergunta sobre impacto ficou sem resposta, e ela é a que separa as duas categorias. O resto do perfil já dá para montar.',
+    )
   }
 
   const seguranca = familia.chave === 'seguranca' || (familia.chave === 'confirmar' && TENDE_IMPACTO.has(r.atividade))
@@ -305,7 +314,12 @@ export function calcular(r: Respostas): Resultado {
   } else if (ocupacional || r.calor === 'sim') {
     formato = {
       nome: 'Sapato fechado',
-      frase: 'Piso regular e interno, jornada longa e calor favorecem cano baixo. Fechado em cima, para segurar respingo.',
+      // A frase citava jornada longa e calor mesmo sem a pessoa ter dito
+      // nenhum dos dois (auditoria de 12/12): só entra o que foi respondido.
+      frase: `${['Piso regular e interno', jornadaPesada && 'jornada longa', r.calor === 'sim' && 'calor']
+        .filter(Boolean)
+        .join(', ')
+        .replace(/, ([^,]*)$/, ' e $1')} ${jornadaPesada || r.calor === 'sim' ? 'favorecem' : 'favorece'} cano baixo. Fechado em cima, para segurar respingo.`,
     }
   } else {
     formato = {
@@ -313,7 +327,12 @@ export function calcular(r: Respostas): Resultado {
       frase: 'Se algo pode entrar pela boca do calçado ou o piso é irregular, botina. Se não, o sapato cansa menos.',
     }
   }
-  if (r.calor === 'sim') porque.push('O ambiente é quente, o que pesa contra cano alto e material que não respira.')
+  if (r.calor === 'sim')
+    porque.push(
+      r.piso === 'submerso'
+        ? 'O ambiente é quente e a bota impermeável não respira: a meia e a troca no meio do turno passam a contar mais.'
+        : 'O ambiente é quente, o que pesa contra cano alto e material que não respira.',
+    )
 
   /* ---- biqueira */
   let biqueira: Item
@@ -453,7 +472,16 @@ export function calcular(r: Respostas): Resultado {
   if (inc.has('peso')) confortoPartes.push('peso do par como critério de escolha')
   if (inc.has('biqueira') || inc.has('dor') || inc.has('duro')) confortoPartes.push('numeração e largura da forma provadas no fim do expediente')
   if (inc.has('cansaco')) confortoPartes.push('rodízio de dois pares onde o turno é molhado')
-  if (inc.has('calor')) confortoPartes.push('cano baixo e material que respira')
+  // O conforto pedia "cano baixo" até quando o formato era bota de cano alto
+  // ou botina (auditoria de 12/12): o pedido acompanha o formato.
+  if (inc.has('calor'))
+    confortoPartes.push(
+      r.piso === 'submerso'
+        ? 'meia de secagem rápida e um segundo par para trocar no meio do turno, porque a bota não respira'
+        : formato.nome === 'Sapato fechado'
+          ? 'cano baixo e material que respira'
+          : 'material que respira',
+    )
   if (confortoPartes.length === 0) confortoPartes.push('numeração correta, provada no fim do dia')
   const conforto: Item = { nome: jornadaPesada ? 'Prioridade alta' : emPe ? 'Importante' : 'Padrão', frase: confortoPartes.join('; ') + '.' }
   if (jornadaPesada) porque.push(`Você passa o turno ${ROTULO_JORNADA[r.jornada]}. Peso, amortecimento e numeração passam a decidir se o calçado continua no pé.`)
@@ -497,10 +525,6 @@ export function calcular(r: Respostas): Resultado {
     linhas.push(LINHA_BOMPEL)
     if (ocupacional) linhas.push(LINHA_STICKY)
   }
-
-  /* ---- insuficiente: respostas que não sustentam orientação */
-  const insuficiente =
-    r.atividade === 'outro' && r.impacto === 'nao-sei' && r.perfuracao === 'nao-sei' && r.eletricidade === 'nao-sei'
 
   // sem duplicata de leitura
   const vistos = new Set<string>()

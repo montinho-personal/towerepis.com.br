@@ -59,6 +59,12 @@ for (const calor of ['sim', 'nao']) for (const incomodos of INCS) {
   if (eletricidade === 'sim' && piso !== 'seco' && !s.alertas.some(a => /ambiente seco/.test(a))) v('eletricidade com piso molhado sem aviso do isolante', ex)
   if (impacto === 'nao-sei' && /^(Aço|Composite)/.test(bq) && !/se houver impacto/.test(bq)) v('biqueira decidida com impacto não sei', ex)
   if (!s.porque.length && !s.insuficiente) v('resultado sem "por que"', ex)
+  // Auditoria de 12/12/2026: frases do resultado que contradiziam o formato ou as respostas.
+  if (/cano baixo/.test(s.conforto.frase) && s.formato.nome !== 'Sapato fechado') v('conforto pede cano baixo com formato de cano', ex)
+  if (s.formato.nome === 'Sapato fechado' && calor !== 'sim' && /calor/.test(s.formato.frase)) v('formato cita calor sem calor', ex)
+  if (s.formato.nome === 'Sapato fechado' && !/caminha|intenso/.test(jornada) && /jornada longa/.test(s.formato.frase)) v('formato cita jornada longa sem ela', ex)
+  if (s.insuficiente && s.porque.some(p => /resto do perfil/.test(p))) v('insuficiente promete o resto do perfil', ex)
+  if (piso === 'submerso' && s.porque.some(p => /pesa contra cano alto/.test(p))) v('cano alto com "pesa contra cano alto"', ex)
   for (const a of ['porque', 'alertas', 'confirmar']) if (new Set(s[a]).size !== s[a].length) v(`frase duplicada em ${a}`, ex)
   const m = q.mensagemWhatsApp({ ...r, para: 'equipe', equipe: '300+', atividadeOutro: 'x'.repeat(80) }, s)
   maior = Math.max(maior, m.length); if (m.length > 1400) v('mensagem acima de 1400', ex)
