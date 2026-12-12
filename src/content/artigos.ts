@@ -5092,8 +5092,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'Quando a bota de PVC é a escolha certa, o que ela cobra em troca e como decidir entre ela e o calçado fechado impermeável — com o que conferir antes de comprar.',
     publicado: '2026-09-11',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-12',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Calçados',
     blocos: [
       {
@@ -5274,6 +5274,21 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'Por que a bota racha na dobra do pé?',
         resposta:
           'É o ponto que mais flexiona, e ele envelhece primeiro com sol, calor e guarda dobrada. Bota guardada em pé, à sombra e seca por dentro dura bem mais. Rachadura ali já é fim de vida do par: o líquido passa, mesmo que a bota pareça inteira.',
+      },
+      {
+        pergunta: 'Cano curto, médio ou longo: qual escolher?',
+        resposta:
+          'O cano precisa passar do ponto mais alto que o líquido alcança. Piso molhado sem poça pede pouco cano; lavagem com jato e lâmina de água no chão pedem cano médio; poça funda, lama e concreto fresco pedem cano longo. A calça vai por fora do cano, para a água que escorre pela perna não entrar pela boca da bota.',
+      },
+      {
+        pergunta: 'Bota de PVC ou de borracha: qual é melhor?',
+        resposta:
+          'As duas são impermeáveis e servem para o pé que fica no molhado. A diferença que importa está no produto que escorre no chão: a resistência a químico depende do material, do produto e do tempo de contato, e precisa ser confirmada para o modelo, como se faz com luva. Para água, a escolha costuma ficar no cano, no solado e no conforto.',
+      },
+      {
+        pergunta: 'PVC é plástico ou borracha?',
+        resposta:
+          'É plástico: policloreto de vinila, moldado em peça única, sem costura. É isso que deixa a bota sem entrada para o líquido. Biqueira, solado e o uso para o qual o modelo foi aprovado não dependem do material, e estão no Certificado de Aprovação.',
       },
     ],
   },

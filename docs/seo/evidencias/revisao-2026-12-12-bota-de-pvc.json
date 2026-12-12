@@ -1,0 +1,69 @@
+{
+ "data": "2026-12-12",
+ "bota-de-pvc-quando-e-a-resposta-certa": {
+  "busca": "bota de pvc",
+  "autocompletar_de": "bota de pvc",
+  "autocompletar": [
+   "bota de pvc cano longo",
+   "bota de pvc cano curto",
+   "bota de pvc cano médio",
+   "bota de pvc ca",
+   "bota de pvc com biqueira de composite",
+   "bota de pvc com biqueira",
+   "bota de pvc preta",
+   "bota de pvc branca",
+   "bota de pvc feminina",
+   "bota de pvc cano longo ca",
+   "bota de pvc preta cano medio sem forro",
+   "bota de pvc bracol",
+   "bota de pvc perto de mim",
+   "bota de pvc marluvas",
+   "bota de pvc cano longo preta"
+  ],
+  "pessoas_tambem_perguntam": [
+   "O que é PVC na bota?",
+   "Qual a diferença entre PVC e EVA?",
+   "Qual é a melhor opção: botas de borracha ou de PVC?",
+   "Quanto tempo dura uma bota de PVC?"
+  ],
+  "outras_pesquisas": [
+   "Bota de PVC cano curto",
+   "Bota de Pvc feminina",
+   "Bota de pvc masculina",
+   "Bota de PVC Cano Longo"
+  ],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Mercado Livre",
+    "titulo": "Bota Pvc"
+   },
+   {
+    "pos": 2,
+    "fonte": "Astro Distribuidora",
+    "titulo": "Botas de PVC Sem Forro: Marluvas, Cartom e mais"
+   },
+   {
+    "pos": 3,
+    "fonte": "Botas Vulcabras",
+    "titulo": "Botas PVC"
+   },
+   {
+    "pos": 4,
+    "fonte": "TR Distribuidora de EPIs",
+    "titulo": "Botas de PVC para Proteção e Segurança no Trabalho"
+   },
+   {
+    "pos": 5,
+    "fonte": "BH EPI",
+    "titulo": "Botas de PVC e Borracha de alta durabilidade para proteção e conforto"
+   },
+   {
+    "pos": 6,
+    "fonte": "Nova EPI",
+    "titulo": "Bota de borracha para trabalho: PVC ou borracha, qual escolher?"
+   }
+  ]
+ }
+}
