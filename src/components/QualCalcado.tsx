@@ -192,6 +192,27 @@ function Botoes<T extends string>({
 const suave = (): ScrollBehavior =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
 
+/**
+ * Rola até o título e confere depois: o cabeçalho encolhe no meio da rolagem,
+ * a página perde a diferença e o título subia para baixo dele (26 px a 768 px,
+ * QA de 12/12). Quando a rolagem termina, corrige o que faltou.
+ */
+function rolarAte(el: HTMLElement) {
+  el.scrollIntoView({ block: 'start', behavior: suave() })
+  let feito = false
+  const conferir = () => {
+    if (feito) return
+    feito = true
+    window.removeEventListener('scrollend', conferir)
+    const cab = document.querySelector('header')
+    const baseCab = cab && getComputedStyle(cab).position === 'sticky' ? cab.getBoundingClientRect().bottom : 0
+    const topo = el.getBoundingClientRect().top
+    if (topo < baseCab + 8) window.scrollBy({ top: topo - baseCab - 16, behavior: 'auto' })
+  }
+  window.addEventListener('scrollend', conferir)
+  window.setTimeout(conferir, 900)
+}
+
 export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
   const [r, setR] = useState<Parcial>({ incomodos: undefined })
   const [passo, setPasso] = useState(0)
@@ -238,7 +259,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       return
     }
     el.focus({ preventScroll: true })
-    requestAnimationFrame(() => el.scrollIntoView({ block: 'start', behavior: suave() }))
+    requestAnimationFrame(() => rolarAte(el))
   }, [passo, pronto])
 
   // Duplo clique numa opção respondia também a pergunta seguinte, que a
@@ -696,7 +717,7 @@ function Resultado({
 
   useEffect(() => {
     foco.current?.focus({ preventScroll: true })
-    if (rolar) foco.current?.scrollIntoView({ block: 'start', behavior: suave() })
+    if (rolar && foco.current) rolarAte(foco.current)
     // Estado na URL, para o botão de compartilhar e para voltar depois.
     const qs = serializar(r)
     window.history.replaceState(null, '', `${CAMINHO}?${qs}`)
@@ -859,9 +880,12 @@ function Resultado({
         <Link
           href={`/ferramentas/tamanho-de-botina/?calcado=${res.familia.chave}`}
           onClick={() => rastrearCta('tamanho-de-botina', CAMINHO)}
-          className={`${cartao} mt-10 flex items-center justify-between gap-4 transition-colors hover:border-ink`}
+          // Com texto a 200% a 320 px, a seta numa coluna própria deixava 92 px
+          // para o texto, que quebrava sílaba por sílaba (QA de 12/12): o
+          // espaçamento tem teto pela largura e a seta desce quando falta lugar.
+          className="mt-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border border-rule bg-paper p-[min(1.25rem,4vw)] transition-colors hover:border-ink"
         >
-          <span>
+          <span className="min-w-[min(100%,12rem)] flex-1 hyphens-auto">
             <span className="eyebrow block">Próximo passo</span>
             <span className="mt-2 block font-display text-lg font-bold">Qual numeração pedir? Calcule pelo seu pé</span>
           </span>
