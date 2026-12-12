@@ -220,6 +220,10 @@ export function FormularioCotacao() {
                   </label>
                   <select
                     id={`cat-${item.id}`}
+                    // Sem isto, o Voltar do navegador devolvia a categoria ao
+                    // seletor e o estado ficava vazio: "Luvas" na tela, sem
+                    // campo de quantidade e sem Enviar (QA de 12/12).
+                    autoComplete="off"
                     value={item.categoria}
                     onChange={(e) =>
                       atualizar(item.id, { categoria: e.target.value, numeracao: {}, quantidade: '' })
@@ -373,6 +377,7 @@ export function FormularioCotacao() {
             </label>
             <select
               id="prazo"
+              autoComplete="off"
               value={prazo}
               onChange={(e) => setPrazo(e.target.value)}
               className={campo}
