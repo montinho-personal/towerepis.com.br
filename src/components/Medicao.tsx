@@ -367,18 +367,22 @@ function Banner({ onResponder: responderFora }: { onResponder: (e: Estado) => vo
           {/* Os botões ficam presos ao pé do banner quando ele rola por dentro
               (tela baixa, zoom, texto ampliado): sem isso só apareciam rolando
               (QA de 07/12). Coluna em rem: com texto a 200% viram uma coluna. */}
-          <div ref={pe} className="sticky bottom-0 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3 bg-grafite-800 py-2 lg:static lg:pt-8">
+          {/* Com texto a 200% a coluna de 8rem virava uma coluna só e os dois
+              botões, com 96px cada, tomavam o banner: sobravam 35px para a
+              pergunta a 320×568 (QA de 13/12). Agora sempre lado a lado, com
+              recuo e altura limitados pela tela, sem descer de 44px. */}
+          <div ref={pe} className="sticky bottom-0 grid grid-cols-2 gap-2 bg-grafite-800 py-[min(0.5rem,1.5vh)] lg:static lg:pt-8">
             <button
               type="button"
               onClick={() => onResponder('recusado')}
-              className="btn btn-linha w-full"
+              className="btn btn-linha w-full min-h-[max(44px,min(3rem,10vh))] !px-[min(1rem,3vw)] !py-[min(0.95rem,1.5vh)]"
             >
               Recusar
             </button>
             <button
               type="button"
               onClick={() => onResponder('aceito')}
-              className="btn btn-linha w-full"
+              className="btn btn-linha w-full min-h-[max(44px,min(3rem,10vh))] !px-[min(1rem,3vw)] !py-[min(0.95rem,1.5vh)]"
             >
               Aceitar
             </button>

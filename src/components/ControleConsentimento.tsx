@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   MEDICAO_CONFIGURADA,
   gravarConsentimento,
@@ -38,16 +38,24 @@ export function ControleConsentimento() {
   // gravado logo depois de carregar e era anunciado a cada visita (QA de
   // 07/12). Só as mudanças feitas aqui ou em outra aba vão para o anúncio.
   const [anuncio, setAnuncio] = useState('')
+  // Respondido pelo banner, o banner já anuncia a resposta: as duas regiões
+  // falavam ao mesmo tempo (QA de 13/12). Aqui só anuncia o que foi feito
+  // neste controle ou em outra aba.
+  const proprio = useRef(false)
+  const recusarRef = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     setEstado(lerConsentimento())
     setMontou(true)
     return ouvirConsentimento((e) => {
       setEstado(e)
-      setAnuncio(textoDoEstado(e))
+      const bannerAberto = !!document.querySelector('[aria-labelledby="consentimento-titulo"]')
+      if (proprio.current || !bannerAberto) setAnuncio(textoDoEstado(e))
+      proprio.current = false
     })
   }, [])
 
   function recusar() {
+    proprio.current = true
     gravarConsentimento('recusado')
     apagarCookiesDoGa()
   }
@@ -75,6 +83,7 @@ export function ControleConsentimento() {
 
       <div className="mt-4 flex flex-wrap gap-3">
         <button
+          ref={recusarRef}
           type="button"
           onClick={() => !(!montou || estado === 'recusado') && recusar()}
           aria-disabled={!montou || estado === 'recusado'}
@@ -84,7 +93,11 @@ export function ControleConsentimento() {
         </button>
         <button
           type="button"
-          onClick={() => !(!montou || estado === 'aceito') && gravarConsentimento('aceito')}
+          onClick={() => {
+            if (!montou || estado === 'aceito') return
+            proprio.current = true
+            gravarConsentimento('aceito')
+          }}
           aria-disabled={!montou || estado === 'aceito'}
           className="btn btn-ghost aria-disabled:cursor-default aria-disabled:opacity-45"
         >
@@ -94,6 +107,10 @@ export function ControleConsentimento() {
           <button
             type="button"
             onClick={() => {
+              // O botão some com o foco; o foco caía no <body> e o banner, que
+              // volta, o puxava para si (QA de 13/12). Fica no controle.
+              recusarRef.current?.focus()
+              proprio.current = true
               limparConsentimento()
               apagarCookiesDoGa()
             }}
