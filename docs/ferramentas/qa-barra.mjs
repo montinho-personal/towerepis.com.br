@@ -73,8 +73,10 @@ for (const rota of rotas) {
   const href = await link.getAttribute('href');
   // Sem o texto só para leitor de tela: desde 28/11 o link termina em
   // "(abre em nova aba)" sr-only, e a última linha do innerText virou isso
-  // (falso positivo da QA de 04/12).
-  const rotulo = (await link.innerText()).replace(/\(abre em nova aba\)/g, '').trim().split('\n').map((s) => s.trim()).filter(Boolean).pop();
+  // (falso positivo da QA de 04/12). Desde 10/12, a partir de 640 px, o texto
+  // é "(WhatsApp, abre em nova aba)" e a coluna "Botão" mostrava isso nas 121
+  // rotas com barra (QA de 13/12).
+  const rotulo = (await link.innerText()).replace(/\((WhatsApp, )?abre em nova aba\)/g, '').trim().split('\n').map((s) => s.trim()).filter(Boolean).pop();
   const msg = decodeURIComponent((href.split('text=')[1] || '')).replace(/\s+/g, ' ');
   linhas.push({ rota, tipo: tipo(rota), chamada, rotulo, msg, gatilho, apareceuAntes: antes });
 }

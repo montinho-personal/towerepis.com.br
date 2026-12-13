@@ -132,7 +132,7 @@ const SINGULARES: Record<string, Omit<Barra, 'contexto' | 'mensagem'>> = {
   },
   '/marcas/sticky-shoes/': {
     chamada: 'Sua equipe trabalha em piso molhado?',
-    rotulo: 'Pedir orçamento',
+    rotulo: 'Saber sobre o modelo',
     gatilho: 0.3,
   },
   '/marcas/3m/': {
@@ -181,7 +181,7 @@ const POR_ARTIGO: Record<string, { chamada: string; rotulo: string }> = {
   },
   'ficha-de-entrega-de-epi-o-que-precisa-constar': {
     chamada: 'Precisa do CA de cada item para preencher a ficha?',
-    rotulo: 'Pedir orçamento com CA',
+    rotulo: 'Organizar o fornecimento',
   },
   'botina-que-machuca-calcado-ou-numeracao': {
     chamada: 'O calçado da sua equipe está machucando?',
@@ -205,7 +205,7 @@ const POR_ARTIGO: Record<string, { chamada: string; rotulo: string }> = {
   },
   'quando-trocar-o-calcado-de-seguranca': {
     chamada: 'Na dúvida se o par da sua equipe já passou da hora?',
-    rotulo: 'Mandar foto do solado',
+    rotulo: 'Avaliar os pares',
   },
   'luva-para-produto-quimico-como-escolher': {
     chamada: 'Sabe qual produto a sua equipe manuseia?',
@@ -229,7 +229,7 @@ const POR_ARTIGO: Record<string, { chamada: string; rotulo: string }> = {
   },
   'como-escolher-fornecedor-de-epi': {
     chamada: 'Está cotando com mais de um fornecedor?',
-    rotulo: 'Pedir uma proposta',
+    rotulo: 'Ver como a Tower trabalha',
   },
   'primeiro-pedido-de-epi-como-montar': {
     chamada: 'É o primeiro pedido da sua equipe?',
@@ -321,7 +321,7 @@ const POR_ARTIGO: Record<string, { chamada: string; rotulo: string }> = {
   },
   'epi-para-packing-house-de-frutas': {
     chamada: 'Quantos postos o seu packing house tem na safra?',
-    rotulo: 'Separar EPI de higiene',
+    rotulo: 'Montar a lista por posto',
   },
   'epi-para-fabrica-de-cimento-e-mineracao-de-calcario': {
     chamada: 'A sua operação é pedreira, fábrica ou as duas?',
@@ -381,7 +381,7 @@ const POR_ARTIGO: Record<string, { chamada: string; rotulo: string }> = {
   },
   'palmilha-em-botina-de-seguranca-e-botina-ortopedica': {
     chamada: 'Alguém precisa de calçado adaptado?',
-    rotulo: 'Conferir com o fabricante',
+    rotulo: 'Tirar a dúvida',
   },
   'epi-elimina-insalubridade': {
     chamada: 'O EPI é o certo para o agente do laudo?',
@@ -421,7 +421,7 @@ const POR_ARTIGO: Record<string, { chamada: string; rotulo: string }> = {
   },
   'epi-para-serigrafia-e-estamparia': {
     chamada: 'Que produtos a sua estamparia usa?',
-    rotulo: 'Escolher o filtro',
+    rotulo: 'Ver o EPI de cada etapa',
   },
   'ncm-dos-epi-luva-capacete-oculos-e-respirador': {
     chamada: 'Precisa da NCM e do CA de cada item?',
@@ -473,6 +473,10 @@ const POR_ARTIGO: Record<string, { chamada: string; rotulo: string }> = {
  * português não colabora com o molde, o texto é escrito à mão. Derivar é bom
  * para nome próprio (cidade, profissão); é ruim para preposição.
  */
+// Rótulos acertados com a mensagem que o botão manda (auditoria de 13/12):
+// "Pedir orçamento" levava "gostaria de conhecer as opções", "Pedir uma
+// proposta" levava "antes de pedir preço", "Conferir com o fabricante" abria o
+// WhatsApp da Tower.
 const POR_CALCADO: Record<string, { chamada: string; rotulo: string }> = {
   ocupacionais: {
     chamada: 'Quer ajuda para escolher um calçado ocupacional?',
@@ -480,7 +484,7 @@ const POR_CALCADO: Record<string, { chamada: string; rotulo: string }> = {
   },
   seguranca: {
     chamada: 'Precisa de calçado com biqueira para a sua equipe?',
-    rotulo: 'Pedir orçamento',
+    rotulo: 'Conhecer as opções',
   },
   antiderrapantes: {
     chamada: 'Quer escolher pelo piso onde a equipe trabalha?',
