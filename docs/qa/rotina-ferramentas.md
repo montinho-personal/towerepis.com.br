@@ -17,8 +17,8 @@ cada três dias.
 | 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-11 (feb5408) |
 | 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-12 (35e9e4a) |
 | 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-12 (35e9e4a) |
-| 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-10 (70ad7fa) |
-| 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-10 (70ad7fa) |
+| 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-13 (7d9cb29) |
+| 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-13 (7d9cb29) |
 
 ## Os especialistas
 
@@ -576,3 +576,49 @@ especialistas.
   opções do qual calçado e dos botões secundários do orçamento com 1,61:1
   (o texto já identifica o controle); Shift+Tab ainda deixa 10 a 27 px do
   campo sob a borda de cima com texto a 200% (AAA; o AA passa).
+
+**13/12/2026 — rodada 15: barra/WhatsApp e consentimento.** Seis
+especialistas. Fecha o primeiro ciclo completo da fila com seis itens.
+
+- Barra e WhatsApp: com texto a 200%, o Fechar preso ao pé da barra (rodada
+  12) cobria de 8% a 29% do botão verde, e o toque no verde fechava a barra
+  (121 de 121 rotas a 320×480, 52 no iPhone 13) — o Fechar saiu da área que
+  rola e fica no canto, com reserva à direita (0 sobreposição depois). O aviso
+  "O botão abre o WhatsApp, que é um serviço de terceiro" tinha 4,26:1 em 120
+  rotas (agora com a opacidade da mensagem ao lado, 6,45:1 medido pelo
+  especialista). Oito rótulos da barra diziam outra coisa que a mensagem:
+  "Pedir uma proposta" levava "antes de pedir preço", "Conferir com o
+  fabricante" abria o WhatsApp da Tower, "Pedir orçamento" levava "conhecer
+  as opções" — os oito agora dizem o que a mensagem pede. O WhatsApp do
+  cabeçalho e do rodapé não gerava `whatsapp_click` (260 de 260 cliques com
+  aceite); agora gera, e continua sem nada antes do aceite.
+- Consentimento: com o localStorage cheio, recusar mantinha o "aceito"
+  gravado e o GA4 voltava no recarregamento — a gravação que falha agora
+  apaga o registro antigo (trilha 7 nova no qa-privacidade, que falhava no
+  build anterior). Recusar, sair, voltar e aceitar perdia o page_view da
+  visita. Um toque a 470 ms atravessava o banner (trava de 450 ms, agora
+  700 ms). Com texto a 200% os botões do banner ficavam um sobre o outro e
+  sobravam 35 px para a pergunta a 320×568 (181 px depois). Com o banner
+  aberto, a 640×320 e texto a 200%, o foco no "Início" ia para fora da tela:
+  o cabeçalho encolhia mesmo quando não estava preso no topo e tirava 64 px
+  do fluxo no meio da rolagem do foco (agora só compacta quando está preso;
+  "Início" a 63–96 px). Na política, responder pelo banner gerava dois
+  anúncios; "Apagar minha resposta" levava o foco para o banner. O controle
+  dizia "nada do Google é carregado" logo depois de recusar, com o script
+  ainda na página.
+- Contas conferidas: barra, 1.070 links de WhatsApp em 130 rotas × 2
+  aparelhos (0 erro de número, parâmetro ou codificação; 0 mensagem com
+  assunto de outra página); consentimento, 650 de 650 medições de "zero"
+  (0 cookie, 0 host, 0 evento), 532 de 532 page_view com um evento, título,
+  endereço sem parâmetro e referenciador certos, publicidade sempre negada.
+- Testes ajustados: `qa-barra` lê o rótulo com o texto de nova aba novo;
+  trilha 7 no `qa-privacidade`.
+- Pendente: frase da barra em cozinha e enfermagem fala de "EPI" e a mensagem
+  pede só calçado; na página do Helano o CTA do corpo diz "Falar com a Tower" e
+  a mensagem pede o Helano; a política não enumera os campos `scroll`,
+  `dois_pes`, `origem` e `motivo` (nenhum identifica alguém); cada evento vai
+  ao dataLayer como objeto e como `gtag('event')`, e a medição aprimorada do
+  GA4 pode mandar page_view com `?pe=` — só se confere no DebugView com rede
+  aberta; quem começa uma ferramenta antes de aceitar não tem
+  `ferramenta_iniciada` depois do aceite; a 3M "Consultar disponibilidade"
+  continua para o Renato confirmar (regra 5).

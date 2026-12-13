@@ -118,7 +118,9 @@ nunca aparece.
 O rótulo do botão é lido sem o "(abre em nova aba)": desde 28/11 o link da
 barra termina nesse texto só para leitor de tela, e a coluna "Botão" passou a
 mostrá-lo nas 121 páginas (falso positivo achado na QA de 04/12, corrigido no
-teste).
+teste). Desde 10/12, a partir de 640 px, o texto é "(WhatsApp, abre em nova
+aba)", e o falso positivo voltou nas 121 rotas; a expressão agora aceita as
+duas formas (QA de 13/12).
 
 A espera de 400ms por passo não é folga. A barra entra com transição de 300ms
 disparada por `requestAnimationFrame`; uma versão anterior deste script
@@ -182,6 +184,11 @@ especialistas acharam o que as três não viam:
    em memória (para navegador sem armazenamento) religava o GA4 na aba A
    depois do "Apagar" na B (QA de 10/12/2026). Confere que a A não manda
    page_view, fica com o consentimento negado e mostra o banner.
+7. **armazenamento cheio: aceitar, encher o localStorage, recusar e
+   recarregar** — o `setItem` da recusa falhava e o "aceito" antigo ficava
+   gravado: o GA4 voltava no recarregamento (QA de 13/12/2026). Confere que,
+   depois de recarregar, o gtag.js não é pedido e não há registro "aceito".
+   Falhava no build anterior à correção (1 pedido, registro "aceito").
 
 `BASE=http://localhost:3001` aponta o script para outro servidor (o build com
 medição, por exemplo), sem precisar editar o arquivo.
