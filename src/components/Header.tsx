@@ -63,10 +63,20 @@ export function Header() {
     // sozinha sempre que a rolagem parava perto do topo. A folga entre os
     // dois limites (48 px) é maior que a variação de altura, e o ciclo
     // deixa de ter como fechar.
-    const aoRolar = () => setRolou((antes) => (antes ? window.scrollY > 8 : window.scrollY > 56))
+    // Só compacta quando está preso no topo (mesma media query do sticky):
+    // em tela baixa ele rola com a página, e encolher só tirava 64 px do
+    // fluxo no meio da rolagem do foco — o link "Início" ia para fora da tela
+    // com o banner aberto (QA de 13/12).
+    const preso = window.matchMedia('(min-height: 40rem)')
+    const aoRolar = () =>
+      setRolou((antes) => preso.matches && (antes ? window.scrollY > 8 : window.scrollY > 56))
     aoRolar()
     window.addEventListener('scroll', aoRolar, { passive: true })
-    return () => window.removeEventListener('scroll', aoRolar)
+    preso.addEventListener('change', aoRolar)
+    return () => {
+      window.removeEventListener('scroll', aoRolar)
+      preso.removeEventListener('change', aoRolar)
+    }
   }, [])
 
   // Menu aberto: Esc fecha e devolve o foco ao botão; o foco que sai do
