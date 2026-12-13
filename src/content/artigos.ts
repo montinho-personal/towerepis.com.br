@@ -7474,8 +7474,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'O que muda entre sapato, botina e bota de cano alto: barreira de entrada, apoio do tornozelo e conforto. A pergunta que resolve, e o erro do cano mais alto.',
     publicado: '2026-09-20',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-13',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Calçados',
     blocos: [
       {
@@ -7634,6 +7634,11 @@ export const ARTIGOS: Artigo[] = [
     ctaTexto:
       'Conte o que pode entrar pelo pé na rotina da equipe e como é o piso. Com essas duas respostas dá para fechar o formato, e a gente já ajuda com a grade.',
     perguntas: [
+      {
+        pergunta: 'Qual a diferença entre botina e bota de segurança?',
+        resposta:
+          'A altura do cano. A botina vai até o tornozelo; a bota sobe pela canela. Biqueira, solado e o que mais o calçado protege não dependem do nome: estão no Certificado de Aprovação de cada modelo. A botina atende a maior parte da indústria e da obra; a bota entra onde material entra pela lateral, há vegetação ou a canela precisa de cobertura.',
+      },
       {
         pergunta: 'Tênis de segurança protege igual à botina?',
         resposta:

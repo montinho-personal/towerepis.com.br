@@ -1,0 +1,64 @@
+{
+ "data": "2026-12-13",
+ "botina-bota-ou-sapato-de-seguranca": {
+  "busca": "botina ou bota de segurança",
+  "autocompletar_de": "botina ou bota",
+  "autocompletar": [
+   "botina ou bota de segurança",
+   "botina ou bota masculina",
+   "botina ou bota texana",
+   "botina ou botinas",
+   "bota ou botina feminina"
+  ],
+  "pessoas_tambem_perguntam": [
+   "O que é botina de segurança?",
+   "Como se chama a bota do vigilante?",
+   "Qual é o correto: botina ou botina?",
+   "O que significa botina?"
+  ],
+  "outras_pesquisas": [
+   "Bota de Segurança EPI",
+   "Bota de segurança masculina",
+   "Bota de Segurança EPI feminina",
+   "Bota de segurança confortável"
+  ],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Astro Distribuidora",
+    "titulo": "Botinas de Segurança | Calçado Confortável e Protetor"
+   },
+   {
+    "pos": 2,
+    "fonte": "Mixseg Equipamentos",
+    "titulo": "Qual é a diferença entre a botina e a bota de segurança?"
+   },
+   {
+    "pos": 3,
+    "fonte": "Loja Estival",
+    "titulo": "Bota de Segurança com CA Direto da Fábrica | Estival Calçados"
+   },
+   {
+    "pos": 4,
+    "fonte": "Mack flex",
+    "titulo": "Diferença entre os Sapatos de Segurança e Botas ..."
+   },
+   {
+    "pos": 5,
+    "fonte": "Leroy Merlin",
+    "titulo": "Botas de Segurança Botina - Preços imperdíveis"
+   },
+   {
+    "pos": 6,
+    "fonte": "Prometal EPIs",
+    "titulo": "Botina de Segurança: vamos falar sobre este EPI?"
+   },
+   {
+    "pos": 7,
+    "fonte": "EPI Zeus",
+    "titulo": "Botina de segurança"
+   }
+  ]
+ }
+}
