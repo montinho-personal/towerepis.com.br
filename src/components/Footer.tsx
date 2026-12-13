@@ -81,6 +81,8 @@ export function Footer() {
               WhatsApp{' '}
               <a
                 href={linkWhatsApp('contato')}
+                data-whats-secao="rodape"
+                data-whats-contexto="contato"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-paper underline underline-offset-4"

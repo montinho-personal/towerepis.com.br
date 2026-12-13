@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { rastrearWhatsApp } from '@/lib/analytics'
 
 /**
  * Dois ajustes do site inteiro, num lugar só (QA das ferramentas de 04/12).
@@ -34,6 +35,13 @@ export function AjustesNavegacao() {
         return
       }
       ultimo.set(chave, agora)
+      // Links fixos do cabeçalho e do rodapé (componentes de servidor) não
+      // tinham evento: 260 de 260 cliques sem whatsapp_click na auditoria de
+      // 13/12. Eles se marcam com data-whats-secao e o evento sai daqui.
+      const secao = a.dataset.whatsSecao
+      if (secao && chave === 'whatsapp') {
+        rastrearWhatsApp({ contexto: a.dataset.whatsContexto ?? secao, pagina: window.location.pathname, secao })
+      }
     }
     let relogio = 0
     const aoVoltar = () => {

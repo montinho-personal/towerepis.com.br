@@ -119,6 +119,8 @@ export function Header() {
           </p>
           <a
             href={linkWhatsApp('header')}
+            data-whats-secao="cabecalho"
+            data-whats-contexto="header"
             target="_blank"
             rel="noopener noreferrer"
             className="shrink-0 transition-colors hover:text-white"
