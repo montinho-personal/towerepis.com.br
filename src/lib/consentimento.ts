@@ -90,6 +90,15 @@ export function gravarConsentimento(estado: Estado) {
     gravacaoFalhou = false
   } catch {
     gravacaoFalhou = true
+    // Com a cota cheia, o registro antigo ficava: recusar mantinha "aceito"
+    // gravado e o GA4 voltava no próximo carregamento (QA de 13/12). Apagar
+    // funciona mesmo sem espaço; sem registro vale a memória, e o banner volta
+    // na próxima carga.
+    try {
+      window.localStorage.removeItem(CHAVE)
+    } catch {
+      /* armazenamento bloqueado: não há registro a apagar */
+    }
     // Sem conseguir gravar, a escolha vale para esta navegação e o banner
     // volta no próximo carregamento. Preferível a quebrar a página.
   }

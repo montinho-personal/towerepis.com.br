@@ -26,7 +26,7 @@ function textoDoEstado(estado: Estado | null) {
   return estado === 'aceito'
     ? 'Você aceitou a medição de audiência. O Google Analytics está ativo neste navegador.'
     : estado === 'recusado'
-      ? 'Você recusou a medição de audiência. Nada do Google é carregado neste navegador.'
+      ? 'Você recusou a medição de audiência. A medição está desligada, e a partir do próximo carregamento nada do Google é baixado neste navegador.'
       : 'Você ainda não respondeu. Enquanto isso, nada de medição é carregado.'
 }
 

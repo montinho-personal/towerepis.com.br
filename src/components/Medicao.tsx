@@ -103,6 +103,9 @@ export function Medicao() {
     if (atual.current === pathname) return
     anterior.current = atual.current
     atual.current = pathname
+    // Página nova é visita nova: recusar, sair, voltar e aceitar perdia o
+    // page_view dessa visita (QA de 13/12).
+    ultimaVista.current = null
   }, [pathname])
   useEffect(() => {
     if (estado !== 'aceito' || !carregado.current) return
@@ -137,12 +140,13 @@ export function Medicao() {
     if (novo === 'recusado') apagarCookiesDoGa()
     // Duplo toque: o banner some no primeiro e o segundo caía no que estava
     // atrás — numa rota abria o WhatsApp, noutra avançava a calculadora (QA de
-    // 04/12). A página ignora toques por 450ms depois da resposta.
+    // 04/12). A página ignora toques por 700ms depois da resposta — com 450ms,
+    // um toque a 470ms ainda atravessava (QA de 13/12); 700ms é a trava da barra.
     const raiz = document.documentElement
     raiz.style.pointerEvents = 'none'
     window.setTimeout(() => {
       raiz.style.pointerEvents = ''
-    }, 450)
+    }, 700)
     setAviso(
       novo === 'aceito'
         ? 'Resposta registrada: medição aceita. Dá para mudar na política de cookies.'
