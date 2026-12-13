@@ -49,7 +49,7 @@ CA do EPI e NCM da botina (outubro e novembro de 2026).
 | 38 | `perneira-de-seguranca-quando-usar` | 2026-10-23 | 2026-12-10 (sem mudança) |
 | 39 | `biqueira-de-composite-ou-de-aco-qual-escolher` | 2026-10-24 | 2026-12-11 (ee10cfc) |
 | 40 | `bota-de-pvc-quando-e-a-resposta-certa` | 2026-10-24 | 2026-12-12 (6df9c12) |
-| 41 | `botina-bota-ou-sapato-de-seguranca` | 2026-10-24 | |
+| 41 | `botina-bota-ou-sapato-de-seguranca` | 2026-10-24 | 2026-12-13 (f7c1fd2) |
 | 42 | `botina-isolante-para-eletricista` | 2026-10-24 | |
 | 43 | `botina-para-trabalho-rural-o-que-a-nr-31-pede` | 2026-10-24 | |
 | 44 | `botina-que-machuca-calcado-ou-numeracao` | 2026-10-24 | |
