@@ -181,7 +181,7 @@ export function FechamentoCta({
               {/* Aviso de terceiro, uma linha, junto do botão. Não é modal e
                   não pede confirmação: virar barreira num CTA que é o único
                   canal de conversão do site custaria mais do que informa. */}
-              <span className="mt-4 block text-paper/45">
+              <span className="mt-4 block text-paper/60">
                 O botão abre o WhatsApp, que é um serviço de terceiro. A mensagem vai
                 pronta, mas quem envia é você.{' '}
                 <Link

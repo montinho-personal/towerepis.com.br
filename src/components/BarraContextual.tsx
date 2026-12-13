@@ -215,7 +215,7 @@ export function BarraContextual() {
         ref={caixa}
         role="complementary"
         aria-label="Atendimento rápido"
-        className={`fixed inset-x-0 bottom-0 z-40 max-h-[50vh] overflow-y-auto border-t-2 border-ink bg-grafite-800 text-paper transition-transform duration-300 motion-reduce:transition-none ${
+        className={`fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-grafite-800 text-paper transition-transform duration-300 motion-reduce:transition-none ${
           mostrando ? 'translate-y-0' : 'translate-y-full'
         }`}
         // Escondida também para leitor de tela e para o teclado enquanto não
@@ -227,7 +227,12 @@ export function BarraContextual() {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocoNaBarra(false)
         }}
       >
-        <div className="wrap flex flex-wrap items-center gap-3 py-3 sm:gap-6 sm:py-3.5">
+        {/* A rolagem fica numa caixa interna e o Fechar, fora dela, no canto:
+            preso ao pé da área que rola, com texto a 200% ele cobria até 29% do
+            botão verde e o toque no verde fechava a barra (QA de 13/12). A
+            reserva à direita (pr-14) impede que o conteúdo passe por baixo. */}
+        <div className="max-h-[50vh] overflow-y-auto">
+        <div className="wrap flex flex-wrap items-center gap-3 py-3 pr-14 sm:gap-6 sm:py-3.5 sm:pr-16">
           {/* `break-words` não é enfeite: em 320px a coluna de texto tem 96px,
               e "escorregando?" pede 101px. Sem isso, uma palavra longa empurra
               a barra inteira para fora da tela. Português tem muitas — a
@@ -295,12 +300,13 @@ export function BarraContextual() {
               rastrearBarra('barra_fechada', { pagina: pathname, chamada: barra.chamada })
             }}
             aria-label="Fechar atendimento rápido"
-            className="sticky bottom-0 -mr-1 flex h-11 w-11 shrink-0 self-end items-center justify-center bg-grafite-800 text-paper/55 sm:self-center transition-colors hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+            className="absolute right-[max(0.25rem,calc((100vw-78rem)/2+0.5rem))] top-1 sm:top-1/2 sm:-translate-y-1/2 flex h-11 w-11 items-center justify-center text-paper/55 transition-colors hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
           >
             <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
               <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="2" />
             </svg>
           </button>
+        </div>
         </div>
       </div>
     </>
