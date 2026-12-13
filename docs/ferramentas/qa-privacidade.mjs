@@ -236,6 +236,44 @@ async function duasAbas() {
   return ok;
 }
 
+/**
+ * 7. Armazenamento cheio: aceitar, encher o localStorage até a cota, recusar
+ * na política e recarregar. QA de 13/12/2026: o setItem falhava, o "aceito"
+ * antigo ficava gravado e o GA4 voltava no recarregamento. Confere que, depois
+ * de recarregar, o gtag.js não é pedido e não há registro "aceito".
+ */
+async function armazenamentoCheio() {
+  console.log(`\n── 7. armazenamento cheio: aceitar, recusar e recarregar ${'─'.repeat(3)}`);
+  const ctx = await navegador.newContext();
+  const p = await ctx.newPage();
+  await p.goto(B + '/politica-de-cookies/', { waitUntil: 'networkidle' });
+  await clicar('Aceitar')(p);
+  await p.evaluate(() => {
+    const bloco = 'x'.repeat(1024 * 1024);
+    let i = 0;
+    for (const tam of [bloco, bloco.slice(0, 65536), bloco.slice(0, 1024), 'x']) {
+      for (;;) {
+        try { localStorage.setItem(`enche-${i++}`, tam); } catch { break; }
+      }
+    }
+  });
+  await p.getByRole('button', { name: 'Recusar a medição', exact: true }).click();
+  await p.waitForTimeout(400);
+  let pedidos = 0;
+  p.on('request', (r) => { if (r.url().includes('googletagmanager.com')) pedidos++; });
+  await p.reload({ waitUntil: 'networkidle' });
+  await p.waitForTimeout(500);
+  const r = await p.evaluate(() => ({
+    registro: localStorage.getItem('tower-consentimento'),
+    banner: !!document.querySelector('[aria-labelledby="consentimento-titulo"]'),
+  }));
+  await ctx.close();
+  console.log(`gtag.js pedido depois de recarregar: ${pedidos} | registro: ${r.registro ?? '—'} | banner: ${r.banner ? 'sim' : 'não'}`);
+  const ok = pedidos === 0 && !/aceito/.test(r.registro ?? '');
+  console.log(ok ? 'RESULTADO: OK' : 'RESULTADO: FALHOU — a recusa com armazenamento cheio não valeu no recarregamento');
+  return ok;
+}
+
 const semResposta = await medir('1. sem responder ao banner', null);
 let tudoOk = relatar(semResposta, 'limpo');
 
@@ -245,6 +283,7 @@ if (semResposta.temBanner) {
   tudoOk = (await revogar()) && tudoOk;
   tudoOk = (await semMedidaNaUrl()) && tudoOk;
   tudoOk = (await duasAbas()) && tudoOk;
+  tudoOk = (await armazenamentoCheio()) && tudoOk;
 } else {
   console.log(
     '\nSem banner: `NEXT_PUBLIC_GA_ID` não está configurada neste build, então não há',
