@@ -88,6 +88,8 @@ const pares = (n: number) => `${n.toLocaleString('pt-BR')} ${n === 1 ? 'par' : '
 // Milhar em todo número da tela, da tabela e da impressão (QA de 14/12:
 // "1200" ao lado de "1.215 pares").
 const mil = (n: number) => n.toLocaleString('pt-BR')
+// "37 e 38 e 39 e 40" com empate (auditoria de 14/12): vírgulas e um "e" só no fim.
+const listaPt = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} e ${xs[xs.length - 1]}`)
 const pessoas = (n: number) => `${n.toLocaleString('pt-BR')} ${n === 1 ? 'pessoa' : 'pessoas'}`
 
 export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
@@ -1232,7 +1234,7 @@ function EtapaPedido({
         <dl className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,6.5rem),1fr))] gap-x-6 gap-y-3 sm:grid-cols-4">
           <Dado rotulo="Com numeração" valor={resultado.pessoas.toLocaleString('pt-BR')} />
           <Dado rotulo="Pendentes" valor={resultado.pendentes.toLocaleString('pt-BR')} />
-          <Dado rotulo="Maior concentração" valor={resultado.maisFrequentes.join(' e ') || '—'} />
+          <Dado rotulo="Maior concentração" valor={listaPt(resultado.maisFrequentes.map(String)) || '—'} />
           <Dado rotulo="Faixa" valor={resultado.faixa ? `${resultado.faixa.min}–${resultado.faixa.max}` : '—'} />
         </dl>
         {resultado.pendentes > 0 && (
