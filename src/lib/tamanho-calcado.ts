@@ -105,7 +105,9 @@ export function lerMedida(texto: string): Leitura {
     .replace(/[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '')
     .trim()
     .toLowerCase()
-    .replace(/\.$/, '')
+    // Vírgula no fim também ("26,"): a página diz que vírgula e ponto valem
+    // o mesmo, e só o ponto era tirado (auditoria de 14/12).
+    .replace(/[.,]$/, '')
   const emMm = /\s*mm$/.test(limpo)
   const t = limpo.replace(/\s*(cm|mm)$/, '').replace(/\s/g, '')
   if (!t) return { ok: false, erro: 'vazio' }
@@ -117,8 +119,10 @@ export function lerMedida(texto: string): Leitura {
     }
     return { ok: false, erro: 'fora' }
   }
-  if (v >= LIMITE_CM.min * 10 && v <= LIMITE_CM.max * 10 && Number.isInteger(v)) {
-    return { ok: false, erro: 'mm', sugestaoCm: v / 10 }
+  // De 180 a 340 nunca é centímetro de pé: é milímetro, com ou sem decimal
+  // ("274,2" caía no erro genérico, auditoria de 14/12).
+  if (v >= LIMITE_CM.min * 10 && v <= LIMITE_CM.max * 10) {
+    return { ok: false, erro: 'mm', sugestaoCm: Math.round(v * 10) / 100 }
   }
   if (v < LIMITE_CM.min || v > LIMITE_CM.max) return { ok: false, erro: 'fora' }
   // Duas casas valem como foram digitadas: arredondar 26,45 para 26,5 mudava
