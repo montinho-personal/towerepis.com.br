@@ -53,6 +53,8 @@ const CASOS = [
   ['26 mm', { ok: false, erro: 'fora' }], ['26,4 cm.', { ok: true, cm: 26.4 }], ['26.', { ok: true, cm: 26 }],
   ['\u200b26,4', { ok: true, cm: 26.4 }], ['26,4\ufeff', { ok: true, cm: 26.4 }], ['.', { ok: false, erro: 'vazio' }],
   ['26..', { ok: false, erro: 'formato' }],
+  // QA de 14/12/2026: marcas de direção que o WhatsApp põe em volta de números, e hífen invisível.
+  ['26,4\u200e', { ok: true, cm: 26.4 }], ['\u200f26,4', { ok: true, cm: 26.4 }], ['\u202a26,4\u202c', { ok: true, cm: 26.4 }], ['\u206626,4\u2069', { ok: true, cm: 26.4 }], ['26\u00ad,4', { ok: true, cm: 26.4 }],
 ]
 for (const [entrada, esperado] of CASOS) {
   const r = t.lerMedida(entrada)

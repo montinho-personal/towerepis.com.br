@@ -409,7 +409,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
               onSubmit={(e) => {
                 e.preventDefault()
                 // Espaço invisível colado saía como "Outra atividade ()" (QA de 12/12).
-                const limpo = outroTexto.replace(/[\u200B-\u200D\u2060\uFEFF]/g, '').trim()
+                const limpo = outroTexto.replace(/[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '').trim()
                 responder('atividade', 'outro', { atividadeOutro: limpo || undefined })
               }}
             >

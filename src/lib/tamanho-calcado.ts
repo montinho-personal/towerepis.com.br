@@ -98,10 +98,11 @@ export type Leitura =
  * tela oferece a correção em vez de recusar.
  */
 export function lerMedida(texto: string): Leitura {
-  // Texto colado do WhatsApp traz espaço invisível e às vezes ponto final;
+  // Texto colado do WhatsApp traz espaço invisível, marcas de direção
+  // (U+200E/F, U+202A–E, U+2066–9, QA de 14/12) e às vezes ponto final;
   // "264 mm" é a medida em milímetros dita com todas as letras (QA de 11/12).
   const limpo = texto
-    .replace(/[\u200B-\u200D\u2060\uFEFF]/g, '')
+    .replace(/[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '')
     .trim()
     .toLowerCase()
     .replace(/\.$/, '')
