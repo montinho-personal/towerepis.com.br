@@ -85,6 +85,9 @@ const CHIP = (ativo: boolean) =>
   }`
 
 const pares = (n: number) => `${n.toLocaleString('pt-BR')} ${n === 1 ? 'par' : 'pares'}`
+// Milhar em todo número da tela, da tabela e da impressão (QA de 14/12:
+// "1200" ao lado de "1.215 pares").
+const mil = (n: number) => n.toLocaleString('pt-BR')
 const pessoas = (n: number) => `${n.toLocaleString('pt-BR')} ${n === 1 ? 'pessoa' : 'pessoas'}`
 
 export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
@@ -215,6 +218,12 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
     })
     irPara('resultado')
   }
+
+  // "Grade apagada." ficava na tela até o resultado da grade nova (QA de
+  // 14/12): sai quando a pessoa começa a preencher de novo.
+  useEffect(() => {
+    if (aviso && temConteudo(estado)) setAviso('')
+  }, [estado, aviso])
 
   // Cancelar desmontava o botão com foco e o foco caía no <body> (QA de 03/12):
   // volta para o "Limpar grade", que reaparece.
@@ -388,7 +397,7 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
         <div className="mt-10 border-t border-rule pt-5 text-sm print:hidden">
           <p className="text-ink-3">Seu progresso fica salvo neste navegador, sem os nomes.</p>
           {!limpando ? (
-            <button type="button" id="pedir-limpar" onClick={() => {
+            <button type="button" id="pedir-limpar" onKeyDown={(e) => e.repeat && e.preventDefault()} onClick={() => {
               travaTecla.current = Date.now() + 500
               setLimpando(true)
             }} className="mt-1 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-tower-red">
@@ -407,10 +416,12 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
                 Tem certeza? Os dados desta grade serão apagados.
               </p>
               <div className="mt-3 flex flex-wrap gap-3">
-                <button type="button" onClick={limpar} className="btn btn-red">
+                <button type="button" onClick={limpar} onKeyDown={(e) => e.repeat && e.preventDefault()} className="btn btn-red">
                   Apagar grade
                 </button>
-                <button type="button" onClick={cancelarLimpar} className="btn btn-ghost" autoFocus>
+                {/* Enter segurado abria e fechava a confirmação sem parar (QA de
+                    14/12): a repetição da tecla não conta aqui. */}
+                <button type="button" onClick={cancelarLimpar} onKeyDown={(e) => e.repeat && e.preventDefault()} className="btn btn-ghost" autoFocus>
                   Cancelar
                 </button>
               </div>
@@ -668,6 +679,8 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
   }
 
   function baixarModelo() {
+    // Enter segurado baixava 14 cópias (QA de 14/12): a mesma trava do CSV.
+    if (saidaRepetida('modelo')) return
     rastrearCta('baixar-modelo-csv', CAMINHO)
     baixar('modelo-grade-equipe.csv', CSV_MODELO)
   }
@@ -743,7 +756,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
             Importar arquivo CSV
             <input type="file" accept=".csv,.txt,text/csv,text/plain" onChange={arquivo} className="sr-only" />
           </label>
-          <button type="button" onClick={baixarModelo} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-tower-red">
+          <button type="button" onClick={baixarModelo} onKeyDown={(e) => e.repeat && e.preventDefault()} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-tower-red">
             Baixar modelo de planilha
           </button>
         </div>
@@ -1230,7 +1243,7 @@ function Dado({ rotulo, valor }: { rotulo: string; valor: string }) {
 // Travas de duplo toque fora do estado do React: valem entre renderizações.
 let ultimoRemover = 0
 const ultimaSaida: Record<string, number> = {}
-const saidaRepetida = (qual: 'csv' | 'imprimir') => {
+const saidaRepetida = (qual: 'csv' | 'imprimir' | 'modelo') => {
   const agora = Date.now()
   if (agora - (ultimaSaida[qual] ?? 0) < 1000) return true
   ultimaSaida[qual] = agora
@@ -1390,10 +1403,10 @@ function ResultadoGrade({
           {r.linhas.map((l) => (
             <tr key={l.numero} className="border-b border-rule">
               <th scope="row" className="py-2 pr-4 font-display text-lg font-bold">{l.numero}</th>
-              <td className="py-2 pr-4 text-right">{l.pessoas}</td>
-              <td className="py-2 pr-4 text-right">{l.base}</td>
-              <td className="py-2 pr-4 text-right">{l.reserva || '—'}</td>
-              <td className="py-2 pr-4 text-right font-display font-bold">{l.pedido}</td>
+              <td className="py-2 pr-4 text-right">{mil(l.pessoas)}</td>
+              <td className="py-2 pr-4 text-right">{mil(l.base)}</td>
+              <td className="py-2 pr-4 text-right">{l.reserva ? mil(l.reserva) : '—'}</td>
+              <td className="py-2 pr-4 text-right font-display font-bold">{mil(l.pedido)}</td>
               <td className="py-2">
                 <span className="block h-3 bg-tower-red" style={{ width: `${(l.pedido / maior) * 100}%` }} aria-hidden="true" />
               </td>
@@ -1401,10 +1414,10 @@ function ResultadoGrade({
           ))}
           <tr className="border-t-2 border-ink font-display font-bold">
             <th scope="row" className="py-2 pr-4">Total</th>
-            <td className="py-2 pr-4 text-right">{r.pessoas}</td>
-            <td className="py-2 pr-4 text-right">{r.base}</td>
-            <td className="py-2 pr-4 text-right">{r.reserva}</td>
-            <td className="py-2 pr-4 text-right">{r.pedido}</td>
+            <td className="py-2 pr-4 text-right">{mil(r.pessoas)}</td>
+            <td className="py-2 pr-4 text-right">{mil(r.base)}</td>
+            <td className="py-2 pr-4 text-right">{mil(r.reserva)}</td>
+            <td className="py-2 pr-4 text-right">{mil(r.pedido)}</td>
             <td />
           </tr>
         </tbody>
@@ -1547,7 +1560,7 @@ function ResultadoGrade({
         <button type="button" onClick={ajustar} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-tower-red">
           Ajustar pares e reserva
         </button>
-        <button type="button" onClick={pedirLimpar} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-tower-red">
+        <button type="button" onClick={pedirLimpar} onKeyDown={(e) => e.repeat && e.preventDefault()} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-tower-red">
           Começar outra grade
         </button>
       </div>
@@ -1557,8 +1570,8 @@ function ResultadoGrade({
         <p style={{ fontSize: 11 }}>Tower EPI&rsquo;s · {data}</p>
         <h2 style={{ fontSize: 20, margin: '4px 0 12px' }}>GRADE DE CALÇADOS</h2>
         <p style={{ fontSize: 12 }}>
-          Produto: {modelo || 'a definir'} · Pessoas com numeração: {r.pessoas} · Pares por pessoa: {r.paresPorPessoa} · Reserva: {r.reserva}
-          {r.pendentes ? ` · Pendentes (fora do total): ${r.pendentes}` : ''}
+          Produto: {modelo || 'a definir'} · Pessoas com numeração: {mil(r.pessoas)} · Pares por pessoa: {r.paresPorPessoa} · Reserva: {mil(r.reserva)}
+          {r.pendentes ? ` · Pendentes (fora do total): ${mil(r.pendentes)}` : ''}
         </p>
         <table style={{ borderCollapse: 'collapse', marginTop: 12, fontSize: 13 }}>
           <thead>
@@ -1575,7 +1588,7 @@ function ResultadoGrade({
               <tr key={l.numero}>
                 {[l.numero, l.pessoas, l.base, l.reserva, l.pedido].map((v, i) => (
                   <td key={i} style={{ border: '1px solid #999', padding: '4px 10px' }}>
-                    {v}
+                    {typeof v === 'number' ? mil(v) : v}
                   </td>
                 ))}
               </tr>
@@ -1583,7 +1596,7 @@ function ResultadoGrade({
             <tr>
               {['Total', r.pessoas, r.base, r.reserva, r.pedido].map((v, i) => (
                 <td key={i} style={{ border: '1px solid #999', padding: '4px 10px', fontWeight: 700 }}>
-                  {v}
+                  {typeof v === 'number' ? mil(v) : v}
                 </td>
               ))}
             </tr>

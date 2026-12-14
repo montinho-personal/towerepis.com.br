@@ -270,7 +270,7 @@ export function calcular(e: Estado): Resultado {
       if (q > 0 && c.porNumero.has(n)) reservaPorNumero.set(n, q)
     }
     const total = [...reservaPorNumero.values()].reduce((a, b) => a + b, 0)
-    reservaDescricao = total ? `Você definiu a reserva número a número: ${total} ${total === 1 ? 'par' : 'pares'}.` : 'Reserva por numeração sem nenhum par definido.'
+    reservaDescricao = total ? `Você definiu a reserva número a número: ${total.toLocaleString('pt-BR')} ${total === 1 ? 'par' : 'pares'}.` : 'Reserva por numeração sem nenhum par definido.'
   }
 
   const numeros = [...new Set([...c.porNumero.keys(), ...reservaPorNumero.keys()])].sort((a, b) => a - b)
@@ -581,9 +581,9 @@ export function textoGrade(r: Resultado, e: Estado): string {
   const l = ['GRADE DE CALÇADOS', '']
   for (const x of r.linhas) if (x.pedido > 0) l.push(`${x.numero} — ${pares(x.pedido)}`)
   l.push('', `Total: ${pares(r.pedido)}`)
-  l.push(`Pessoas com numeração: ${r.pessoas}`, `Pares por pessoa: ${r.paresPorPessoa}`)
+  l.push(`Pessoas com numeração: ${r.pessoas.toLocaleString('pt-BR')}`, `Pares por pessoa: ${r.paresPorPessoa}`)
   if (r.reserva) l.push(`Reserva incluída: ${pares(r.reserva)}`)
-  if (r.pendentes) l.push(`Numeração pendente: ${r.pendentes} ${r.pendentes === 1 ? 'pessoa' : 'pessoas'} (fora do total)`)
+  if (r.pendentes) l.push(`Numeração pendente: ${r.pendentes.toLocaleString('pt-BR')} ${r.pendentes === 1 ? 'pessoa' : 'pessoas'} (fora do total)`)
   if (e.modelo?.sabe === 'sim' && e.modelo.nome?.trim()) l.push(`Modelo: ${e.modelo.nome.trim()}`)
   l.push('', 'Grade montada em towerepis.com.br/ferramentas/grade-de-numeracao/')
   return l.join('\n')
@@ -610,18 +610,18 @@ export function mensagemWhatsApp(r: Resultado, e: Estado, limite = 1400): string
   const topo = [
     'Olá! Vim pelo site da Tower. Montei uma grade de calçados pela ferramenta do site.',
     '',
-    `Pessoas com numeração: ${r.pessoas}`,
+    `Pessoas com numeração: ${r.pessoas.toLocaleString('pt-BR')}`,
     `Pares por pessoa: ${r.paresPorPessoa}`,
     `Reserva: ${r.reserva ? pares(r.reserva) : 'nenhuma'}`,
     `Total: ${pares(r.pedido)}`,
   ]
-  if (r.pendentes) topo.push(`Numeração pendente: ${r.pendentes} ${r.pendentes === 1 ? 'pessoa' : 'pessoas'} (fora do total)`)
+  if (r.pendentes) topo.push(`Numeração pendente: ${r.pendentes.toLocaleString('pt-BR')} ${r.pendentes === 1 ? 'pessoa' : 'pessoas'} (fora do total)`)
   const modelo = e.modelo?.sabe === 'sim' ? e.modelo.nome?.trim() : undefined
   if (modelo) topo.push(`Modelo: ${cortar(modelo, 80)}`)
   else if (e.calcado && e.calcado in NOME_FAMILIA) topo.push(`Tipo de calçado: ${NOME_FAMILIA[e.calcado as FamiliaOrigem]} (resultado do teste do site)`)
   else if (e.modelo?.sabe === 'nao' || e.modelo?.sabe === 'avaliando') topo.push('Ainda estou definindo o modelo.')
 
-  const grade = ['', 'Grade:', ...r.linhas.filter((x) => x.pedido > 0).map((x) => `${x.numero} — ${x.pedido}`)]
+  const grade = ['', 'Grade:', ...r.linhas.filter((x) => x.pedido > 0).map((x) => `${x.numero} — ${x.pedido.toLocaleString('pt-BR')}`)]
   const fim = ['', 'Gostaria de receber uma cotação.']
   const base = [...topo, ...grade]
 

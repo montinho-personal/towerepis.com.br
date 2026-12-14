@@ -85,6 +85,16 @@ const grade = (obj) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [S
 }
 
 /* ---- arredondamento ---- */
+// QA de 14/12/2026: milhar também nas pessoas e em cada linha da grade, na mensagem e no texto.
+{
+  const e = estado({ contagem: grade({ 40: 1200, 41: 15 }) })
+  const r = g.calcular(e)
+  const m = g.mensagemWhatsApp(r, e), t = g.textoGrade(r, e)
+  for (const [txt, nome] of [[m, 'mensagem'], [t, 'texto']]) {
+    if (!txt.includes('Pessoas com numeração: 1.215')) f(`${nome} sem milhar nas pessoas`)
+    if (!/40 — 1\.200( |\n|$)/.test(txt)) f(`${nome} sem milhar na linha do 40`)
+  }
+}
 eq(g.calcular(estado({ contagem: grade({ 40: 80 }), reserva: { tipo: 'percentual', pct: 5 } })).reservaDescricao, 'Você escolheu 5% de reserva sobre 80 pares: 4 pares, distribuídos conforme a equipe.', 'descrição sem arredondamento')
 eq(g.calcular(estado({ contagem: grade({ 40: 74 }), reserva: { tipo: 'percentual', pct: 5 } })).reservaDescricao, 'Você escolheu 5% de reserva sobre 74 pares: 3,7, arredondados para cima, 4 pares, distribuídos conforme a equipe.', 'descrição com arredondamento')
 eq(g.totalReservaPercentual(100, 5), 5, '5% de 100')
