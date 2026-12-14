@@ -1269,7 +1269,7 @@ function Dado({ rotulo, valor }: { rotulo: string; valor: string }) {
   return (
     <div>
       <dt className="hyphens-auto text-xs uppercase tracking-wide text-ink-2">{rotulo}</dt>
-      <dd className="mt-1 font-display text-[min(1.5rem,6.5vw)] font-bold tabular-nums [overflow-wrap:normal]">{valor}</dd>
+      <dd className="mt-1 font-display text-[min(1.5rem,6vw)] font-bold tabular-nums [overflow-wrap:normal]">{valor}</dd>
     </div>
   )
 }
@@ -1374,7 +1374,7 @@ function ResultadoGrade({
         ].map(([k, v]) => (
           <div key={k} className="border-b border-r border-rule px-4 py-3">
             <dt className="hyphens-auto text-xs uppercase tracking-wide text-ink-2">{k}</dt>
-            <dd className="mt-1 font-display text-[min(1.5rem,6.5vw)] font-bold tabular-nums [overflow-wrap:normal]">{Number(v).toLocaleString('pt-BR')}</dd>
+            <dd className="mt-1 font-display text-[min(1.5rem,6vw)] font-bold tabular-nums [overflow-wrap:normal]">{Number(v).toLocaleString('pt-BR')}</dd>
           </div>
         ))}
         <div className="col-span-full bg-ink px-4 py-3 text-paper sm:col-span-1">
