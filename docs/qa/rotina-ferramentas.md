@@ -13,8 +13,8 @@ cada três dias.
 
 | # | Ferramenta | Rota | Testes próprios | Contas que precisam fechar | Última rodada |
 |---|---|---|---|---|---|
-| 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-11 (feb5408) |
-| 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-11 (feb5408) |
+| 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-14 (c0fb553) |
+| 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-14 (c0fb553) |
 | 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-12 (35e9e4a) |
 | 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-12 (35e9e4a) |
 | 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-13 (7d9cb29) |
@@ -622,3 +622,41 @@ especialistas. Fecha o primeiro ciclo completo da fila com seis itens.
   aberta; quem começa uma ferramenta antes de aceitar não tem
   `ferramenta_iniciada` depois do aceite; a 3M "Consultar disponibilidade"
   continua para o Renato confirmar (regra 5).
+
+**14/12/2026 — rodada 16: tamanho de botina e grade da equipe.** Seis
+especialistas; segunda volta da fila.
+
+- Calculadora de botina: medida colada do WhatsApp com marcas de direção
+  invisíveis (U+200E/F, U+202A–E, U+2066–9) e hífen invisível era recusada
+  com "Digite só o número" e o campo mostrando "26,4" (3 de 3) — agora tirados,
+  também no "Outro" do qual calçado; "26," aceito como "26."; "274,2" (mm com
+  decimal) sugere 27,42 cm. Com texto a 200% a 320 px, os cartões do
+  resultado deixavam 142–158 px para o texto e o botão "Descobrir qual
+  calçado…" ocupava 11 linhas (208–212 px depois). O número do resultado não
+  era anunciado, só "Etapa 3 de 3: Resultado" (agora "… Numeração estimada:
+  40 ou 41."). Celular deitado: o campo com erro ficava 13 px abaixo da tela.
+- Grade: "1200" ao lado de "1.215 pares" na tabela, na impressão, na mensagem
+  ("40 — 1200", "Pessoas com numeração: 1215") e no texto copiado; "Baixar
+  modelo" baixava 14 cópias com Enter segurado; "Grade apagada." ficava até o
+  resultado da grade nova; Enter segurado em Limpar/Cancelar abria e fechava a
+  confirmação sem parar; "Maior concentração" com empate saía "37 e 38 e 39 e
+  40". Com texto a 200% o indicador de etapas partia "Equi|pe" e um total de
+  6 dígitos saía 43 px da tela; dois "Carlos" tinham o mesmo rótulo
+  (agora com a linha); a conferência e a reserva anunciavam a cada tecla
+  (agora 1s depois da pausa); nome longo cortado com reticências.
+- Contas conferidas: botina, 2.335 entradas e 24.769 comparações contra
+  oráculo inteiro (1.601 por link de centésimo em centésimo, 581 pelo
+  formulário, bordas a ±0,1 mm do limite), 0 divergência; grade, 300 grades,
+  60 listas (18.745 pessoas), 27 colagens, cerca de 12.000 comparações, 0
+  conta errada; 0 nome em 304 verificações de privacidade.
+- Testes ajustados: `qa-tamanho-botina-logica` com marcas de direção, vírgula
+  no fim e mm com decimal; `qa-grade-equipe-logica` com milhar nas pessoas e
+  em cada linha da grade.
+- Pendente: "26,4mm" cai em "fora da faixa"; "26 4" diz "milímetros" quando
+  falta a vírgula; "25 85" sem sugestão; limiar de 0,5 cm dos pés não escrito
+  na página; rótulos da ilustração não crescem com o texto; foco em "Para mim"
+  9 px sob a borda no iPhone 13 e botões de opção da grade parcialmente fora
+  ao receber foco (AAA; o AA passa); pendentes acima de 20.000 e equipe acima
+  de 100.000 recusados sem aviso; desempate dos restos só no código; linha
+  curta da lista colada perde o setor sem aviso (regra de privacidade da
+  rodada 13).
