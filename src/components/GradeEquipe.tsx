@@ -257,7 +257,9 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
         {ETAPAS.map((x, i) => (
           <li key={x.id} aria-current={i === indice ? 'step' : undefined}>
             <span className={`block h-1 ${i <= indice ? 'bg-tower-red' : 'bg-rule'}`} aria-hidden="true" />
-            <span className={`mt-2 block font-display text-sm font-bold ${i === indice ? 'text-ink' : 'text-ink-3'}`}>
+            {/* Com texto a 200% "Equipe" virava "Equi|pe" (QA de 14/12): o
+                Chromium não hifeniza palavra curta, então a fonte tem teto. */}
+            <span className={`mt-2 block font-display text-[min(0.875rem,3.4vw)] font-bold ${i === indice ? 'text-ink' : 'text-ink-3'}`}>
               {i + 1}. {x.rotulo}
             </span>
           </li>
@@ -469,20 +471,54 @@ function Placar({ r, estado }: { r: Resultado; estado: Estado }) {
   )
 }
 
+/**
+ * Anúncio para leitor de tela que espera a pessoa parar: a conferência e a
+ * reserva falavam a cada tecla — "1234" no 38 gerava quatro anúncios (QA de
+ * 14/12). O texto visível muda na hora; o anúncio sai 1s depois da última
+ * mudança, e não sai na primeira renderização.
+ */
+function useAnuncioCalmo(texto: string) {
+  const [anuncio, setAnuncio] = useState('')
+  const primeiro = useRef(true)
+  useEffect(() => {
+    if (primeiro.current) {
+      primeiro.current = false
+      return
+    }
+    const t = window.setTimeout(() => setAnuncio(texto), 1000)
+    return () => window.clearTimeout(t)
+  }, [texto])
+  return anuncio
+}
+
 function Conferencia({ conf }: { conf: ReturnType<typeof conferir> }) {
-  // A região de status existe sempre e só o texto muda: região criada já
-  // com texto não é anunciada por todo leitor de tela (WCAG 4.1.3).
+  const texto =
+    conf.tipo === 'ok'
+      ? '✓ A grade fecha com o total informado.'
+      : conf.tipo === 'faltam'
+        ? `${conf.n === 1 ? 'Falta' : 'Faltam'} ${pessoas(conf.n)} para fechar a quantidade informada.`
+        : conf.tipo === 'sobram'
+          ? `A grade tem ${pessoas(conf.n)} a mais que o total informado.`
+          : ''
+  const anuncio = useAnuncioCalmo(texto)
   return (
-    <div role="status">
-      {conf.tipo === 'ok' && <p className="mt-2 text-[0.95rem] font-semibold">✓ A grade fecha com o total informado.</p>}
-      {(conf.tipo === 'faltam' || conf.tipo === 'sobram') && (
-        <p className="mt-2 text-[0.95rem] font-semibold text-tower-red-deep">
-          {conf.tipo === 'faltam'
-            ? `${conf.n === 1 ? 'Falta' : 'Faltam'} ${pessoas(conf.n)} para fechar a quantidade informada.`
-            : `A grade tem ${pessoas(conf.n)} a mais que o total informado.`}
-        </p>
+    <div>
+      {texto && (
+        <p className={`mt-2 text-[0.95rem] font-semibold ${conf.tipo === 'ok' ? '' : 'text-tower-red-deep'}`}>{texto}</p>
       )}
+      {/* A região existe sempre e só o texto muda (WCAG 4.1.3). */}
+      <p role="status" className="sr-only">{anuncio.replace('✓ ', '')}</p>
     </div>
+  )
+}
+
+function DescricaoReserva({ texto }: { texto: string }) {
+  const anuncio = useAnuncioCalmo(texto)
+  return (
+    <>
+      <p className="mt-2 text-sm text-ink-2">{texto}</p>
+      <p role="status" className="sr-only">{anuncio}</p>
+    </>
   )
 }
 
@@ -805,9 +841,9 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
           <ul className="mt-3 divide-y divide-rule border-y border-rule">
             {estado.pessoas.map((p, i) => (
               <li key={p.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
-                <span className="min-w-0 basis-full truncate sm:basis-0 sm:flex-1">{p.nome || <span className="text-ink-3">Pessoa {i + 1}</span>}</span>
+                <span className="min-w-0 basis-full hyphens-auto break-words sm:basis-0 sm:flex-1">{p.nome || <span className="text-ink-3">Pessoa {i + 1}</span>}</span>
                 <label className="sr-only" htmlFor={`pn-${p.id}`}>
-                  Numeração de {p.nome || `pessoa ${i + 1}`}
+                  Numeração de {p.nome || `pessoa ${i + 1}`} (linha {i + 1})
                 </label>
                 <select
                   id={`pn-${p.id}`}
@@ -847,7 +883,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
                     })
                   }}
                   className="inline-flex min-h-11 items-center px-2 text-sm underline underline-offset-4 hover:text-tower-red"
-                  aria-label={`Remover ${p.nome || `pessoa ${i + 1}`}`}
+                  aria-label={`Remover ${p.nome || `pessoa ${i + 1}`} (linha ${i + 1})`}
                 >
                   Remover
                 </button>
@@ -1081,9 +1117,7 @@ function EtapaPedido({
                 </span>
               )}
             </div>
-            <p className="mt-2 text-sm text-ink-2" aria-live="polite">
-              {resultado.reservaDescricao}
-            </p>
+            <DescricaoReserva texto={resultado.reservaDescricao} />
           </div>
         )}
 
@@ -1233,7 +1267,7 @@ function Dado({ rotulo, valor }: { rotulo: string; valor: string }) {
   return (
     <div>
       <dt className="hyphens-auto text-xs uppercase tracking-wide text-ink-2">{rotulo}</dt>
-      <dd className="mt-1 font-display text-2xl font-bold tabular-nums [overflow-wrap:normal]">{valor}</dd>
+      <dd className="mt-1 font-display text-[min(1.5rem,6.5vw)] font-bold tabular-nums [overflow-wrap:normal]">{valor}</dd>
     </div>
   )
 }
@@ -1338,12 +1372,14 @@ function ResultadoGrade({
         ].map(([k, v]) => (
           <div key={k} className="border-b border-r border-rule px-4 py-3">
             <dt className="hyphens-auto text-xs uppercase tracking-wide text-ink-2">{k}</dt>
-            <dd className="mt-1 font-display text-2xl font-bold tabular-nums [overflow-wrap:normal]">{Number(v).toLocaleString('pt-BR')}</dd>
+            <dd className="mt-1 font-display text-[min(1.5rem,6.5vw)] font-bold tabular-nums [overflow-wrap:normal]">{Number(v).toLocaleString('pt-BR')}</dd>
           </div>
         ))}
         <div className="col-span-full bg-ink px-4 py-3 text-paper sm:col-span-1">
           <dt className="text-xs uppercase tracking-wide text-paper/75">Total do pedido</dt>
-          <dd className="mt-1 font-display text-3xl font-bold tabular-nums [overflow-wrap:normal]" data-total>
+          {/* "172.048 pares" a 320 px com texto a 200% saía 43 px da tela
+              (QA de 14/12): fonte com teto pela largura. */}
+          <dd className="mt-1 font-display text-[min(1.875rem,8vw)] font-bold tabular-nums [overflow-wrap:normal]" data-total>
             {pares(r.pedido)}
           </dd>
         </div>
@@ -1443,7 +1479,7 @@ function ResultadoGrade({
                   {g.nome} <span className="font-normal text-ink-2">— {pessoas(g.pessoas)}{g.pendentes ? `, +${g.pendentes} pendente${g.pendentes === 1 ? '' : 's'}` : ''}</span>
                 </p>
                 <p className="mt-2 text-[0.95rem] tabular-nums">
-                  {g.linhas.map((x) => `${x.numero}: ${x.pares}`).join(' · ') || 'Só pendentes'}
+                  {g.linhas.map((x) => `${x.numero}: ${mil(x.pares)}`).join(' · ') || 'Só pendentes'}
                 </p>
               </li>
             ))}
