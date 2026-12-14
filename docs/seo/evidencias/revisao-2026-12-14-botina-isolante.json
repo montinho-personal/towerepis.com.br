@@ -1,0 +1,74 @@
+{
+ "data": "2026-12-14",
+ "botina-isolante-para-eletricista": {
+  "busca": "botina para eletricista",
+  "autocompletar_de": "botina para eletricista",
+  "autocompletar": [
+   "botina para eletricista nr10",
+   "botina para eletricista nr10 com ca",
+   "botina para eletricista marluvas",
+   "botina para eletricista com ca",
+   "botina para eletricista bracol",
+   "botina para eletricista com biqueira de composite",
+   "botina para eletricista alta tensão",
+   "botina para eletricista impermeável",
+   "botina para eletricista nr10 marluvas",
+   "botina para eletricista estival",
+   "botina para eletricista 1000v",
+   "botina para eletricista com cadarço",
+   "botina para eletricista confortável",
+   "botina para eletricista nr10 com ca marluvas",
+   "botina para eletricista caterpillar"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Qual o tipo de botina para eletricista?",
+   "Qual a botina para eletricista NR-10?",
+   "O calçado CA 47843 serve para eletricistas?",
+   "Quais EPIs o eletricista deve usar?"
+  ],
+  "outras_pesquisas": [
+   "Bota eletricista 1000v",
+   "Botina para Eletricista Marluvas",
+   "Botina para eletricista CA",
+   "Bota para Eletricista NR10 CA"
+  ],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Loja Estival",
+    "titulo": "Bota de Segurança para Eletricista com CA | Estival Calçados"
+   },
+   {
+    "pos": 2,
+    "fonte": "Super EPI",
+    "titulo": "Bota para Eletricista com CA: Botina e Sapato"
+   },
+   {
+    "pos": 3,
+    "fonte": "Loja Conforto",
+    "titulo": "Calçados de Segurança Para Eletricistas"
+   },
+   {
+    "pos": 4,
+    "fonte": "Safetline",
+    "titulo": "Botina para eletricista NR10: guia do calçado isolante"
+   },
+   {
+    "pos": 5,
+    "fonte": "Mercado Livre",
+    "titulo": "Bota Para Eletricista"
+   },
+   {
+    "pos": 6,
+    "fonte": "Leroy Merlin",
+    "titulo": "Botas de Segurança Eletricista - Vários modelos"
+   },
+   {
+    "pos": 7,
+    "fonte": "COPE EPIS",
+    "titulo": "Bota Para Eletricista Nr10"
+   }
+  ]
+ }
+}

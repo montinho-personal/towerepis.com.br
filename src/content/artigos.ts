@@ -9970,8 +9970,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'O que a NBR 16603 exige do calçado isolante, o limite de 500 V em ambiente seco, o calçado que a nova NR-10 pede para arco elétrico e o que conferir no CA.',
     publicado: '2026-10-23',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-14',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Calçados',
     blocos: [
       {
@@ -10130,6 +10130,11 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'Qual calçado a nova NR-10 pede para arco elétrico?',
         resposta:
           'O Anexo IV da nova NR-10, em vigor a partir de 1º de junho de 2027, lista calçado de couro em todas as categorias de EPI contra arco, conforme necessário na categoria 1. Ele deve ser de couro ou equivalente, resistente ao calor e sem componentes metálicos expostos.',
+      },
+      {
+        pergunta: 'Existe botina isolante para 1.000 V ou alta tensão?',
+        resposta:
+          'A botina de couro isolante, da classe I, é ensaiada pela NBR 16603 para baixa tensão até 500 V em ambiente seco. Qualquer tensão acima disso só vale se estiver declarada no Certificado de Aprovação do modelo, e o calçado nunca é a única barreira: a proteção para tensões maiores vem das medidas e equipamentos definidos na análise de risco. O número que vale é o do CA, não o do anúncio.',
       },
       {
         pergunta: 'Qual a diferença entre calçado isolante classe I e classe II?',
