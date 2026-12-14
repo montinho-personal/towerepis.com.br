@@ -291,6 +291,8 @@ export function TamanhoBotina() {
       </ol>
       <p className="sr-only" aria-live="polite">
         Etapa {indice + 1} de 3: {ETAPAS[indice].rotulo}
+        {/* O número não era anunciado: só "Etapa 3 de 3: Resultado" (QA de 14/12). */}
+        {etapa === 'resultado' && estado ? `. Numeração estimada: ${textoEstimativa(estimar(estado.cm))}.` : ''}
       </p>
 
       {calcado && etapa !== 'resultado' && (
@@ -532,7 +534,9 @@ function Campo({
             // No celular o teclado sobe por cima da metade de baixo da tela.
             // Centralizar o campo deixa o botão de calcular à vista.
             const el = e.currentTarget
-            if (window.innerWidth < 768) setTimeout(() => el.scrollIntoView({ block: 'center', behavior: suave() }), 250)
+            // Celular deitado passa de 768 px de largura e ficava de fora: o
+            // campo com o erro saía 13 px abaixo da tela (QA de 14/12).
+            if (window.innerWidth < 768 || window.innerHeight < 500) setTimeout(() => el.scrollIntoView({ block: 'center', behavior: suave() }), 250)
           }}
           aria-invalid={erro ? true : undefined}
           aria-describedby={erro ? `${msg} ${dica}` : dica}
@@ -622,7 +626,7 @@ function Resultado({
   return (
     <section aria-labelledby="etapa" data-resultado={e.tipo}>
       <div className="border border-ink bg-paper">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule px-6 py-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule px-[min(1.5rem,5vw)] py-4">
           <h2 id="etapa" ref={titulo} tabIndex={-1} className="eyebrow scroll-mt-28 outline-none">
             Numeração estimada
           </h2>
@@ -630,7 +634,7 @@ function Resultado({
             Estimativa geral
           </span>
         </div>
-        <div className="px-6 py-8 text-center sm:py-10">
+        <div className="px-[min(1.5rem,5vw)] py-8 text-center sm:py-10">
           <p
             className={`font-display font-bold leading-none tracking-tight text-ink [overflow-wrap:normal] ${
               e.tipo === 'unico'
@@ -646,7 +650,7 @@ function Resultado({
             {dif && dif.lado !== 'iguais' && <span className="font-normal text-ink-2"> — o {dif.lado}, que é o maior</span>}
           </p>
         </div>
-        <div className="border-t border-rule bg-paper-2 px-6 py-5 text-[0.98rem] leading-relaxed">
+        <div className="border-t border-rule bg-paper-2 px-[min(1.5rem,5vw)] py-5 text-[0.98rem] leading-relaxed">
           {e.tipo === 'unico' ? (
             <p>
               Pela referência usada nesta ferramenta, {cm} cm corresponde aproximadamente ao{' '}
@@ -688,7 +692,7 @@ function Resultado({
 
       {/* Refinar: largura. Orienta, não muda o número — não há dado de largura
           dos modelos para mudar com honestidade. */}
-      <details className="mt-6 border border-rule p-5" open={Boolean(estado.largura)}>
+      <details className="mt-6 border border-rule p-[min(1.25rem,4vw)]" open={Boolean(estado.largura)}>
         <summary className="flex min-h-11 cursor-pointer items-center font-display font-bold">
           Quero melhorar a estimativa
         </summary>
@@ -705,7 +709,7 @@ function Resultado({
             ).map(([v, r]) => (
               <label
                 key={v}
-                className={`relative flex min-h-11 cursor-pointer items-center border px-4 font-display text-sm font-semibold ${
+                className={`relative flex min-h-11 cursor-pointer items-center border px-[min(1rem,3vw)] font-display text-sm font-semibold ${
                   estado.largura === v ? 'border-ink bg-ink text-paper' : 'border-rule-strong bg-paper hover:border-ink'
                 }`}
               >
@@ -763,7 +767,7 @@ function Resultado({
       </div>
 
       {/* Tamanho não é escolha de EPI */}
-      <div className="mt-10 border border-ink p-6">
+      <div className="mt-10 border border-ink p-[min(1.5rem,5vw)]">
         <p className="eyebrow">Agora falta escolher o modelo certo</p>
         <p className="mt-3 text-[0.98rem] leading-relaxed">
           Esta calculadora trata só do tamanho. Tipo de proteção, biqueira, solado e CA dependem do
@@ -792,7 +796,7 @@ function Resultado({
       </div>
 
       {/* CTA principal */}
-      <div className="mt-10 band-ink p-6 sm:p-8">
+      <div className="mt-10 band-ink p-[min(1.5rem,5vw)] sm:p-[min(2rem,5vw)]">
         <h3 className="text-xl sm:text-2xl">{b2b ? 'Vai comprar para vários funcionários?' : 'Quer confirmar antes de comprar?'}</h3>
         <p className="mt-3 max-w-xl text-paper/80">
           {b2b
