@@ -251,9 +251,9 @@ repetição.
   respostas, "pesa contra cano alto" com pé dentro de líquido e "o resto do
   perfil já dá para montar" no caso insuficiente (as cinco falhavam no código
   anterior, de 3.960 a 261.360 combinações cada).
-  Desde 15/12/2026, mais quatro: insuficiente com pé dentro de líquido, frase
-  da leveza da biqueira citando resposta não dada, "turno molhado" com piso
-  seco (as três falhavam no código anterior) e a frase da leveza em geral.
+  Desde 15/12/2026, mais três: insuficiente com pé dentro de líquido, frase
+  da leveza da biqueira citando resposta não dada e "turno molhado" com piso
+  seco (as três falhavam no código anterior).
 - `qa-orcamento-logica.mjs` — não abre navegador: transpila
   `src/lib/whatsapp.ts` e confere a leitura das quantidades, a grade com
   valores inválidos e 5.000 orçamentos sorteados (semente 20261127) contra a

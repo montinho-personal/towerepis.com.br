@@ -690,8 +690,8 @@ especialistas.
 - Contas conferidas: qual calçado, 13.688 casos e 855.281 comparações por link
   mais 60 percursos clicados, 0 erro de decisão; orçamento, 412 orçamentos e
   16.296 comparações, 0 erro de conta.
-- Testes ajustados: `qa-qual-calcado-logica` com quatro regras novas (as
-  quatro falhavam no código anterior, de 1.320 a 300.510 combinações);
+- Testes ajustados: `qa-qual-calcado-logica` com três regras novas (as
+  três falhavam no código anterior, de 1.320 a 300.510 combinações);
   `qa-orcamento-logica` com milhar na grade, zeros à esquerda e caractere
   invisível.
 - Pendente: formato "Botina — piso irregular" quando o gatilho foi só material
