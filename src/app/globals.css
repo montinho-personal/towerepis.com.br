@@ -132,6 +132,13 @@
 
   p { text-wrap: pretty; }
 
+  /* Em tela estreita (ou texto ampliado: a media query é em rem), título com
+     palavra maior que a linha partia sem hífen — "orçame|nto" a 320 px com
+     texto a 200% (QA de 15/12). Só ali: no computador o título não hifeniza. */
+  @media (max-width: 30rem) {
+    h1, h2, h3 { hyphens: auto; }
+  }
+
   /* Foco visível de verdade — requisito de acessibilidade, não detalhe. */
   :focus-visible,
   label:has(> input.sr-only:focus-visible) {
@@ -486,7 +493,7 @@
   .faq-item > summary::-webkit-details-marker { display: none; }
   /* Texto a 200% em 320px: palavra longa da pergunta empurrava o sinal para
      fora da tela (QA de 06/12). */
-  .faq-item > summary > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .faq-item > summary > span:first-child { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
   .faq-item > summary:hover { color: var(--color-tower-red); }
 
   /* O marcador: um "+" que vira "−" ao abrir. Só transform, que é

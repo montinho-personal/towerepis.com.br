@@ -62,8 +62,8 @@ export default function Cotacao() {
             </div>
           </div>
 
-          <aside className="space-y-6 [overflow-wrap:anywhere] lg:sticky lg:top-24 lg:self-start">
-            <div className="border border-ink bg-paper-2 p-6">
+          <aside className="space-y-6 hyphens-auto [overflow-wrap:anywhere] lg:sticky lg:top-24 lg:self-start">
+            <div className="border border-ink bg-paper-2 p-[min(1.5rem,5vw)]">
               <p className="eyebrow">Por que a grade de numeração</p>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-2">
                 É o dado que mais falta num pedido de calçado para equipe. Com ele
@@ -72,7 +72,7 @@ export default function Cotacao() {
               </p>
             </div>
 
-            <div className="border border-rule p-6">
+            <div className="border border-rule p-[min(1.5rem,5vw)]">
               <p className="eyebrow">Não guardamos nada</p>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-2">
                 A mensagem é montada no seu navegador. Nada é enviado para servidor nosso
@@ -80,7 +80,7 @@ export default function Cotacao() {
               </p>
             </div>
 
-            <div className="border border-rule p-6">
+            <div className="border border-rule p-[min(1.5rem,5vw)]">
               <p className="eyebrow">Em dúvida sobre o que pedir?</p>
               <ul className="mt-4 space-y-3 text-[0.95rem]">
                 <li>

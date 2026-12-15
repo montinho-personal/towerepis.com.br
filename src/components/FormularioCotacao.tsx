@@ -303,11 +303,7 @@ export function FormularioCotacao() {
                             Use números inteiros de 1 a 99.999. Fora da conta: {NUMERACOES_ITEM_INVALIDAS(item).join(', ')}.
                           </p>
                         )}
-                        <p aria-live="polite" className="mt-3 text-sm font-semibold">
-                          {totalPares > 0
-                            ? `${totalPares.toLocaleString('pt-BR')} ${totalPares === 1 ? 'par' : 'pares'} no total`
-                            : 'Nenhum par informado ainda'}
-                        </p>
+                        <TotalPares total={totalPares} />
                       </fieldset>
                     ) : (
                       <div>
@@ -552,5 +548,30 @@ export function FormularioCotacao() {
         )}
       </div>
     </div>
+  )
+}
+
+/**
+ * Total de pares do item. O texto muda na hora; o anúncio para leitor de tela
+ * espera 1 s de pausa — digitar "120" gerava três anúncios (QA de 15/12),
+ * como a grade da equipe corrigiu na rodada 16.
+ */
+function TotalPares({ total }: { total: number }) {
+  const texto = total > 0 ? `${total.toLocaleString('pt-BR')} ${total === 1 ? 'par' : 'pares'} no total` : 'Nenhum par informado ainda'
+  const [anuncio, setAnuncio] = useState('')
+  const primeiro = useRef(true)
+  useEffect(() => {
+    if (primeiro.current) {
+      primeiro.current = false
+      return
+    }
+    const t = window.setTimeout(() => setAnuncio(texto), 1000)
+    return () => window.clearTimeout(t)
+  }, [texto])
+  return (
+    <>
+      <p className="mt-3 text-sm font-semibold">{texto}</p>
+      <p role="status" className="sr-only">{anuncio}</p>
+    </>
   )
 }
