@@ -352,7 +352,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'atividade' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-4 text-2xl focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-4 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
               Onde você trabalha?
             </h2>
             <p className="mt-2 text-sm text-ink-3">Não precisa saber termos técnicos. Nas perguntas de impacto, perfuração, eletricidade e produto químico dá para responder “não sei”.</p>
@@ -405,7 +405,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
           </div>
           {r.atividade === 'outro' && (
             <form
-              className="mt-6 border border-rule bg-paper-2 p-5"
+              className="mt-6 border border-rule bg-paper-2 p-[min(1.25rem,4vw)]"
               onSubmit={(e) => {
                 e.preventDefault()
                 // Espaço invisível colado saía como "Outra atividade ()" (QA de 12/12).
@@ -437,7 +437,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'para' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-4 text-2xl focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-4 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
               O calçado é para você ou para uma equipe?
             </h2>
           </legend>
@@ -448,7 +448,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'equipe' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-4 text-2xl focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-4 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
               Quantas pessoas, mais ou menos?
             </h2>
           </legend>
@@ -465,8 +465,8 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'impacto' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
-              <span className="mt-1 shrink-0 text-tower-red"><IconeImpacto /></span>
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+              <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeImpacto /></span>
               <span>Existe risco de algo pesado cair ou prensar o seu pé?</span>
             </h2>
             <p className="mt-2 text-sm text-ink-3">Carga, palete, ferramenta pesada, peça, material de obra. É a pergunta que mais decide.</p>
@@ -478,8 +478,8 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'perfuracao' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
-              <span className="mt-1 shrink-0 text-tower-red"><IconePerfuracao /></span>
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+              <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconePerfuracao /></span>
               <span>Há material pontiagudo no chão?</span>
             </h2>
             <p className="mt-2 text-sm text-ink-3">Prego, cavaco, ferragem, arame.</p>
@@ -491,8 +491,8 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'piso' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
-              <span className="mt-1 shrink-0 text-tower-red"><IconeAgua /></span>
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+              <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeAgua /></span>
               <span>Como é o piso onde você passa a maior parte do dia?</span>
             </h2>
           </legend>
@@ -513,8 +513,8 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'oleo' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
-              <span className="mt-1 shrink-0 text-tower-red"><IconeOleo /></span>
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+              <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeOleo /></span>
               <span>Tem óleo, graxa ou gordura no piso?</span>
             </h2>
           </legend>
@@ -534,8 +534,8 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'eletricidade' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
-              <span className="mt-1 shrink-0 text-tower-red"><IconeEletricidade /></span>
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+              <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeEletricidade /></span>
               <span>Você trabalha próximo a eletricidade?</span>
             </h2>
             <p className="mt-2 text-sm text-ink-3">Painel, instalação, rede. Não vale a tomada do escritório.</p>
@@ -547,8 +547,8 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'quimico' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
-              <span className="mt-1 shrink-0 text-tower-red"><IconeQuimico /></span>
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+              <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeQuimico /></span>
               <span>Tem contato com produto químico?</span>
             </h2>
           </legend>
@@ -570,8 +570,8 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'jornada' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
-              <span className="mt-1 shrink-0 text-tower-red"><IconeCaminhada /></span>
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+              <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeCaminhada /></span>
               <span>Como é o seu dia em pé?</span>
             </h2>
           </legend>
@@ -592,8 +592,8 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'calor' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
-              <span className="mt-1 shrink-0 text-tower-red"><IconeCalor /></span>
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+              <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeCalor /></span>
               <span>O ambiente é muito quente?</span>
             </h2>
           </legend>
@@ -668,8 +668,8 @@ const Incomodos = forwardRef<HTMLHeadingElement, { selecionados: Incomodo[]; onC
     return (
       <fieldset>
         <legend className="w-full">
-          <h2 id="pergunta" ref={ref} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-2xl focus:outline-none sm:text-3xl">
-            <span className="mt-1 shrink-0 text-tower-red"><IconeConforto /></span>
+          <h2 id="pergunta" ref={ref} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+            <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeConforto /></span>
             <span>O que mais incomoda em calçado de trabalho?</span>
           </h2>
           <p className="mt-2 text-sm text-ink-3">Pode escolher mais de um. Última pergunta.</p>
@@ -764,12 +764,12 @@ function Resultado({
     }
   }
 
-  const cartao = 'border border-rule bg-paper p-5'
+  const cartao = 'border border-rule bg-paper p-[min(1.25rem,4vw)]'
 
   return (
     <div className="max-w-3xl hyphens-auto [overflow-wrap:anywhere]" data-ferramenta={FERRAMENTA} data-resultado={res.familia.chave}>
       <p className="eyebrow eyebrow-red">Seu perfil de calçado</p>
-      <h2 ref={foco} tabIndex={-1} className="mt-3 scroll-mt-28 text-2xl focus:outline-none sm:text-3xl lg:text-4xl">
+      <h2 ref={foco} tabIndex={-1} className="mt-3 scroll-mt-4 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl lg:text-4xl [@media(min-height:40rem)]:scroll-mt-28">
         {res.insuficiente ? 'Seu cenário precisa de uma avaliação mais específica' : res.familia.nome}
       </h2>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-2">
