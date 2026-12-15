@@ -440,6 +440,9 @@ export function FormularioCotacao() {
           </label>
           <textarea
             id="obs"
+            // Como os seletores (rodada 14): o Voltar devolvia o texto ao campo
+            // com o estado vazio, e ele sumia no primeiro toque (QA de 15/12).
+            autoComplete="off"
             rows={3}
             value={observacao}
             onChange={(e) => setObservacao(e.target.value)}

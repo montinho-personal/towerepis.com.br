@@ -192,7 +192,7 @@ export function mensagemCotacao(dados: {
     if (grade.length) {
       const total = grade.reduce((s, [, q]) => s + q, 0)
       linhas.push(
-        `   Numeração: ${grade.map(([n, q]) => `${n}x${q}`).join(', ')} (${total.toLocaleString('pt-BR')} ${total === 1 ? 'par' : 'pares'})`,
+        `   Numeração: ${grade.map(([n, q]) => `${n}x${q.toLocaleString('pt-BR')}`).join(', ')} (${total.toLocaleString('pt-BR')} ${total === 1 ? 'par' : 'pares'})`,
       )
     } else {
       const q = quantidadeValida(item.quantidade)

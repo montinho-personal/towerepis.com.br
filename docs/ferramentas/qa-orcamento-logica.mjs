@@ -43,6 +43,9 @@ const item = (x) => ({ id: 'i', categoria: 'Calçado de segurança', descricao: 
   if (/Quantidade/.test(q)) f(`quantidade inválida foi para a mensagem: ${q}`)
   const um = w.mensagemCotacao({ ...base, itens: [item({ numeracao: { 40: '1' } })] })
   if (!um.includes('(1 par)')) f(`singular: ${um}`)
+  // QA de 15/12/2026: milhar também em cada número da grade.
+  const mil = w.mensagemCotacao({ ...base, itens: [item({ numeracao: { 40: '1200', 41: '3' } })] })
+  if (!mil.includes('Numeração: 40x1.200, 41x3 (1.203 pares)')) f(`milhar na grade: ${mil}`)
   // Auditoria de 12/12/2026: "1 unidades", "1 pares", "1 peças".
   for (const [cat, u1, u2] of [['Luvas', 'par', 'pares'], ['Vestimenta', 'peça', 'peças'], ['Capacete', 'unidade', 'unidades']]) {
     const m1 = w.mensagemCotacao({ ...base, itens: [item({ categoria: cat, quantidade: '1' })] }) + '\n'
