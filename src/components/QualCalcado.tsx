@@ -310,7 +310,11 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
     // dividem a mesma trava, contada a partir de qualquer troca de tela.
     const agora = Date.now()
     if (agora - ultimaResposta.current < 500) return
-    ultimaResposta.current = agora
+    // O Voltar muda de altura de uma tela para outra: um segundo toque sem
+    // pressa (520–900 ms) caía na opção que ficou no lugar dele e trocava a
+    // resposta, "molhado" virava "pé dentro de líquido" (QA de 15/12). Depois
+    // de voltar, a trava vale 1,2 s.
+    ultimaResposta.current = agora + 700
     if (passo > 0) setPasso((p) => p - 1)
   }
 
@@ -408,8 +412,10 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
               className="mt-6 border border-rule bg-paper-2 p-[min(1.25rem,4vw)]"
               onSubmit={(e) => {
                 e.preventDefault()
-                // Espaço invisível colado saía como "Outra atividade ()" (QA de 12/12).
-                const limpo = outroTexto.replace(/[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '').trim()
+                // Espaço invisível colado saía como "Outra atividade ()" (QA de 12/12);
+                // U+3164, U+2800, U+034F, U+180E e o separador de linha U+2028
+                // ainda passavam (QA de 15/12).
+                const limpo = outroTexto.replace(/[\u2028\u2029]/g, ' ').replace(/[\u00AD\u034F\u115F\u1160\u17B4\u17B5\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2069\u2800\u3164\uFEFF\uFFA0]/g, '').trim()
                 responder('atividade', 'outro', { atividadeOutro: limpo || undefined })
               }}
             >
