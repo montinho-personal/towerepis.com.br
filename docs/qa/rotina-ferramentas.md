@@ -15,8 +15,8 @@ cada três dias.
 |---|---|---|---|---|---|
 | 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-14 (c0fb553) |
 | 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-14 (c0fb553) |
-| 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-12 (35e9e4a) |
-| 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-12 (35e9e4a) |
+| 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-15 (c1188af) |
+| 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-15 (c1188af) |
 | 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-13 (7d9cb29) |
 | 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-13 (7d9cb29) |
 
@@ -660,3 +660,44 @@ especialistas; segunda volta da fila.
   de 100.000 recusados sem aviso; desempate dos restos só no código; linha
   curta da lista colada perde o setor sem aviso (regra de privacidade da
   rodada 13).
+
+**15/12/2026 — rodada 17: qual calçado usar e formulário de orçamento.** Seis
+especialistas.
+
+- Qual calçado: tocar "Voltar" de novo sem pressa (520–900 ms) caía na opção
+  que ficou no lugar do botão e respondia a pergunta anterior — "molhado o
+  tempo todo" virava "pé dentro de líquido" e o resultado trocava de
+  ocupacional para bota (4 de 9 telas no Pixel 7). Depois de voltar, a trava
+  vale 1,2 s; o segundo toque é ignorado nos 3 aparelhos. Resultado: com "Outro"
+  e riscos em "não sei", pé dentro de líquido dava "avaliação mais específica"
+  e mandava bota para a calculadora (agora é bota); a frase "Entre calor,
+  jornada longa e peso…" citava resposta não dada em 2.558 de 2.806 casos
+  (agora só o que foi respondido); "rodízio de dois pares onde o turno é
+  molhado" com piso seco. U+3164, U+2800, U+034F, U+180E e U+2028 passavam
+  pelo "Outro". Com texto a 200%: título do resultado com 139 px abaixo da
+  tela a 320 px (a folga do cabeçalho só vale com ele preso), títulos das
+  perguntas maiores que a tela (fonte com teto, ícone some em tela estreita),
+  "Outro" e cartões espremidos.
+- Orçamento: "Mais alguma coisa?" voltava preenchido pelo Voltar do navegador
+  e sumia no primeiro toque (42 de 42) — o `autoComplete="off"` da rodada 14
+  não tinha entrado no campo de texto. "40x1200" na grade agora "40x1.200";
+  "000001" recusado apesar de "de 1 a 99.999"; nome só com caractere invisível
+  criava "QUEM ESTÁ PEDINDO" com linha em branco. O total de pares era
+  anunciado a cada tecla (agora 1 s depois da pausa). Com texto a 200%, o
+  título "orçame|nto", a lateral e o FAQ partiam palavra sem hífen — títulos
+  hifenizam só em tela estreita (regra global, em rem), lateral com recuo
+  limitado.
+- Contas conferidas: qual calçado, 13.688 casos e 855.281 comparações por link
+  mais 60 percursos clicados, 0 erro de decisão; orçamento, 412 orçamentos e
+  16.296 comparações, 0 erro de conta.
+- Testes ajustados: `qa-qual-calcado-logica` com quatro regras novas (as
+  quatro falhavam no código anterior, de 1.320 a 300.510 combinações);
+  `qa-orcamento-logica` com milhar na grade, zeros à esquerda e caractere
+  invisível.
+- Pendente: formato "Botina — piso irregular" quando o gatilho foi só material
+  perfurante, e "Sapato — piso regular e interno" em área elétrica e oficina;
+  "Aço ou composite" para quem caminha o dia todo sem calor nem peso;
+  insuficiente com químico respondido; "300+" sem codificação no link;
+  recarregar no meio do teste volta à pergunta 1; foco pelo Tab no orçamento
+  10–27 px fora da tela com rolagem suave (AAA); remover outro item menos de
+  700 ms depois é ignorado; limite de 1.400 mede texto e não link.
