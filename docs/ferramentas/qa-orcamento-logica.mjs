@@ -43,6 +43,12 @@ const item = (x) => ({ id: 'i', categoria: 'Calçado de segurança', descricao: 
   if (/Quantidade/.test(q)) f(`quantidade inválida foi para a mensagem: ${q}`)
   const um = w.mensagemCotacao({ ...base, itens: [item({ numeracao: { 40: '1' } })] })
   if (!um.includes('(1 par)')) f(`singular: ${um}`)
+  // Auditoria de 15/12/2026: zeros à esquerda e nome só com caractere invisível.
+  for (const [t, esp] of [['000001', 1], ['0099999', 99999], ['000000', null], ['0100000', null], ['\u200b7\u200b', 7]]) {
+    if (w.quantidadeValida(t) !== esp) f(`quantidadeValida(${JSON.stringify(t)}) = ${w.quantidadeValida(t)}, esperado ${esp}`)
+  }
+  const inv = w.mensagemCotacao({ ...base, nome: '\u200b', observacao: ' \u200b ', itens: [item({ categoria: 'Luvas', quantidade: '2' })] })
+  if (/QUEM ESTÁ PEDINDO|OBSERVAÇÃO/.test(inv)) f(`seção vazia com caractere invisível: ${inv}`)
   // QA de 15/12/2026: milhar também em cada número da grade.
   const mil = w.mensagemCotacao({ ...base, itens: [item({ numeracao: { 40: '1200', 41: '3' } })] })
   if (!mil.includes('Numeração: 40x1.200, 41x3 (1.203 pares)')) f(`milhar na grade: ${mil}`)

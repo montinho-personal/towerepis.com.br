@@ -152,9 +152,20 @@ export type ItemCotacao = {
  * no total. Antes, a tela somava negativos e a mensagem não (QA 27/11/2026).
  */
 export const QUANTIDADE_MAX = 99999
+
+/**
+ * Apara espaço e caractere invisível só nas pontas: um nome feito só de
+ * U+200B criava a seção "QUEM ESTÁ PEDINDO" com uma linha em branco
+ * (auditoria de 15/12). No meio do texto nada sai, para não partir emoji.
+ */
+const INVISIVEL_NA_PONTA = /^[\s\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]+|[\s\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]+$/g
+export const aparar = (s: string) => s.replace(INVISIVEL_NA_PONTA, '')
+
 export function quantidadeValida(texto: string | undefined): number | null {
-  const t = (texto ?? '').trim()
-  if (!/^\d{1,5}$/.test(t)) return null
+  const t = aparar(texto ?? '')
+  // Zeros à esquerda não contam no limite de 5 dígitos: "000001" é 1, e a
+  // tela diz "de 1 a 99.999" (auditoria de 15/12).
+  if (!/^0*\d{1,5}$/.test(t)) return null
   const n = Number(t)
   return n >= 1 && n <= QUANTIDADE_MAX ? n : null
 }
@@ -182,7 +193,7 @@ export function mensagemCotacao(dados: {
 
   dados.itens.forEach((item, i) => {
     linhas.push(`${i + 1}) ${item.categoria}`)
-    if (item.descricao.trim()) linhas.push(`   ${item.descricao.trim()}`)
+    if (aparar(item.descricao)) linhas.push(`   ${aparar(item.descricao)}`)
 
     const grade = Object.entries(item.numeracao)
       .map(([n, q]) => [n, quantidadeValida(q)] as const)
@@ -207,17 +218,17 @@ export function mensagemCotacao(dados: {
   })
 
   // O título só entra com conteúdo embaixo (saía sozinho sem cidade e prazo).
-  if (dados.cidade.trim() || dados.prazo) linhas.push('', 'ENTREGA')
-  if (dados.cidade.trim()) linhas.push(`Cidade: ${dados.cidade.trim()}`)
+  if (aparar(dados.cidade) || dados.prazo) linhas.push('', 'ENTREGA')
+  if (aparar(dados.cidade)) linhas.push(`Cidade: ${aparar(dados.cidade)}`)
   if (dados.prazo) linhas.push(`Prazo: ${dados.prazo}`)
 
-  if (dados.nome.trim() || dados.empresa.trim()) {
+  if (aparar(dados.nome) || aparar(dados.empresa)) {
     linhas.push('', 'QUEM ESTÁ PEDINDO')
-    linhas.push([dados.nome.trim(), dados.empresa.trim()].filter(Boolean).join(' — '))
+    linhas.push([aparar(dados.nome), aparar(dados.empresa)].filter(Boolean).join(' — '))
   }
 
-  if (dados.observacao.trim()) {
-    linhas.push('', 'OBSERVAÇÃO', dados.observacao.trim())
+  if (aparar(dados.observacao)) {
+    linhas.push('', 'OBSERVAÇÃO', aparar(dados.observacao))
   }
 
   return linhas.join('\n')
