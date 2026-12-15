@@ -65,6 +65,11 @@ for (const calor of ['sim', 'nao']) for (const incomodos of INCS) {
   if (s.formato.nome === 'Sapato fechado' && !/caminha|intenso/.test(jornada) && /jornada longa/.test(s.formato.frase)) v('formato cita jornada longa sem ela', ex)
   if (s.insuficiente && s.porque.some(p => /resto do perfil/.test(p))) v('insuficiente promete o resto do perfil', ex)
   if (piso === 'submerso' && s.porque.some(p => /pesa contra cano alto/.test(p))) v('cano alto com "pesa contra cano alto"', ex)
+  // Auditoria de 15/12/2026.
+  const leveza = s.porque.find(p => /leveza da biqueira/.test(p))
+  if (leveza && ((/calor/.test(leveza) && calor !== 'sim') || (/em pé/.test(leveza) && jornada !== 'pe-intenso') || (/peso/.test(leveza) && !incomodos.includes('peso')))) v('leveza da biqueira cita resposta não dada', ex)
+  if (piso === 'seco' && !incomodos.includes('molhar') && /turno é molhado/.test(s.conforto.frase)) v('conforto fala em turno molhado com piso seco', ex)
+  if (s.insuficiente && piso === 'submerso') v('insuficiente com pé dentro de líquido (a categoria já é bota)', ex)
   for (const a of ['porque', 'alertas', 'confirmar']) if (new Set(s[a]).size !== s[a].length) v(`frase duplicada em ${a}`, ex)
   const m = q.mensagemWhatsApp({ ...r, para: 'equipe', equipe: '300+', atividadeOutro: 'x'.repeat(80) }, s)
   maior = Math.max(maior, m.length); if (m.length > 1400) v('mensagem acima de 1400', ex)

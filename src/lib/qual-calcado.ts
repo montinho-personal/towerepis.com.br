@@ -226,8 +226,15 @@ export function calcular(r: Respostas): Resultado {
   const temOleo = r.oleo !== 'nao'
   const emPe = r.jornada !== 'sentado'
   /* ---- insuficiente: respostas que não sustentam orientação */
+  // Pé dentro de líquido já decide a categoria (bota impermeável): a tela dizia
+  // "qualquer orientação seria chute" e mandava bota para a calculadora
+  // (auditoria de 15/12).
   const insuficiente =
-    r.atividade === 'outro' && r.impacto === 'nao-sei' && r.perfuracao === 'nao-sei' && r.eletricidade === 'nao-sei'
+    r.atividade === 'outro' &&
+    r.impacto === 'nao-sei' &&
+    r.perfuracao === 'nao-sei' &&
+    r.eletricidade === 'nao-sei' &&
+    r.piso !== 'submerso'
   const jornadaPesada = r.jornada === 'pe-caminha' || r.jornada === 'pe-intenso'
   const quimico = r.quimico !== 'nao'
 
@@ -359,7 +366,15 @@ export function calcular(r: Respostas): Resultado {
         nome: 'Composite, a avaliar',
         frase: 'Protege igual ao aço quando atende ao requisito, e pesa menos. Em calor ou em muita caminhada, o peso decide.',
       }
-      porque.push('Entre calor, jornada longa e peso como incômodo, a leveza da biqueira passa a valer.')
+      // Só o que a pessoa respondeu: a frase fixa citava calor, jornada e peso
+      // juntos em 2.558 de 2.806 casos (auditoria de 15/12).
+      const motivos = [
+        r.calor === 'sim' && 'o calor',
+        r.jornada === 'pe-intenso' && 'o turno inteiro em pé',
+        inc.has('peso') && 'o peso entre os incômodos',
+      ].filter(Boolean) as string[]
+      const lista = motivos.length > 1 ? `${motivos.slice(0, -1).join(', ')} e ${motivos[motivos.length - 1]}` : motivos[0]
+      porque.push(`Com ${lista}, a leveza da biqueira passa a valer.`)
     } else {
       biqueira = {
         nome: 'Aço ou composite',
@@ -471,7 +486,13 @@ export function calcular(r: Respostas): Resultado {
   else if (emPe) confortoPartes.push('amortecimento com estabilidade')
   if (inc.has('peso')) confortoPartes.push('peso do par como critério de escolha')
   if (inc.has('biqueira') || inc.has('dor') || inc.has('duro')) confortoPartes.push('numeração e largura da forma provadas no fim do expediente')
-  if (inc.has('cansaco')) confortoPartes.push('rodízio de dois pares onde o turno é molhado')
+  // "onde o turno é molhado" saía com piso seco (auditoria de 15/12).
+  if (inc.has('cansaco'))
+    confortoPartes.push(
+      r.piso !== 'seco' || inc.has('molhar')
+        ? 'rodízio de dois pares onde o turno é molhado'
+        : 'rodízio de dois pares, para um descansar enquanto o outro trabalha',
+    )
   // O conforto pedia "cano baixo" até quando o formato era bota de cano alto
   // ou botina (auditoria de 12/12): o pedido acompanha o formato.
   if (inc.has('calor'))
