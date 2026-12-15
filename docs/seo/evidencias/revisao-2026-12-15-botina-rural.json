@@ -1,0 +1,66 @@
+{
+ "data": "2026-12-15",
+ "botina-para-trabalho-rural-o-que-a-nr-31-pede": {
+  "busca": "botina para trabalho rural",
+  "autocompletar_de": "botina para trabalho rural",
+  "autocompletar": [
+   "botina feminina para trabalho rural",
+   "botina trabalho rural masculina"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Qual a melhor botina para trabalho no campo?",
+   "Qual a melhor bota para usar na roça?",
+   "Quais são as botinas mais resistentes para trabalho?",
+   "Qual a melhor botina masculina para trabalho?"
+  ],
+  "outras_pesquisas": [
+   "Botina trabalho rural feminina",
+   "Botina Rural Masculina",
+   "Bota para trabalho rural cano longo",
+   "Botina agro Masculina"
+  ],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Mercado Livre",
+    "titulo": "Botina Trabalho Rural"
+   },
+   {
+    "pos": 2,
+    "fonte": "TikTok · anacarolinalanavet",
+    "titulo": "Bota para trabalhar na fazenda: conforto e resistência"
+   },
+   {
+    "pos": 3,
+    "fonte": "7mboots.com.br",
+    "titulo": "Melhor Bota para Trabalhar na Roça: Durabilidade e Conforto - 7M Boots"
+   },
+   {
+    "pos": 4,
+    "fonte": "Botas Ecosafety",
+    "titulo": "Botina Agro Segurança Masculina Em Couro Nobuck Com C.A | PS-119"
+   },
+   {
+    "pos": 5,
+    "fonte": "Netshoes",
+    "titulo": "Botas Para Trabalho Rural em promoção na Netshoes!"
+   },
+   {
+    "pos": 6,
+    "fonte": "use veterano",
+    "titulo": "Botinas para trabalho"
+   },
+   {
+    "pos": 7,
+    "fonte": "Botineiros",
+    "titulo": "Qual a melhor bota para trabalhar no campo?"
+   },
+   {
+    "pos": 8,
+    "fonte": "Agrocampo Giordani",
+    "titulo": "Calçados e Botas para Fazenda | Baspan, Calfor, New Holland"
+   }
+  ]
+ }
+}
