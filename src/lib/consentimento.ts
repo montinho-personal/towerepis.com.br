@@ -99,6 +99,9 @@ export function gravarConsentimento(estado: Estado) {
     } catch {
       /* armazenamento bloqueado: não há registro a apagar */
     }
+    // Sem registro, o evento `storage` não dispara e a outra aba seguia
+    // medindo depois da recusa (QA de 16/12). O canal avisa as outras abas.
+    avisarOutrasAbas(estado)
     // Sem conseguir gravar, a escolha vale para esta navegação e o banner
     // volta no próximo carregamento. Preferível a quebrar a página.
   }
@@ -120,9 +123,34 @@ export function limparConsentimento() {
   window.dispatchEvent(new CustomEvent(EVENTO, { detail: null }))
 }
 
+const CANAL = 'tower-consentimento'
+function avisarOutrasAbas(estado: Estado) {
+  try {
+    const c = new BroadcastChannel(CANAL)
+    c.postMessage(estado)
+    c.close()
+  } catch {
+    /* navegador sem BroadcastChannel */
+  }
+}
+
 export function ouvirConsentimento(fn: (estado: Estado | null) => void) {
   const aoMudar = (e: Event) => fn((e as CustomEvent).detail as Estado | null)
   window.addEventListener(EVENTO, aoMudar)
+  // Escolha de outra aba que não conseguiu gravar: vale aqui também, só na
+  // memória, como lá.
+  let canal: BroadcastChannel | null = null
+  try {
+    canal = new BroadcastChannel(CANAL)
+    canal.onmessage = (m) => {
+      if (m.data !== 'aceito' && m.data !== 'recusado') return
+      memoria = m.data
+      gravacaoFalhou = true
+      fn(m.data)
+    }
+  } catch {
+    canal = null
+  }
   // Outra aba decidiu: respeita a decisão sem esperar recarregar.
   const aoStorage = (e: StorageEvent) => {
     if (e.key === CHAVE) {
@@ -135,6 +163,7 @@ export function ouvirConsentimento(fn: (estado: Estado | null) => void) {
   return () => {
     window.removeEventListener(EVENTO, aoMudar)
     window.removeEventListener('storage', aoStorage)
+    canal?.close()
   }
 }
 

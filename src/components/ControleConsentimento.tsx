@@ -27,7 +27,7 @@ function textoDoEstado(estado: Estado | null) {
     ? 'Você aceitou a medição de audiência. O Google Analytics está ativo neste navegador.'
     : estado === 'recusado'
       ? 'Você recusou a medição de audiência. A medição está desligada, e a partir do próximo carregamento nada do Google é baixado neste navegador.'
-      : 'Você ainda não respondeu. Enquanto isso, nada de medição é carregado.'
+      : 'Você ainda não respondeu. Enquanto isso, a medição fica desligada.'
 }
 
 export function ControleConsentimento() {
@@ -43,6 +43,16 @@ export function ControleConsentimento() {
   // neste controle ou em outra aba.
   const proprio = useRef(false)
   const recusarRef = useRef<HTMLButtonElement>(null)
+  // Enter segurado ou repetido em "Apagar" passava para "Recusar", que recebe
+  // o foco, e gravava uma recusa (QA de 16/12): 600 ms sem aceitar outra ação.
+  const travaAte = useRef(0)
+  const travado = () => Date.now() < travaAte.current
+  const travar = () => {
+    travaAte.current = Date.now() + 600
+  }
+  const semRepetir = (e: React.KeyboardEvent) => {
+    if (e.repeat) e.preventDefault()
+  }
   useEffect(() => {
     setEstado(lerConsentimento())
     setMontou(true)
@@ -85,7 +95,12 @@ export function ControleConsentimento() {
         <button
           ref={recusarRef}
           type="button"
-          onClick={() => !(!montou || estado === 'recusado') && recusar()}
+          onKeyDown={semRepetir}
+          onClick={() => {
+            if (!montou || estado === 'recusado' || travado()) return
+            travar()
+            recusar()
+          }}
           aria-disabled={!montou || estado === 'recusado'}
           className="btn btn-ghost aria-disabled:cursor-default aria-disabled:opacity-45"
         >
@@ -93,8 +108,10 @@ export function ControleConsentimento() {
         </button>
         <button
           type="button"
+          onKeyDown={semRepetir}
           onClick={() => {
-            if (!montou || estado === 'aceito') return
+            if (!montou || estado === 'aceito' || travado()) return
+            travar()
             proprio.current = true
             gravarConsentimento('aceito')
           }}
@@ -106,10 +123,16 @@ export function ControleConsentimento() {
         {montou && estado !== null && (
           <button
             type="button"
+            onKeyDown={semRepetir}
             onClick={() => {
+              if (travado()) return
+              travar()
               // O botão some com o foco; o foco caía no <body> e o banner, que
               // volta, o puxava para si (QA de 13/12). Fica no controle.
-              recusarRef.current?.focus()
+              recusarRef.current?.focus({ preventScroll: true })
+              // Depois de o banner voltar e reservar o espaço embaixo: o botão
+              // ficava 50 px acima da tela no iPhone a 200% (QA de 16/12).
+              window.setTimeout(() => recusarRef.current?.scrollIntoView({ block: 'center' }), 150)
               proprio.current = true
               limparConsentimento()
               apagarCookiesDoGa()
