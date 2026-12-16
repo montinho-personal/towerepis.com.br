@@ -17,8 +17,8 @@ cada três dias.
 | 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-14 (c0fb553) |
 | 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-15 (c1188af) |
 | 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-15 (c1188af) |
-| 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-13 (7d9cb29) |
-| 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-13 (7d9cb29) |
+| 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-16 (bb8fe97) |
+| 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-16 (bb8fe97) |
 
 ## Os especialistas
 
@@ -701,3 +701,37 @@ especialistas.
   recarregar no meio do teste volta à pergunta 1; foco pelo Tab no orçamento
   10–27 px fora da tela com rolagem suave (AAA); remover outro item menos de
   700 ms depois é ignorado; limite de 1.400 mede texto e não link.
+
+**16/12/2026 — rodada 18: barra/WhatsApp e consentimento.** Seis
+especialistas; fecha a segunda volta da fila.
+
+- Barra, WhatsApp e cabeçalho: a partir de 640 px o cabeçalho tremia sem parar
+  com a página parada em y≈57 (encolhe 56 px, mais que a folga de 48 px da
+  histerese) — folga agora de 72 px, 0 mudança de rolagem em 10 combinações de
+  largura e rota. O menu do celular ficava aberto ao trocar de página pelo
+  logo e pelo Avançar. Segundo toque no Fechar a 480–650 ms abria o card atrás
+  (trava 900 ms); toque a 750–1000 ms depois do Aceitar caía no botão verde
+  (carência 1,2 s). Frase da barra de cozinha e enfermagem falava em "EPI" com
+  mensagem só de calçado; o fechamento do Helano dizia "Falar com a Tower".
+  Com texto a 200%: recuos, reserva e Fechar em rem deixavam 168 px para a
+  frase e escondiam o verde (agora com teto pela largura; visível a 320×568),
+  o ícone e o rótulo saíam do verde, a fita cortava "Desde 1995" em 130 rotas,
+  e /conhecimento/, /protecao/olhos-e-face/ e Assu rolavam para o lado.
+- Consentimento: Enter repetido em "Apagar minha resposta" gravava uma recusa
+  (controle com trava de 600 ms e sem repetição de tecla); com o armazenamento
+  cheio, recusar numa aba não desligava a medição na outra (agora avisa por
+  BroadcastChannel); o controle dizia "nada de medição é carregado" depois de
+  apagar; o foco em "Recusar" ficava 50 px acima da tela; `_ga` sobravam
+  depois de um aceite que não pôde ser gravado (agora apagados ao carregar sem
+  aceite válido).
+- Contas conferidas: barra, 1.200 links do auditor e 1.207 do QA em 130–131
+  rotas, 0 erro de número, parâmetro, codificação ou assunto; consentimento,
+  1.878 medições e 5.087 cliques de WhatsApp pelo auditor e 650 cargas de
+  "zero" pelo QA, 0 cookie, host ou evento sem aceite, 1 page_view por página
+  com título, endereço e referenciador certos.
+- Pendente: com texto a 200% em 320×480, o verde da barra ainda pede rolar a
+  barra; a pergunta do banner fica em parte atrás dos botões em tela muito
+  baixa e "Ver detalhes" pode ficar parcialmente coberto (AAA); o menu vira uma
+  janela de um item a 640×320 com 200%; rótulos mais vagos que a mensagem
+  ("Solicitar atendimento" em 14 rotas, "Ver opções" onde a mensagem pede
+  orientação); 3M "Consultar disponibilidade" com o Renato.
