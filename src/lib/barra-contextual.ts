@@ -546,7 +546,11 @@ export function barraDaRota(pathname: string): Barra | null {
   const profissao = PROFISSOES.find((p) => rota === `/para-seu-trabalho/${p.slug}/`)
   if (profissao) {
     return {
-      chamada: `Quer ajuda para escolher o EPI de ${profissao.nome.toLowerCase()}?`,
+      // Cozinha e enfermagem mandam mensagem só de calçado; a frase falava em
+      // "EPI" (auditoria de 13/12 e 16/12). A frase acompanha a mensagem.
+      chamada: /calçado/i.test(base.mensagem ?? '') && !/\bEPI\b/.test(base.mensagem ?? '')
+        ? `Quer ajuda para escolher o calçado de ${profissao.nome.toLowerCase()}?`
+        : `Quer ajuda para escolher o EPI de ${profissao.nome.toLowerCase()}?`,
       rotulo: 'Perguntar no WhatsApp',
       gatilho: 0.3,
       ...base,

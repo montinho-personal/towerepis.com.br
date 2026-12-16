@@ -156,7 +156,8 @@ export default function PaginaHelano() {
         mensagem={destinoDaRota('/a-tower/helano/').mensagem}
         titulo="Tem uma dúvida técnica?"
         texto="Descreva a atividade e a que a pessoa fica exposta. A resposta vem de quem trabalha com isso desde antes de 1995."
-        rotulo="Falar com a Tower"
+        // A mensagem pede o Helano; o rótulo dizia "Falar com a Tower" (auditoria de 16/12).
+        rotulo="Perguntar ao Helano"
       />
     </>
   )
