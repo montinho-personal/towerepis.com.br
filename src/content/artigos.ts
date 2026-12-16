@@ -1358,8 +1358,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'Por que a biqueira não amacia, como saber se o problema é a numeração ou a forma do calçado, e quando insistir só piora. Sem truque caseiro.',
     publicado: '2026-09-03',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-16',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Calçados',
     blocos: [
       {
@@ -1542,6 +1542,11 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'Que tipo de bota não machuca o pé?',
         resposta:
           'A que tem a numeração certa, provada com a meia de trabalho, e a forma compatível com o pé: largura, altura do peito do pé e espaço na biqueira. E a da categoria certa para a atividade, porque biqueira onde não há risco de impacto é peso que cansa o dia inteiro.',
+      },
+      {
+        pergunta: 'O que colocar na bota para não machucar o pé?',
+        resposta:
+          'Dentro do calçado, o mínimo: a meia de trabalho, sem costura grossa e de cano acima da boca da bota. Nas primeiras semanas, um protetor ou curativo na pele onde roça protege a pele sem mudar o calçado. Absorvente, palmilha extra e enchimento ocupam espaço, escorregam e mudam o calçado que foi ensaiado. Se precisa colocar algo para parar de machucar, o problema é a numeração ou a forma.',
       },
       {
         pergunta: 'Quanto tempo leva para a botina assentar no pé?',

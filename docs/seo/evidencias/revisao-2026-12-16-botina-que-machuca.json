@@ -1,0 +1,63 @@
+{
+ "data": "2026-12-16",
+ "botina-que-machuca-calcado-ou-numeracao": {
+  "busca": "botina machucando o pé",
+  "autocompletar_de": "botina machucando",
+  "autocompletar": [
+   "botina machucando calcanhar",
+   "botina machucando o dedo",
+   "botina machucando o que fazer",
+   "botina machucando o pé",
+   "botina machucando o pe"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Como fazer a botina parar de machucar?",
+   "O que fazer quando o calçado machuca o pé?",
+   "O que colocar na bota para não machucar o pé?",
+   "O que fazer para lacear uma botina?"
+  ],
+  "outras_pesquisas": [
+   "O que fazer quando o sapato machuca os dedos",
+   "Bota apertando os dedos o que fazer",
+   "Minha bota machuca o que fazer",
+   "Absorvente no pé com bota",
+   "Bota pegando no calcanhar",
+   "Como alargar sapato em 5 minutos",
+   "Absorvente no sapato para não machucar",
+   "Protetor de calcanhar"
+  ],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Instagram · tainaramartins_calcados",
+    "titulo": "Sua bota machuca os dedos? TESTA isso antes de usar e depois me agradece Salva esse vídeo pra não esquecer"
+   },
+   {
+    "pos": 2,
+    "fonte": "Reddit · r/AskACobbler",
+    "titulo": "r/AskACobbler - As botas estão machucando a sola dos meus pés"
+   },
+   {
+    "pos": 3,
+    "fonte": "Pau a Pique",
+    "titulo": "Sapato machucando o calcanhar? Aprenda aqui como resolver!"
+   },
+   {
+    "pos": 4,
+    "fonte": "Globoplay",
+    "titulo": "Saiba como diminuir o atrito do pé na bota para enfrentar longas caminhadas"
+   },
+   {
+    "pos": 5,
+    "fonte": "Reddit · r/WorkBoots",
+    "titulo": "Como lidar com a dor nos pés em botinas de segurança? : r/WorkBoots"
+   },
+   {
+    "pos": 6,
+    "fonte": "Instagram · drullissesosteopatia",
+    "titulo": "Pode parecer estranho, mas sua bota de segurança pode estar te machucando. Fica no ..."
+   }
+  ]
+ }
+}
