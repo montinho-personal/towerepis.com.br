@@ -39,7 +39,13 @@ export function Medicao() {
   // renderizar o banner no HTML estático faria ele piscar para quem já
   // respondeu.
   useEffect(() => {
-    setEstado(lerConsentimento())
+    const inicial = lerConsentimento()
+    // Sem resposta válida (nunca respondeu, versão antiga, ou um aceite que
+    // não pôde ser gravado com o armazenamento cheio): os _ga que tenham
+    // sobrado saem, porque a política diz "se você não aceitou, não há cookie
+    // nenhum" (auditoria de 16/12).
+    if (inicial !== 'aceito') apagarCookiesDoGa()
+    setEstado(inicial)
     setDecidiu(true)
     return ouvirConsentimento((novo) => setEstado(novo))
   }, [])
