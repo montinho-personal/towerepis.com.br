@@ -52,7 +52,7 @@ CA do EPI e NCM da botina (outubro e novembro de 2026).
 | 41 | `botina-bota-ou-sapato-de-seguranca` | 2026-10-24 | 2026-12-13 (f7c1fd2) |
 | 42 | `botina-isolante-para-eletricista` | 2026-10-24 | 2026-12-14 (f7d43c5) |
 | 43 | `botina-para-trabalho-rural-o-que-a-nr-31-pede` | 2026-10-24 | 2026-12-15 (sem mudança) |
-| 44 | `botina-que-machuca-calcado-ou-numeracao` | 2026-10-24 | |
+| 44 | `botina-que-machuca-calcado-ou-numeracao` | 2026-10-24 | 2026-12-16 (71fed99) |
 | 45 | `calcado-de-seguranca-feminino-o-que-muda` | 2026-10-24 | |
 | 46 | `como-escolher-fornecedor-de-epi` | 2026-10-24 | |
 | 47 | `como-limpar-e-conservar-calcado-de-seguranca` | 2026-10-24 | |
