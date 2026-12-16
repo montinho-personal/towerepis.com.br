@@ -77,3 +77,4 @@ Sugestão de descrição:
 | Data | Evento |
 |---|---|
 | 17/11/2026 | Linha de base (esta página) |
+| 16/12/2026 | Tower: epi fortaleza **10º** (antes fora dos 20); botina de segurança fortaleza **16º** (antes fora); calçado de segurança fortaleza **14º** (antes fora); fornecedor de epi fortaleza fora dos 20 (antes 16º); loja de epi fortaleza fora (igual). Nota 3,7 com 3 avaliações e categoria só "Fornecedor de vestuário de proteção" — o perfil não mudou. 1º lugar: Power EPI 4,5 (284) em três buscas; Equipas EPI's 4,6 (31) em botina e calçado. Matercol 4,8 (155), Equipex 4,5 (28), Clarus 4,6 (203), Calçados 24h 4,8 (161). Evidência: `docs/seo/evidencias/mapa-2026-12-16.json` |

@@ -1,0 +1,229 @@
+[
+ {
+  "busca": "epi fortaleza",
+  "data": "2026-12-16 17:42:47 UTC",
+  "tower": [
+   {
+    "posicao": 10,
+    "nota": 3.7,
+    "avaliacoes": 3,
+    "categoria": "Fornecedor de vestuário de proteção",
+    "nome": "TOWER EPIS"
+   }
+  ],
+  "top3": [
+   {
+    "posicao": 1,
+    "nome": "Power EPI",
+    "nota": 4.5,
+    "avaliacoes": 284,
+    "categorias": [
+     "Loja"
+    ]
+   },
+   {
+    "posicao": 2,
+    "nome": "Equipex EPI",
+    "nota": 4.5,
+    "avaliacoes": 28,
+    "categorias": [
+     "Fornecedor de vestuário de proteção",
+     "Loja de materiais de construção",
+     "Loja de produtos elétricos",
+     "Loja de materiais elétricos",
+     "Equipamentos e soluções de energia"
+    ]
+   },
+   {
+    "posicao": 3,
+    "nome": "Apeferr Ferramentas e Epi´s",
+    "nota": 4.7,
+    "avaliacoes": 67,
+    "categorias": [
+     "Loja de ferramentas",
+     "Fornecedor de abrasivos",
+     "Fornecedor de ferramentas pneumáticas",
+     "Atacadista"
+    ]
+   }
+  ],
+  "resultados": 20
+ },
+ {
+  "busca": "loja de epi fortaleza",
+  "data": "2026-12-16 17:42:50 UTC",
+  "tower": [],
+  "top3": [
+   {
+    "posicao": 1,
+    "nome": "Power EPI",
+    "nota": 4.5,
+    "avaliacoes": 284,
+    "categorias": [
+     "Loja"
+    ]
+   },
+   {
+    "posicao": 2,
+    "nome": "MATERCOL EPI'S e FERRAMENTAS",
+    "nota": 4.8,
+    "avaliacoes": 155,
+    "categorias": [
+     "Fornecedor de equipamentos de segurança",
+     "Loja de materiais elétricos"
+    ]
+   },
+   {
+    "posicao": 3,
+    "nome": "Equipex EPI",
+    "nota": 4.5,
+    "avaliacoes": 28,
+    "categorias": [
+     "Fornecedor de vestuário de proteção",
+     "Loja de materiais de construção",
+     "Loja de produtos elétricos",
+     "Loja de materiais elétricos",
+     "Equipamentos e soluções de energia"
+    ]
+   }
+  ],
+  "resultados": 20
+ },
+ {
+  "busca": "botina de segurança fortaleza",
+  "data": "2026-12-16 17:42:53 UTC",
+  "tower": [
+   {
+    "posicao": 16,
+    "nota": 3.7,
+    "avaliacoes": 3,
+    "categoria": "Fornecedor de vestuário de proteção",
+    "nome": "TOWER EPIS"
+   }
+  ],
+  "top3": [
+   {
+    "posicao": 1,
+    "nome": "Equipas EPI's",
+    "nota": 4.6,
+    "avaliacoes": 31,
+    "categorias": [
+     "Loja de botas",
+     "Saúde e segurança ocupacional",
+     "Fornecedor de vestuário de proteção",
+     "Fornecedor de equipamentos de segurança"
+    ]
+   },
+   {
+    "posicao": 2,
+    "nome": "MATERCOL EPI'S e FERRAMENTAS",
+    "nota": 4.8,
+    "avaliacoes": 155,
+    "categorias": [
+     "Fornecedor de equipamentos de segurança",
+     "Loja de materiais elétricos"
+    ]
+   },
+   {
+    "posicao": 3,
+    "nome": "Clarus Epi's - Varejo",
+    "nota": 4.6,
+    "avaliacoes": 203,
+    "categorias": [
+     "Saúde e segurança ocupacional"
+    ]
+   }
+  ],
+  "resultados": 20
+ },
+ {
+  "busca": "fornecedor de epi fortaleza",
+  "data": "2026-12-16 17:43:01 UTC",
+  "tower": [],
+  "top3": [
+   {
+    "posicao": 1,
+    "nome": "Power EPI",
+    "nota": 4.5,
+    "avaliacoes": 284,
+    "categorias": [
+     "Loja"
+    ]
+   },
+   {
+    "posicao": 2,
+    "nome": "Equipex EPI",
+    "nota": 4.5,
+    "avaliacoes": 28,
+    "categorias": [
+     "Fornecedor de vestuário de proteção",
+     "Loja de materiais de construção",
+     "Loja de produtos elétricos",
+     "Loja de materiais elétricos",
+     "Equipamentos e soluções de energia"
+    ]
+   },
+   {
+    "posicao": 3,
+    "nome": "Equipas EPI's",
+    "nota": 4.6,
+    "avaliacoes": 31,
+    "categorias": [
+     "Loja de botas",
+     "Saúde e segurança ocupacional",
+     "Fornecedor de vestuário de proteção",
+     "Fornecedor de equipamentos de segurança"
+    ]
+   }
+  ],
+  "resultados": 20
+ },
+ {
+  "busca": "calçado de segurança fortaleza",
+  "data": "2026-12-16 17:43:04 UTC",
+  "tower": [
+   {
+    "posicao": 14,
+    "nota": 3.7,
+    "avaliacoes": 3,
+    "categoria": "Fornecedor de vestuário de proteção",
+    "nome": "TOWER EPIS"
+   }
+  ],
+  "top3": [
+   {
+    "posicao": 1,
+    "nome": "Equipas EPI's",
+    "nota": 4.6,
+    "avaliacoes": 31,
+    "categorias": [
+     "Loja de botas",
+     "Saúde e segurança ocupacional",
+     "Fornecedor de vestuário de proteção",
+     "Fornecedor de equipamentos de segurança"
+    ]
+   },
+   {
+    "posicao": 2,
+    "nome": "Calçados 24h",
+    "nota": 4.8,
+    "avaliacoes": 161,
+    "categorias": [
+     "Loja de calçado",
+     "Atacadista de calçados"
+    ]
+   },
+   {
+    "posicao": 3,
+    "nome": "MATERCOL EPI'S e FERRAMENTAS",
+    "nota": 4.8,
+    "avaliacoes": 155,
+    "categorias": [
+     "Fornecedor de equipamentos de segurança",
+     "Loja de materiais elétricos"
+    ]
+   }
+  ],
+  "resultados": 20
+ }
+]
