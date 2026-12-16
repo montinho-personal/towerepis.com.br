@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { Logo, REGUA_DA_MARCA } from './Logo'
 import { WhatsAppCta } from './WhatsAppCta'
@@ -55,6 +56,13 @@ export function Header() {
   const [aberto, setAberto] = useState(false)
   const [rolou, setRolou] = useState(false)
 
+  // Trocou de página com o menu aberto (pelo logo, pelo Avançar): o menu
+  // ficava aberto na página nova (QA de 16/12).
+  const caminho = usePathname()
+  useEffect(() => {
+    setAberto(false)
+  }, [caminho])
+
   useEffect(() => {
     // Histerese: compacta depois de 56 px e só volta a crescer abaixo de 8.
     // Com um limite único (era 24), o cabeçalho encolhia ~36 px, o navegador
@@ -69,7 +77,10 @@ export function Header() {
     // com o banner aberto (QA de 13/12).
     const preso = window.matchMedia('(min-height: 40rem)')
     const aoRolar = () =>
-      setRolou((antes) => preso.matches && (antes ? window.scrollY > 8 : window.scrollY > 56))
+      // A partir de 640 px o cabeçalho encolhe 56 px (122→66), mais que a folga
+      // de 48 px entre 56 e 8: a página tremia sem parar parada em y≈57
+      // (QA de 16/12). A folga agora é de 72 px.
+      setRolou((antes) => preso.matches && (antes ? window.scrollY > 8 : window.scrollY > 80))
     aoRolar()
     window.addEventListener('scroll', aoRolar, { passive: true })
     preso.addEventListener('change', aoRolar)

@@ -64,7 +64,9 @@ export function BarraContextual() {
   const fechouEm = useRef(0)
   useEffect(() => {
     const engolir = (ev: Event) => {
-      if (Date.now() - fechouEm.current >= 500) return
+      // 500ms não bastavam: um segundo toque a 480–650ms abria o card atrás
+      // da barra (QA de 16/12). Agora 900ms.
+      if (Date.now() - fechouEm.current >= 900) return
       // Espaço ou Enter repetido depois de fechar pelo teclado rolava a página
       // (QA de 10/12); outras teclas seguem normais.
       if (ev instanceof KeyboardEvent && ev.key !== ' ' && ev.key !== 'Enter') return
@@ -254,7 +256,9 @@ export function BarraContextual() {
               // A barra que acabou de surgir (logo depois de responder ao banner,
               // por exemplo) aparecia sob o dedo e o toque seguinte abria o
               // WhatsApp (QA de 10/12): 700ms de carência.
-              if (agora - apareceuEm.current < 700) {
+              // 700ms não bastavam: no celular, um toque a 750–1000ms depois do
+              // Aceitar caía no botão verde (QA de 16/12). Agora 1,2s.
+              if (agora - apareceuEm.current < 1200) {
                 ev.preventDefault()
                 return
               }
