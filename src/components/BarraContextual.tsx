@@ -234,7 +234,10 @@ export function BarraContextual() {
             botão verde e o toque no verde fechava a barra (QA de 13/12). A
             reserva à direita (pr-14) impede que o conteúdo passe por baixo. */}
         <div className="max-h-[50vh] overflow-y-auto">
-        <div className="wrap flex flex-wrap items-center gap-3 py-3 pr-14 sm:gap-6 sm:py-3.5 sm:pr-16">
+        {/* Recuos com teto pela largura: com texto a 200% a 320 px, wrap,
+            reserva e Fechar em rem deixavam 168 px para a frase e o verde
+            ficava escondido na área que rola (QA de 16/12). */}
+        <div className="wrap flex flex-wrap items-center gap-3 px-[min(1.25rem,4vw)] py-3 pr-[max(52px,min(3.5rem,15vw))] sm:gap-6 sm:py-3.5 sm:pr-16">
           {/* `break-words` não é enfeite: em 320px a coluna de texto tem 96px,
               e "escorregando?" pede 101px. Sem isso, uma palavra longa empurra
               a barra inteira para fora da tela. Português tem muitas — a
@@ -274,7 +277,7 @@ export function BarraContextual() {
                 secao: 'barra-contextual',
               })
             }}
-            className="btn btn-zap shrink-0 whitespace-nowrap px-4 py-2.5 text-[0.85rem] sm:px-5 sm:text-[0.9rem]"
+            className="btn btn-zap shrink-0 whitespace-nowrap px-[min(1rem,3vw)] py-2.5 text-[0.85rem] sm:px-5 sm:text-[0.9rem]"
           >
             <IconeWhatsApp className="h-4 w-4" />
             {/* No celular o rótulo curto: a frase acima já carrega o
@@ -304,7 +307,7 @@ export function BarraContextual() {
               rastrearBarra('barra_fechada', { pagina: pathname, chamada: barra.chamada })
             }}
             aria-label="Fechar atendimento rápido"
-            className="absolute right-[max(0.25rem,calc((100vw-78rem)/2+0.5rem))] top-1 sm:top-1/2 sm:-translate-y-1/2 flex h-11 w-11 items-center justify-center text-paper/55 transition-colors hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+            className="absolute right-[max(0.25rem,calc((100vw-78rem)/2+0.5rem))] top-1 sm:top-1/2 sm:-translate-y-1/2 flex h-[max(44px,min(2.75rem,12vw))] w-[max(44px,min(2.75rem,12vw))] items-center justify-center text-paper/55 transition-colors hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
           >
             <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
               <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="2" />

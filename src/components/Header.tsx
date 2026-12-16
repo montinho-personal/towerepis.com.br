@@ -131,11 +131,13 @@ export function Header() {
           <body> ao rolar (QA de 07/12). */}
       <div
         className={`overflow-hidden bg-black/25 transition-[max-height,opacity] duration-200 ${
-          rolou ? 'max-h-0 opacity-0 focus-within:max-h-10 focus-within:opacity-100' : 'max-h-10 opacity-100'
+          rolou ? 'max-h-0 opacity-0 focus-within:max-h-24 focus-within:opacity-100' : 'max-h-24 opacity-100'
         }`}
       >
-        <div className="wrap flex h-8 items-center justify-between gap-4 font-display text-[0.66rem] font-bold uppercase tracking-[0.16em] text-paper">
-          <p className="m-0 truncate">
+        {/* Com texto a 200% a 320 px, "Desde 1995" ficava com 7 px e virava
+            um traço (QA de 16/12): a linha quebra em vez de cortar. */}
+        <div className="wrap flex min-h-8 flex-wrap items-center justify-between gap-x-4 py-1 font-display text-[0.66rem] font-bold uppercase tracking-[0.16em] text-paper">
+          <p className="m-0">
             <span className="hidden sm:inline">Fortaleza — CE · </span>Desde {empresa.fundacao}
           </p>
           <a

@@ -86,7 +86,7 @@ export default function Conhecimento() {
                       </h3>
                       <p className="mt-2 max-w-2xl text-ink-2">{a.resumo}</p>
                     </div>
-                    <p className="self-end whitespace-nowrap text-xs text-ink-3">
+                    <p className="self-end text-xs text-ink-3">
                       Revisado em {a.atualizadoExibicao}
                     </p>
                   </Link>

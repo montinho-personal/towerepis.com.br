@@ -273,11 +273,13 @@ export function ListaLinks({
           <li key={item.href} className={`border-b ${regua}`}>
             <Link
               href={item.href}
-              className={`group flex items-baseline justify-between gap-5 py-5 transition-colors ${
+              // gap-5 em rem empurrava a seta para fora da tela a 320 px com
+              // texto a 200% (QA de 16/12).
+              className={`group flex items-baseline justify-between gap-[min(1.25rem,4vw)] py-5 transition-colors ${
                 escuro ? 'hover:text-tower-red-light' : 'hover:text-tower-red'
               }`}
             >
-              <span>
+              <span className="min-w-0 hyphens-auto">
                 <h3 className="inline font-display text-base font-bold">{item.titulo}</h3>
                 <span className={`mt-1 block text-[0.9rem] leading-snug ${secundario}`}>
                   {item.texto}
