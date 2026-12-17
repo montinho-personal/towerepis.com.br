@@ -95,6 +95,17 @@ const grade = (obj) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [S
     if (!/40 — 1\.200( |\n|$)/.test(txt)) f(`${nome} sem milhar na linha do 40`)
   }
 }
+// QA de 17/12/2026: milhar no bloco "Por setor" e tipo de calçado do teste no texto copiado.
+{
+  const pessoas = [...Array(1200)].map((_, i) => ({ id: 'a' + i, numero: 40, grupo: 'Expedição' }))
+    .concat([...Array(1001)].map((_, i) => ({ id: 'b' + i, numero: null, grupo: 'Expedição' })))
+    .concat([...Array(3)].map((_, i) => ({ id: 'c' + i, numero: 41, grupo: 'Limpeza' })))
+  const e = estado({ modo: 'lista', pessoas })
+  const m = g.mensagemWhatsApp(g.calcular(e), e, 5000)
+  if (!m.includes('40×1.200') || !m.includes('+1.001 pendentes')) f(`por setor sem milhar: ${m.split('Por setor')[1]}`)
+  const e2 = estado({ contagem: grade({ 40: 2 }), calcado: 'seguranca' })
+  if (!/Tipo de calçado:/.test(g.textoGrade(g.calcular(e2), e2))) f('texto copiado sem o tipo de calçado do teste')
+}
 eq(g.calcular(estado({ contagem: grade({ 40: 80 }), reserva: { tipo: 'percentual', pct: 5 } })).reservaDescricao, 'Você escolheu 5% de reserva sobre 80 pares: 4 pares, distribuídos conforme a equipe.', 'descrição sem arredondamento')
 eq(g.calcular(estado({ contagem: grade({ 40: 74 }), reserva: { tipo: 'percentual', pct: 5 } })).reservaDescricao, 'Você escolheu 5% de reserva sobre 74 pares: 3,7, arredondados para cima, 4 pares, distribuídos conforme a equipe.', 'descrição com arredondamento')
 eq(g.totalReservaPercentual(100, 5), 5, '5% de 100')

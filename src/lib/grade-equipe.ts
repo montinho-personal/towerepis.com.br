@@ -585,6 +585,9 @@ export function textoGrade(r: Resultado, e: Estado): string {
   if (r.reserva) l.push(`Reserva incluída: ${pares(r.reserva)}`)
   if (r.pendentes) l.push(`Numeração pendente: ${r.pendentes.toLocaleString('pt-BR')} ${r.pendentes === 1 ? 'pessoa' : 'pessoas'} (fora do total)`)
   if (e.modelo?.sabe === 'sim' && e.modelo.nome?.trim()) l.push(`Modelo: ${e.modelo.nome.trim()}`)
+  // A tela e a mensagem traziam o tipo vindo do teste; o texto copiado e a
+  // impressão diziam "a definir" (QA de 17/12).
+  else if (e.calcado && e.calcado in NOME_FAMILIA) l.push(`Tipo de calçado: ${NOME_FAMILIA[e.calcado as FamiliaOrigem]} (resultado do teste do site)`)
   l.push('', 'Grade montada em towerepis.com.br/ferramentas/grade-de-numeracao/')
   return l.join('\n')
 }
@@ -628,8 +631,8 @@ export function mensagemWhatsApp(r: Resultado, e: Estado, limite = 1400): string
   if (r.grupos.length > 1) {
     const porGrupo = ['', 'Por setor (sem reserva):']
     for (const g of r.grupos) {
-      const itens = g.linhas.map((x) => `${x.numero}×${x.pares}`).join(', ')
-      porGrupo.push(`${cortar(g.nome, 40)}: ${itens || '—'}${g.pendentes ? ` (+${g.pendentes} pendente${g.pendentes === 1 ? '' : 's'})` : ''}`)
+      const itens = g.linhas.map((x) => `${x.numero}×${x.pares.toLocaleString('pt-BR')}`).join(', ')
+      porGrupo.push(`${cortar(g.nome, 40)}: ${itens || '—'}${g.pendentes ? ` (+${g.pendentes.toLocaleString('pt-BR')} pendente${g.pendentes === 1 ? '' : 's'})` : ''}`)
     }
     const completa = [...base, ...porGrupo, ...fim].join('\n')
     if (completa.length <= limite) return completa

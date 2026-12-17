@@ -203,7 +203,10 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
     interagiu.current = true
     setEtapa(e)
     document.body.style.pointerEvents = 'none'
-    window.setTimeout(() => (document.body.style.pointerEvents = ''), 450)
+    // 450 ms cobriam só o toque rápido: um segundo toque "sem pressa" (500 a
+    // 1000 ms) caía numa opção da etapa nova e mudava pares por pessoa, modo
+    // ou reserva sem a pessoa ver (QA de 17/12). Toque fica bloqueado 1,2 s.
+    window.setTimeout(() => (document.body.style.pointerEvents = ''), 1200)
   }
 
   function gerar() {
@@ -1478,7 +1481,7 @@ function ResultadoGrade({
             {r.grupos.map((g) => (
               <li key={g.nome} className="border border-rule p-4">
                 <p className="font-display font-bold">
-                  {g.nome} <span className="font-normal text-ink-2">— {pessoas(g.pessoas)}{g.pendentes ? `, +${g.pendentes} pendente${g.pendentes === 1 ? '' : 's'}` : ''}</span>
+                  {g.nome} <span className="font-normal text-ink-2">— {pessoas(g.pessoas)}{g.pendentes ? `, +${mil(g.pendentes)} pendente${g.pendentes === 1 ? '' : 's'}` : ''}</span>
                 </p>
                 <p className="mt-2 text-[0.95rem] tabular-nums">
                   {g.linhas.map((x) => `${x.numero}: ${mil(x.pares)}`).join(' · ') || 'Só pendentes'}
@@ -1608,7 +1611,7 @@ function ResultadoGrade({
         <p style={{ fontSize: 11 }}>Tower EPI&rsquo;s · {data}</p>
         <h2 style={{ fontSize: 20, margin: '4px 0 12px' }}>GRADE DE CALÇADOS</h2>
         <p style={{ fontSize: 12 }}>
-          Produto: {modelo || 'a definir'} · Pessoas com numeração: {mil(r.pessoas)} · Pares por pessoa: {r.paresPorPessoa} · Reserva: {mil(r.reserva)}
+          Produto: {modelo || (estado.calcado && estado.calcado in NOME_FAMILIA ? NOME_FAMILIA[estado.calcado as FamiliaOrigem] : 'a definir')} · Pessoas com numeração: {mil(r.pessoas)} · Pares por pessoa: {r.paresPorPessoa} · Reserva: {mil(r.reserva)}
           {r.pendentes ? ` · Pendentes (fora do total): ${mil(r.pendentes)}` : ''}
         </p>
         <table style={{ borderCollapse: 'collapse', marginTop: 12, fontSize: 13 }}>
