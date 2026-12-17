@@ -139,10 +139,10 @@ export function TamanhoBotina() {
   // tirava o foco do campo.
   const raiz = useRef<HTMLDivElement>(null)
   const travadaAte = useRef(0)
-  const travar = () => {
+  const travar = (ms = 650) => {
     // 650ms: a rolagem suave da troca de etapa dura ~450ms, e um toque logo
     // depois ainda caía em outro controle (QA de 08/12).
-    travadaAte.current = performance.now() + 650
+    travadaAte.current = performance.now() + ms
   }
   useEffect(() => {
     const engolir = (ev: Event) => {
@@ -198,7 +198,10 @@ export function TamanhoBotina() {
   }
 
   function falhar(campo: 'unico' | 'esq' | 'dir', leitura: Exclude<Leitura, { ok: true }>) {
-    travar()
+    // O erro entra acima do botão e o foco no campo rola a página até ~1 s
+    // depois: um segundo toque sem pressa caía em "Para uma equipe", na caixa
+    // dos dois pés ou em "Ver como medir" (QA de 17/12). Trava de 1,3 s.
+    travar(1300)
     // vez muda a cada tentativa: o alerta remonta e o leitor de tela anuncia
     // de novo o mesmo erro (QA de 11/12).
     setErro({ campo, leitura, vez: Date.now() })
