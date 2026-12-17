@@ -578,6 +578,13 @@
    própria ferramenta, imprime a página como sempre. */
 @media print {
   body.imprimindo-grade * { visibility: hidden; }
+  /* Escondido com visibility, o resto da página guardava a altura e saíam 6 a
+     19 folhas em branco depois da grade (QA de 17/12). Tudo o que não é a
+     grade nem um ancestral dela sai do fluxo. Sem suporte a :has(), a regra é
+     ignorada e vale o comportamento anterior. */
+  body.imprimindo-grade *:not(:has([data-imprimir])):not([data-imprimir]):not([data-imprimir] *) {
+    display: none !important;
+  }
   body.imprimindo-grade [data-imprimir],
   body.imprimindo-grade [data-imprimir] * { visibility: visible; }
   body.imprimindo-grade [data-imprimir] {

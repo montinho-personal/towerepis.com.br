@@ -517,6 +517,17 @@ function Conferencia({ conf }: { conf: ReturnType<typeof conferir> }) {
   )
 }
 
+/**
+ * Aviso de campo: o texto visível sai na hora, preso ao campo por
+ * aria-describedby; o anúncio espera a pessoa parar de digitar. Com
+ * role="alert", "12345" no 40 gerava "Confira: 1.234…" e depois "12.345…", e
+ * a grade grande chegava a 32 alertas (QA de 17/12). A região fica montada.
+ */
+function AvisoCalmo({ texto }: { texto: string }) {
+  const anuncio = useAnuncioCalmo(texto)
+  return <span role="status" className="sr-only">{anuncio}</span>
+}
+
 function DescricaoReserva({ texto }: { texto: string }) {
   const anuncio = useAnuncioCalmo(texto)
   return (
@@ -574,6 +585,13 @@ function ModoGrade({
           const texto = textos[n] ?? (q ? String(q) : '')
           const invalido = lerQuantidade(texto) === null
           const alto = q > LIMITE_ALERTA_POR_NUMERO
+          const aviso = invalido
+            ? /^\d+$/.test(texto.trim())
+              ? `Até ${LIMITE_POR_NUMERO.toLocaleString('pt-BR')} pessoas por numeração.`
+              : 'Use só números inteiros, como 12.'
+            : alto
+              ? `Confira: ${q.toLocaleString('pt-BR')} pessoas no ${n}?`
+              : ''
           return (
             <li key={n}>
               <div className={`flex flex-wrap items-center gap-2 border px-3 py-1.5 ${q > 0 ? 'border-ink' : 'border-rule'}`}>
@@ -601,15 +619,12 @@ function ModoGrade({
                   +
                 </button>
               </div>
-              {(invalido || alto) && (
-                <p id={`n-${n}-msg`} role="alert" className="mt-1 text-sm font-semibold text-tower-red-deep">
-                  {invalido
-                    ? /^\d+$/.test(texto.trim())
-                      ? `Até ${LIMITE_POR_NUMERO.toLocaleString('pt-BR')} pessoas por numeração.`
-                      : 'Use só números inteiros, como 12.'
-                    : `Confira: ${q.toLocaleString('pt-BR')} pessoas no ${n}?`}
+              {aviso && (
+                <p id={`n-${n}-msg`} className="mt-1 text-sm font-semibold text-tower-red-deep">
+                  {aviso}
                 </p>
               )}
+              <AvisoCalmo texto={aviso} />
             </li>
           )
         })}
@@ -660,6 +675,13 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
   const nomeRef = useRef<HTMLInputElement>(null)
   const impRef = useRef<HTMLDivElement>(null)
   const dup = duplicados(estado.pessoas)
+  // Adicionar e Remover moviam o foco certo, mas nada confirmava a ação para
+  // o leitor de tela (QA de 17/12). Limpa antes para repetir a mesma frase.
+  const [acao, setAcao] = useState('')
+  function anunciar(texto: string) {
+    setAcao('')
+    window.setTimeout(() => setAcao(texto), 100)
+  }
 
   const ultimoAdd = useRef(0)
   function adicionar(ev: React.FormEvent) {
@@ -674,6 +696,8 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
         { id: novoId(), nome: nome.trim() || undefined, numero: numero === 'pendente' ? null : Number(numero), grupo: grupo.trim() || undefined },
       ],
     })
+    const total = estado.pessoas.length + 1
+    anunciar(`Entrou na lista: ${nome.trim() || `pessoa ${total}`}, numeração ${numero === 'pendente' ? 'pendente' : numero}. Agora são ${pessoas(total)}.`)
     setNome('')
     // O número e o grupo ficam: a próxima pessoa costuma ser do mesmo setor.
     nomeRef.current?.focus()
@@ -732,6 +756,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
         O nome é opcional — pode ser apelido, iniciais ou matrícula. Ele fica só nesta tela: não vai
         para a mensagem, para o arquivo nem para o que fica salvo no navegador.
       </p>
+      <p role="status" className="sr-only">{acao}</p>
 
       <form onSubmit={adicionar} className="mt-4 grid gap-3 sm:grid-cols-[1.4fr_0.8fr_1.2fr_auto] sm:items-end">
         <div>
@@ -880,6 +905,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
                     if (Date.now() - ultimoRemover < 700) return
                     ultimoRemover = Date.now()
                     mudar({ pessoas: estado.pessoas.filter((x) => x.id !== p.id) })
+                    anunciar(`Saiu da lista: ${p.nome || `pessoa ${i + 1}`}. Agora são ${pessoas(estado.pessoas.length - 1)}.`)
                     // O botão sumia com a linha e o foco caía no <body> (QA de 03/12):
                     // vai para o Remover seguinte, o anterior ou o campo do nome.
                     requestAnimationFrame(() => {
@@ -1004,10 +1030,11 @@ function EtapaPedido({
               />
               {/* O campo mostrava "11" e a conta usava 1, sem aviso (QA de 03/12). */}
               {pppInvalido && (
-                <span id="ppp-outro-msg" role="alert" className="basis-full text-sm font-semibold text-tower-red-deep">
+                <span id="ppp-outro-msg" className="basis-full text-sm font-semibold text-tower-red-deep">
                   Use um número inteiro de 1 a {PARES_POR_PESSOA_MAX}. Valendo agora: {ppp}.
                 </span>
               )}
+              <AvisoCalmo texto={pppInvalido ? `Use um número inteiro de 1 a ${PARES_POR_PESSOA_MAX}. Valendo agora: ${ppp}.` : ''} />
             </>
           )}
         </div>
@@ -1117,10 +1144,11 @@ function EtapaPedido({
               {/* "60", "5,5" e "100" ficavam escritos e a conta seguia com outro
                   percentual, sem aviso (QA de 03/12). */}
               {outroPct && pctInvalido && (
-                <span id="pct-outro-msg" role="alert" className="basis-full text-sm font-semibold text-tower-red-deep">
+                <span id="pct-outro-msg" className="basis-full text-sm font-semibold text-tower-red-deep">
                   Use um número inteiro de 0 a {RESERVA_PCT_MAX}. Valendo agora: {pct}%.
                 </span>
               )}
+              <AvisoCalmo texto={outroPct && pctInvalido ? `Use um número inteiro de 0 a ${RESERVA_PCT_MAX}. Valendo agora: ${pct}%.` : ''} />
             </div>
             <DescricaoReserva texto={resultado.reservaDescricao} />
           </div>
@@ -1328,14 +1356,20 @@ function ResultadoGrade({
   const grande = r.pessoas + r.pendentes > 30
   const modelo = estado.modelo?.sabe === 'sim' ? estado.modelo.nome?.trim() : undefined
   const data = new Date().toLocaleDateString('pt-BR')
+  // Limpa antes: a segunda cópia ou o segundo CSV gravavam a mesma frase, o
+  // DOM não mudava e o leitor de tela ficava calado (QA de 17/12).
+  function avisar(texto: string) {
+    setFeito('')
+    window.setTimeout(() => setFeito(texto), 100)
+  }
 
   async function copiar() {
     rastrearCta('copiar-grade', CAMINHO)
     try {
       await navigator.clipboard.writeText(textoGrade(r, estado))
-      setFeito('Grade copiada.')
+      avisar('Grade copiada.')
     } catch {
-      setFeito('Não foi possível copiar. Selecione a tabela e copie à mão.')
+      avisar('Não foi possível copiar. Selecione a tabela e copie à mão.')
     }
   }
   function csv() {
@@ -1346,7 +1380,7 @@ function ResultadoGrade({
     const d = new Date()
     const hoje = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
     baixar(`grade-de-calcados-${hoje}.csv`, csvGrade(r))
-    setFeito('Arquivo CSV baixado.')
+    avisar('Arquivo CSV baixado.')
   }
   function imprimir() {
     if (saidaRepetida('imprimir')) return
