@@ -1,0 +1,74 @@
+{
+ "data": "2026-12-17",
+ "calcado-de-seguranca-feminino-o-que-muda": {
+  "busca": "botina de segurança feminina",
+  "autocompletar_de": "botina de segurança feminina",
+  "autocompletar": [
+   "botina de segurança feminina epi",
+   "botina de segurança feminina epi com ca",
+   "botina de segurança feminina com ca",
+   "botina de segurança feminina marluvas",
+   "botina de segurança feminina confortável",
+   "botina de segurança feminina estival",
+   "botina de segurança feminina caterpillar",
+   "botina de segurança feminina bracol",
+   "botina de segurança feminina epi caterpillar",
+   "botina de segurança feminina sem cadarço",
+   "botina de segurança feminina com biqueira",
+   "botina de segurança feminina preta",
+   "botina de segurança feminina masculina bota nobuck epi",
+   "botina de segurança feminina cano curto",
+   "botina de segurança feminina impermeável"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Qual a melhor bota de segurança feminina?",
+   "Onde posso comprar bota de segurança Feminina Epi com CA?",
+   "Quais são as botinas mais confortáveis?",
+   "Quais são os tipos de botina de segurança?"
+  ],
+  "outras_pesquisas": [
+   "Bota EPI feminina Confortável",
+   "Botina de Segurança feminina com CA",
+   "Botina de segurança feminina Marluvas",
+   "Botina de segurança feminina estival"
+  ],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Loja Estival",
+    "titulo": "Bota de Segurança Feminina com CA"
+   },
+   {
+    "pos": 2,
+    "fonte": "Botas Ecosafety",
+    "titulo": "Botas de segurança do trabalho, feminina, EPI, com C.A, Certificado de aprovação marca ..."
+   },
+   {
+    "pos": 3,
+    "fonte": "Shopee Brasil",
+    "titulo": "Botina Segurança Do Trabalho com CA Feminina Ortopédica Biqueira de PVC"
+   },
+   {
+    "pos": 4,
+    "fonte": "Macboot",
+    "titulo": "Botina e Bota de Segurança Feminina com C.A."
+   },
+   {
+    "pos": 5,
+    "fonte": "Leroy Merlin",
+    "titulo": "Botas de Segurança Botina com preços excelentes"
+   },
+   {
+    "pos": 6,
+    "fonte": "Loja Gogowear",
+    "titulo": "Bota Feminina Segurança EPI CA Gogowear 100% Couro ref Ruger cor Preto-A"
+   },
+   {
+    "pos": 7,
+    "fonte": "Amazon",
+    "titulo": "Bota De Segurança Feminina Com Ca Na Amazon.com.br"
+   }
+  ]
+ }
+}

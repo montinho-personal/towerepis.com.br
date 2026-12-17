@@ -10476,8 +10476,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'Botina feminina de segurança: a proteção é a do CA. Mudam numeração, largura e formato, e por isso o número menor do modelo masculino nem sempre serve.',
     publicado: '2026-10-24',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-17',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Calçados',
     blocos: [
       {
@@ -10584,6 +10584,11 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'Mulher pode usar botina masculina de número menor?',
         resposta:
           'Pode, se o calçado servir de verdade no comprimento e na largura. A numeração brasileira mede só o comprimento; a largura depende da fôrma do modelo. Se o pé desliza, o calcanhar sobe ou a bolha aparece, o modelo não serve, mesmo no número certo.',
+      },
+      {
+        pergunta: 'Como escolher uma botina feminina confortável?',
+        resposta:
+          'Primeiro a forma: modelo feito para o pé feminino, mais estreito no calcanhar e com espaço para os dedos na biqueira, provado com a meia de trabalho no fim do turno. Depois o peso: quem passa o dia em pé ou caminhando sente cada grama, e biqueira de composite pesa menos que a de aço. A proteção continua sendo a que o CA declara para o risco da atividade.',
       },
       {
         pergunta: 'Como saber o número certo da botina de segurança feminina?',
