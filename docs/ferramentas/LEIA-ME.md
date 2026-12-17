@@ -310,7 +310,9 @@ Para testar antes disso, gerar o build de prévia:
   "Grupo" e "Setor" no cabeçalho, vale Setor em qualquer ordem; linha curta
   com tabulação sem a célula do nome vira nome inteira. "Equipe" sozinha no
   título é nome (pedido do Renato, 06/12); o caso antigo "Equipe é grupo"
-  saiu do teste.
+  saiu do teste. Desde 17/12/2026: "Por setor" com milhar (1.200 e 1.001
+  pessoas, inclusive nos pendentes) e o texto da grade com o tipo de calçado
+  do teste quando não há modelo; os dois falhavam no código anterior.
   Reprova a reserva calculada sobre pessoas e o arredondamento para baixo.
 - `qa-grade-equipe.mjs` — navegador real, 34 percursos em 360, 390, 412 e
   1280 px: os mesmos casos, lista por pessoa com duplicado e linha fora da

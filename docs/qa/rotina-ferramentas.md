@@ -735,3 +735,41 @@ especialistas; fecha a segunda volta da fila.
   janela de um item a 640×320 com 200%; rótulos mais vagos que a mensagem
   ("Solicitar atendimento" em 14 rotas, "Ver opções" onde a mensagem pede
   orientação); 3M "Consultar disponibilidade" com o Renato.
+
+**17/12/2026 — rodada 19: calculadora de tamanho de botina e grade da
+equipe.** Seis especialistas; abre a terceira volta da fila.
+
+- Botina: depois de um erro na medida, a página ainda rolava até ~1 s e a
+  trava acabava em 650 ms — um segundo toque sem pressa marcava "Para uma
+  equipe", a caixa dos dois pés ou voltava a "Ver como medir" (24 de 97 toques
+  duplos no Pixel 7); agora trava de 1,3 s depois do erro. Com texto a 200%, a
+  mensagem de erro e o "Usar X cm" ficavam abaixo da tela em 320, 360, iPhone
+  13 e celulares deitados: o campo com erro agora rola até o topo, e o título
+  do resultado só reserva o cabeçalho quando ele é fixo.
+- Grade: segundo toque 500–1000 ms depois de trocar de etapa caía numa opção
+  da etapa nova ("Ajustar" duas vezes virava 3 pares por pessoa: 72 pares em
+  vez de 24); a trava de `irPara` passou de 450 ms para 1,2 s. "Por setor"
+  sem milhar (tela, texto e mensagem); a impressão sem modelo saía sem produto
+  e o texto copiado sem o tipo de calçado vindo do teste. A impressão saía com
+  6 a 19 folhas em branco depois da grade (o resto da página era escondido com
+  `visibility` e guardava a altura): agora 1 folha nos três cenários, a 100% e
+  a 200%. A segunda cópia e o segundo CSV não eram anunciados; os avisos dos
+  campos falavam a cada tecla (até 32 alertas na grade grande) e agora falam
+  uma vez depois da pausa; Adicionar e Remover na lista passam a ser
+  anunciados.
+- Contas conferidas: botina, 1.751 links e 24.454 comparações pelo auditor,
+  0 erro; grade, 360 casos e 23.459 comparações, 0 erro de conta (o único
+  defeito foi o milhar do setor). Mobile: 54 percursos da grade em 9 aparelhos,
+  0 rolagem lateral, 0 alvo abaixo de 44 px, 0 contraste abaixo do mínimo.
+- Testes ajustados: `qa-grade-equipe-logica` com o milhar do setor e o tipo de
+  calçado no texto (os dois falhavam no código anterior).
+- Pendente: botina — foco em "Para mim" parcialmente fora da tela; rótulos da
+  ilustração não crescem com o texto; dois pés vazios marcam só o esquerdo;
+  "2 6", "26 4" e "25 85" lidos sem aviso; "1800" e "26,4mm" com mensagem
+  pouco clara; link de pés diferentes usa o maior pé. Grade — Remover ou
+  Adicionar a menos de 700 ms é ignorado; ajustes da reserva por numeração se
+  perdem ao alternar o tipo; "Numeração a confirmar" e "Quantas pessoas tem a
+  equipe" recusam "3x", "25000" e "200000" sem aviso; foco pelo Tab
+  parcialmente fora da tela em 32 de 3.113 paradas (AAA); dúvidas de regra
+  para o Renato (pessoa sem número vira pendente, ordem dos setores, setores
+  fora do CSV e da impressão, faixa "40–40", "1.000" recusado no campo).
