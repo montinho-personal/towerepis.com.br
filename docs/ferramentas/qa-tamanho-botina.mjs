@@ -74,8 +74,9 @@ async function caso(c, vp) {
       const alerta = p.locator('[role="alert"]')
       await alerta.waitFor({ timeout: 3000 }).catch(() => {})
       if (!(await alerta.count())) problemas.push(`${nome}: "${x}" não mostrou erro`)
-      // O erro trava a ferramenta por 650ms contra duplo toque (QA de 05/12 e 08/12).
-      await p.waitForTimeout(700)
+      // O erro trava a ferramenta contra duplo toque: 650 ms desde 05/12 e
+      // 1,3 s desde 17/12 (a página ainda rola depois do erro).
+      await p.waitForTimeout(1400)
     }
     await p.getByRole('button', { name: /Usar 26,4 cm/ }).click()
     await p.waitForTimeout(700)

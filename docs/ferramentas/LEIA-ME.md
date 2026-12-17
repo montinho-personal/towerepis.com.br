@@ -295,6 +295,9 @@ Para testar antes disso, gerar o build de prévia:
   de etapa, de cada erro e da caixa "dois pés" (trava contra duplo toque); o
   teste espera 700 ms nesses pontos. Sem a espera, o clique seguinte do
   Playwright é engolido e o teste falha sem defeito no site (08/12/2026).
+  Desde 17/12/2026 espera 1,4 s entre um erro e o próximo toque: a trava
+  depois do erro passou a 1,3 s, e com a espera antiga de 700 ms o segundo
+  "Calcular" era ignorado de propósito (falso positivo do teste, não do site).
 
 ## Calculadora de grade de numeração da equipe
 
