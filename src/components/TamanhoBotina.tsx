@@ -536,7 +536,14 @@ function Campo({
             const el = e.currentTarget
             // Celular deitado passa de 768 px de largura e ficava de fora: o
             // campo com o erro saía 13 px abaixo da tela (QA de 14/12).
-            if (window.innerWidth < 768 || window.innerHeight < 500) setTimeout(() => el.scrollIntoView({ block: 'center', behavior: suave() }), 250)
+            // Com erro, o campo vai ao topo: centralizado, a mensagem e o
+            // "Usar 26,4 cm" ficavam abaixo da tela com texto a 200% (até 279 px
+            // a 320 px, QA de 17/12).
+            if (window.innerWidth < 768 || window.innerHeight < 500)
+              setTimeout(() => {
+                const comErro = el.getAttribute('aria-invalid') === 'true'
+                el.scrollIntoView({ block: comErro ? 'start' : 'center', behavior: suave() })
+              }, 250)
           }}
           aria-invalid={erro ? true : undefined}
           aria-describedby={erro ? `${msg} ${dica}` : dica}
@@ -627,7 +634,7 @@ function Resultado({
     <section aria-labelledby="etapa" data-resultado={e.tipo}>
       <div className="border border-ink bg-paper">
         <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule px-[min(1.5rem,5vw)] py-4">
-          <h2 id="etapa" ref={titulo} tabIndex={-1} className="eyebrow scroll-mt-28 outline-none">
+          <h2 id="etapa" ref={titulo} tabIndex={-1} className="eyebrow scroll-mt-4 outline-none [@media(min-height:40rem)]:scroll-mt-28">
             Numeração estimada
           </h2>
           <span className="max-w-full border border-rule-strong px-2 py-1 font-display [overflow-wrap:anywhere] text-xs font-bold uppercase tracking-wide text-ink-2">
