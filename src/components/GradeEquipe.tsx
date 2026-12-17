@@ -678,6 +678,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
   // Adicionar e Remover moviam o foco certo, mas nada confirmava a ação para
   // o leitor de tela (QA de 17/12). Limpa antes para repetir a mesma frase.
   const [acao, setAcao] = useState('')
+  const contar = (n: number) => (n === 0 ? 'A lista ficou vazia.' : n === 1 ? 'Agora é 1 pessoa.' : `Agora são ${pessoas(n)}.`)
   function anunciar(texto: string) {
     setAcao('')
     window.setTimeout(() => setAcao(texto), 100)
@@ -697,7 +698,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
       ],
     })
     const total = estado.pessoas.length + 1
-    anunciar(`Entrou na lista: ${nome.trim() || `pessoa ${total}`}, numeração ${numero === 'pendente' ? 'pendente' : numero}. Agora são ${pessoas(total)}.`)
+    anunciar(`Entrou na lista: ${nome.trim() || `pessoa ${total}`}, numeração ${numero === 'pendente' ? 'pendente' : numero}. ${contar(total)}`)
     setNome('')
     // O número e o grupo ficam: a próxima pessoa costuma ser do mesmo setor.
     nomeRef.current?.focus()
@@ -905,7 +906,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
                     if (Date.now() - ultimoRemover < 700) return
                     ultimoRemover = Date.now()
                     mudar({ pessoas: estado.pessoas.filter((x) => x.id !== p.id) })
-                    anunciar(`Saiu da lista: ${p.nome || `pessoa ${i + 1}`}. Agora são ${pessoas(estado.pessoas.length - 1)}.`)
+                    anunciar(`Saiu da lista: ${p.nome || `pessoa ${i + 1}`}. ${contar(estado.pessoas.length - 1)}`)
                     // O botão sumia com a linha e o foco caía no <body> (QA de 03/12):
                     // vai para o Remover seguinte, o anterior ou o campo do nome.
                     requestAnimationFrame(() => {
