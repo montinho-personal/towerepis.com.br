@@ -273,6 +273,9 @@ repetição.
 - Desde 27/11/2026 a ferramenta ignora resposta dada menos de 450ms depois da
   anterior (trava de duplo clique). O `qa-qual-calcado.mjs` espera 500ms entre
   respostas; com 150ms, como antes, ele mesmo passava por duplo clique e falhava.
+  Desde 18/12/2026 a trava vale 1,2 s depois de cada resposta, do Voltar e do
+  Refazer, e a tela de incômodos ignora toque no primeiro 1,2 s: o teste
+  espera 1.300ms entre respostas.
 
 ## Calculadora de tamanho de botina
 

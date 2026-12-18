@@ -785,6 +785,11 @@ equipe.** Seis especialistas; abre a terceira volta da fila.
   cresciam com o texto a 200% (22,4 px a 320, efeito do teto em vw da rodada
   17): agora 38–45 px no celular. Link compartilhado punha o foco num título
   fora da tela, e o primeiro Tab pulava o "Pular para o conteúdo" e o menu.
+  Toque sem pressa (550–1000 ms) depois de responder caía na pergunta
+  seguinte e a respondia sem a pessoa ver ("Às vezes" no óleo virava "pé
+  dentro de líquido"; 12 casos no computador e 16 no Pixel 7), e o segundo
+  toque em "Refazer o teste" escolhia uma atividade (24 de 24): trava de
+  1,2 s depois de cada resposta, do Refazer e na tela de incômodos.
 - Orçamento: caracteres de preenchimento (U+3164, U+2800, U+115F, U+1160,
   U+FFA0, U+034F, U+180E, U+061C) criavam seção vazia, "Cidade: ㅤ" e linha em
   branco no item (80 de 80 combinações) — mesma lista do campo "Outro". As
@@ -798,7 +803,8 @@ equipe.** Seis especialistas; abre a terceira volta da fila.
   4.011 comparações mais 21 verificações dirigidas, 0 divergência.
 - Testes ajustados: `qa-qual-calcado-logica` com as duas regras novas e
   `qa-orcamento-logica` com os oito caracteres (os três falhavam no código
-  anterior).
+  anterior); `qa-qual-calcado` espera 1,3 s entre respostas, por causa da
+  trava nova.
 - Pendente para o Renato: calor em obra e campo dá "Botina" (o artigo diz que
   a botina atrapalha no calor); incômodo "pé cansado" ou "dor" não sobe o
   conforto; a mensagem não leva o requisito de perfuração, o aviso de

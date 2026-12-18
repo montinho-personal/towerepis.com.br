@@ -270,7 +270,11 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       if (campo !== 'incomodos') {
         const agora = Date.now()
         if (agora - ultimaResposta.current < 500) return
-        ultimaResposta.current = agora
+        // Um toque sem pressa (550–1000 ms) depois de responder caía numa opção
+        // da pergunta seguinte, que a pessoa não viu: "Às vezes" no óleo virava
+        // "pé dentro de líquido" no piso (QA de 18/12). Trava de 1,2 s, como o
+        // Voltar.
+        ultimaResposta.current = agora + 700
       }
       if (!iniciou.current) {
         iniciou.current = true
@@ -319,6 +323,11 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
   }
 
   function refazer() {
+    // O segundo toque em "Refazer" caía numa atividade da pergunta 1 (24 de 24
+    // com 450–1000 ms, QA de 18/12): a mesma trava de 1,2 s.
+    const agora = Date.now()
+    if (agora - ultimaResposta.current < 500) return
+    ultimaResposta.current = agora + 700
     rastrearFerramentaReiniciada(FERRAMENTA)
     setR({ incomodos: undefined })
     setPasso(0)
@@ -664,7 +673,8 @@ const Incomodos = forwardRef<HTMLHeadingElement, { selecionados: Incomodo[]; onC
     // 450ms das respostas não cobria esta tela.
     const montou = useRef(Date.now())
     function alternar(v: Incomodo) {
-      if (Date.now() - montou.current < 550) return
+      // 1,2 s desde 18/12, como as respostas.
+      if (Date.now() - montou.current < 1200) return
       setLista((atual) => {
         if (v === 'nenhum') return atual.includes('nenhum') ? [] : ['nenhum']
         const sem = atual.filter((i) => i !== 'nenhum')

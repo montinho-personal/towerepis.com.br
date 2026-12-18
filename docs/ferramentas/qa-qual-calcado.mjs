@@ -67,7 +67,9 @@ async function percorrer(nomeCaminho, respostas, viewport) {
     // não lê a pergunta e responde nesse tempo; o teste precisa do mesmo ritmo.
     // 600ms: a tela dos incômodos ignora toque nos primeiros 550ms (QA de
     // 09/12: com 500 o primeiro incômodo se perdia e o teste não via).
-    await p.waitForTimeout(600)
+    // 1.300ms desde 18/12/2026: a trava passou a 1,2 s depois de cada
+    // resposta, contra o toque sem pressa que caía na pergunta seguinte.
+    await p.waitForTimeout(1300)
     if ((await pergunta.count()) !== 1) { problemas.push(`${nomeCaminho}: tela sem h2#pergunta único`); break }
     const focado = await p.evaluate(() => document.activeElement?.id === 'pergunta')
     anterior = await pergunta.textContent()
