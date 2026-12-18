@@ -3789,8 +3789,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'O que exigir de um fornecedor de EPI antes de fechar: CA na proposta, descrição do que foi aprovado, reposição e troca de numeração. Com os sinais de risco.',
     publicado: '2026-09-05',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-18',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Compra',
     blocos: [
       {
@@ -3990,9 +3990,9 @@ export const ARTIGOS: Artigo[] = [
           'Na ordem: CA vigente de cada item, informado na proposta; descrição do CA que cubra o risco da sua atividade; grade de numeração e prazo de reposição; política de troca por escrito; quem responde a dúvida técnica; e o prazo de entrega na sua cidade. Preço só é comparável depois disso, entre itens equivalentes.',
       },
       {
-        pergunta: 'Posso revender EPI?',
+        pergunta: 'Onde comprar EPI para revender?',
         resposta:
-          'Pode, desde que o equipamento tenha Certificado de Aprovação vigente: a NR-6 só permite pôr à venda EPI com a indicação do CA. Na compra para revenda, vale pedir o número do CA de cada item ao fornecedor e conferir na consulta oficial antes de receber o estoque.',
+          'Do fabricante ou importador, que detém o CA, ou de uma distribuidora ou atacado que trabalhe com aquela linha. O fabricante costuma exigir pedido mínimo; o atacado vende por caixa fechada, o que serve para revenda e sobra para equipe. Em qualquer caso, a NR-6 só permite pôr à venda EPI com a indicação do Certificado de Aprovação: peça o CA de cada item e confira na consulta oficial antes de receber o estoque.',
       },
       {
         pergunta: 'Vale pedir amostra antes de fechar?',

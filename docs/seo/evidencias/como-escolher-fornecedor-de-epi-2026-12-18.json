@@ -1,0 +1,81 @@
+{
+ "data": "2026-12-18",
+ "como-escolher-fornecedor-de-epi": {
+  "busca": "como escolher fornecedor de epi",
+  "autocompletar_de": "fornecedor de epi",
+  "autocompletar": [
+   "fornecedor de epi atacado",
+   "fornecedor de epis para revenda",
+   "fornecedor de epis em são paulo",
+   "fornecedor de epi rio de janeiro",
+   "fornecedor de epi perto de mim",
+   "fornecedor de epi em belo horizonte",
+   "fornecedor de epi recife",
+   "fornecedor de epi em salvador",
+   "fornecedor de epi em curitiba",
+   "fornecedor de epi campinas",
+   "fornecedor de epi sorocaba",
+   "fornecedor de epi em minas gerais",
+   "fornecedor de epi porto alegre",
+   "fornecedor de epi em santos",
+   "fornecedor de epi rio grande do sul"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Onde comprar EPIs para revender?",
+   "Qual empresa fornece EPIs?",
+   "Quem é o maior fornecedor de EPIs do Brasil?",
+   "Qual é o EPI mais vendido?"
+  ],
+  "outras_pesquisas": [
+   "Loja de EPI próximo a mim",
+   "EPI direto da fábrica",
+   "Equipamentos de Segurança EPI",
+   "Fornecedor de EPI atacado",
+   "Fornecedores de EPI",
+   "EPIs de segurança"
+  ],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Super EPI",
+    "titulo": "Super EPI: Equipamentos de Proteção Individual e EPI com CA"
+   },
+   {
+    "pos": 2,
+    "fonte": "Volk do Brasil",
+    "titulo": "Fornecedores de EPI: como escolher parceiros confiáveis"
+   },
+   {
+    "pos": 3,
+    "fonte": "Astro Distribuidora",
+    "titulo": "Astro Distribuidora: Tudo O Que Você Precisa em EPIs!"
+   },
+   {
+    "pos": 4,
+    "fonte": "Danny EPI",
+    "titulo": "Saiba como escolher o melhor fornecedor de EPIs e manter sua equipe em segurança"
+   },
+   {
+    "pos": 5,
+    "fonte": "extremeseguranca.com.br",
+    "titulo": "Fornecedores de EPI: Como Escolher os Melhores para Sua Empresa - Extrema Segurança"
+   },
+   {
+    "pos": 6,
+    "fonte": "JGB | Equipamentos de Segurança",
+    "titulo": "Como escolher um fornecedor de EPIs para operações de alto risco?"
+   },
+   {
+    "pos": 7,
+    "fonte": "Loja do EPI",
+    "titulo": "ATACADO"
+   },
+   {
+    "pos": 8,
+    "fonte": "OnSafety",
+    "titulo": "Como escolher o melhor fornecedor de EPI?"
+   }
+  ]
+ }
+}
