@@ -773,3 +773,36 @@ equipe.** Seis especialistas; abre a terceira volta da fila.
   parcialmente fora da tela em 32 de 3.113 paradas (AAA); dúvidas de regra
   para o Renato (pessoa sem número vira pendente, ordem dos setores, setores
   fora do CSV e da impressão, faixa "40–40", "1.000" recusado no campo).
+
+**18/12/2026 — rodada 20: qual calçado e orçamento.** Seis especialistas.
+
+- Qual calçado: com eletricidade "não sei", a biqueira saía "Aço ou
+  composite" (24 de 90 casos), enquanto a página promete listar o que
+  confirmar em vez de adivinhar — agora "Composite, ou aço se não houver risco
+  elétrico". Em piso molhado o cabedal caía no padrão "couro ou microfibra",
+  contra o FAQ da própria página ("cabedal que não absorve") — agora pede
+  material que não absorve água. Os títulos das perguntas e do resultado não
+  cresciam com o texto a 200% (22,4 px a 320, efeito do teto em vw da rodada
+  17): agora 38–45 px no celular. Link compartilhado punha o foco num título
+  fora da tela, e o primeiro Tab pulava o "Pular para o conteúdo" e o menu.
+- Orçamento: caracteres de preenchimento (U+3164, U+2800, U+115F, U+1160,
+  U+FFA0, U+034F, U+180E, U+061C) criavam seção vazia, "Cidade: ㅤ" e linha em
+  branco no item (80 de 80 combinações) — mesma lista do campo "Outro". As
+  células da grade cortavam o último algarismo de números de 5 dígitos
+  ("1000" na tela para 10000): agora mínimo de 3,5rem. A segunda cópia (e a
+  segunda falha de cópia) não era anunciada. Os três links de "Em dúvida
+  sobre o que pedir?" tinham 21 px de altura (agora 44 px). O seletor vazio
+  cortava "Selecione a categoria" a 200% (agora "Selecione", sob o rótulo).
+- Contas conferidas: qual calçado, 684 casos e 22.978 comparações, mais 684
+  mensagens e 11 links clicados, 0 erro de conta; orçamento, 340 orçamentos e
+  4.011 comparações mais 21 verificações dirigidas, 0 divergência.
+- Testes ajustados: `qa-qual-calcado-logica` com as duas regras novas e
+  `qa-orcamento-logica` com os oito caracteres (os três falhavam no código
+  anterior).
+- Pendente para o Renato: calor em obra e campo dá "Botina" (o artigo diz que
+  a botina atrapalha no calor); incômodo "pé cansado" ou "dor" não sobe o
+  conforto; a mensagem não leva o requisito de perfuração, o aviso de
+  eletricidade, o cabedal nem o conforto; o texto do "Outro" não vai no link
+  compartilhado; "1.200" com ponto é recusado no orçamento; item sem
+  categoria é pulado e a mensagem renumera ("03" na tela vira "2)"); reenvio
+  em menos de 1 s depois de editar é ignorado; não há total geral do pedido.

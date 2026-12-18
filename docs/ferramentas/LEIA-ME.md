@@ -254,6 +254,9 @@ repetição.
   Desde 15/12/2026, mais três: insuficiente com pé dentro de líquido, frase
   da leveza da biqueira citando resposta não dada e "turno molhado" com piso
   seco (as três falhavam no código anterior).
+  Desde 18/12/2026, mais duas: eletricidade "não sei" não libera aço, e piso
+  molhado não cai no cabedal padrão de couro; as duas falhavam no código
+  anterior (76.545 e 19.368 combinações).
 - `qa-orcamento-logica.mjs` — não abre navegador: transpila
   `src/lib/whatsapp.ts` e confere a leitura das quantidades, a grade com
   valores inválidos e 5.000 orçamentos sorteados (semente 20261127) contra a
@@ -262,7 +265,10 @@ repetição.
   "Quantidade: 1 par" passava dentro de "Quantidade: 1 pares". Desde 15/12/2026,
   também milhar em cada número da grade ("40x1.200"), zeros à esquerda
   ("000001" vale 1) e nome ou observação só com caractere invisível, que não
-  pode criar seção vazia.
+  pode criar seção vazia. Desde 18/12/2026, oito caracteres de preenchimento
+  e invisíveis (U+3164, U+2800, U+034F, U+180E, U+115F, U+1160, U+FFA0,
+  U+061C) em nome, empresa, cidade, observação e descrição do item; falhavam
+  no código anterior.
 
 - Desde 27/11/2026 a ferramenta ignora resposta dada menos de 450ms depois da
   anterior (trava de duplo clique). O `qa-qual-calcado.mjs` espera 500ms entre
