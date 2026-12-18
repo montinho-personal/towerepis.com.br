@@ -356,7 +356,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'atividade' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-4 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-4 text-[length:min(1.5rem,calc(7vw+0.5rem))] focus:outline-none sm:text-3xl">
               Onde você trabalha?
             </h2>
             <p className="mt-2 text-sm text-ink-3">Não precisa saber termos técnicos. Nas perguntas de impacto, perfuração, eletricidade e produto químico dá para responder “não sei”.</p>
@@ -443,7 +443,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'para' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-4 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-4 text-[length:min(1.5rem,calc(7vw+0.5rem))] focus:outline-none sm:text-3xl">
               O calçado é para você ou para uma equipe?
             </h2>
           </legend>
@@ -454,7 +454,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'equipe' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-4 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="scroll-mt-4 text-[length:min(1.5rem,calc(7vw+0.5rem))] focus:outline-none sm:text-3xl">
               Quantas pessoas, mais ou menos?
             </h2>
           </legend>
@@ -471,7 +471,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'impacto' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[length:min(1.5rem,calc(7vw+0.5rem))] focus:outline-none sm:text-3xl">
               <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeImpacto /></span>
               <span>Existe risco de algo pesado cair ou prensar o seu pé?</span>
             </h2>
@@ -484,7 +484,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'perfuracao' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[length:min(1.5rem,calc(7vw+0.5rem))] focus:outline-none sm:text-3xl">
               <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconePerfuracao /></span>
               <span>Há material pontiagudo no chão?</span>
             </h2>
@@ -497,7 +497,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'piso' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[length:min(1.5rem,calc(7vw+0.5rem))] focus:outline-none sm:text-3xl">
               <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeAgua /></span>
               <span>Como é o piso onde você passa a maior parte do dia?</span>
             </h2>
@@ -519,7 +519,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'oleo' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[length:min(1.5rem,calc(7vw+0.5rem))] focus:outline-none sm:text-3xl">
               <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeOleo /></span>
               <span>Tem óleo, graxa ou gordura no piso?</span>
             </h2>
@@ -540,7 +540,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'eletricidade' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[length:min(1.5rem,calc(7vw+0.5rem))] focus:outline-none sm:text-3xl">
               <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeEletricidade /></span>
               <span>Você trabalha próximo a eletricidade?</span>
             </h2>
@@ -553,7 +553,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'quimico' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[length:min(1.5rem,calc(7vw+0.5rem))] focus:outline-none sm:text-3xl">
               <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeQuimico /></span>
               <span>Tem contato com produto químico?</span>
             </h2>
@@ -576,7 +576,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'jornada' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[length:min(1.5rem,calc(7vw+0.5rem))] focus:outline-none sm:text-3xl">
               <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeCaminhada /></span>
               <span>Como é o seu dia em pé?</span>
             </h2>
@@ -598,7 +598,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       {tela.id === 'calor' && (
         <fieldset>
           <legend className="w-full">
-            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+            <h2 id="pergunta" ref={foco} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[length:min(1.5rem,calc(7vw+0.5rem))] focus:outline-none sm:text-3xl">
               <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeCalor /></span>
               <span>O ambiente é muito quente?</span>
             </h2>
@@ -674,7 +674,7 @@ const Incomodos = forwardRef<HTMLHeadingElement, { selecionados: Incomodo[]; onC
     return (
       <fieldset>
         <legend className="w-full">
-          <h2 id="pergunta" ref={ref} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl">
+          <h2 id="pergunta" ref={ref} tabIndex={-1} className="flex scroll-mt-4 items-start gap-3 text-[length:min(1.5rem,calc(7vw+0.5rem))] focus:outline-none sm:text-3xl">
             <span className="mt-1 hidden shrink-0 text-tower-red min-[24rem]:block"><IconeConforto /></span>
             <span>O que mais incomoda em calçado de trabalho?</span>
           </h2>
@@ -743,8 +743,12 @@ function Resultado({
   const foco = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
-    foco.current?.focus({ preventScroll: true })
-    if (rolar && foco.current) rolarAte(foco.current)
+    // Link compartilhado (rolar=false): o foco ia para o título fora da tela e
+    // o primeiro Tab pulava o "Pular para o conteúdo" e o menu (QA de 18/12).
+    if (rolar && foco.current) {
+      foco.current.focus({ preventScroll: true })
+      rolarAte(foco.current)
+    }
     // Estado na URL, para o botão de compartilhar e para voltar depois.
     const qs = serializar(r)
     window.history.replaceState(null, '', `${CAMINHO}?${qs}`)
@@ -775,7 +779,7 @@ function Resultado({
   return (
     <div className="max-w-3xl hyphens-auto [overflow-wrap:anywhere]" data-ferramenta={FERRAMENTA} data-resultado={res.familia.chave}>
       <p className="eyebrow eyebrow-red">Seu perfil de calçado</p>
-      <h2 ref={foco} tabIndex={-1} className="mt-3 scroll-mt-4 text-[min(1.5rem,7vw)] focus:outline-none sm:text-3xl lg:text-4xl [@media(min-height:40rem)]:scroll-mt-28">
+      <h2 ref={foco} tabIndex={-1} className="mt-3 scroll-mt-4 text-[length:min(1.5rem,calc(7vw+0.5rem))] focus:outline-none sm:text-3xl lg:text-4xl [@media(min-height:40rem)]:scroll-mt-28">
         {res.insuficiente ? 'Seu cenário precisa de uma avaliação mais específica' : res.familia.nome}
       </h2>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-2">

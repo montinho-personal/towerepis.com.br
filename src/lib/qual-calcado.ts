@@ -375,6 +375,14 @@ export function calcular(r: Respostas): Resultado {
       ].filter(Boolean) as string[]
       const lista = motivos.length > 1 ? `${motivos.slice(0, -1).join(', ')} e ${motivos[motivos.length - 1]}` : motivos[0]
       porque.push(`Com ${lista}, a leveza da biqueira passa a valer.`)
+    } else if (r.eletricidade === 'nao-sei') {
+      // Com eletricidade "não sei", o aço aparecia liberado enquanto a lista
+      // pedia confirmar a eletricidade (auditoria de 18/12): a página promete
+      // listar o que confirmar em vez de adivinhar.
+      biqueira = {
+        nome: 'Composite, ou aço se não houver risco elétrico',
+        frase: 'O aço conduz eletricidade; a biqueira sem metal protege igual quando atende ao requisito. Confirmada a ausência de risco elétrico, o aço volta a ser opção.',
+      }
     } else {
       biqueira = {
         nome: 'Aço ou composite',
@@ -440,6 +448,9 @@ export function calcular(r: Respostas): Resultado {
   const cabedalPartes: string[] = []
   if (r.piso === 'submerso') cabedalPartes.push('material de peça única, sem costura, como PVC ou borracha')
   if (r.quimico === 'limpeza') cabedalPartes.push('material que não absorve e aguenta a limpeza frequente')
+  // Piso molhado caía no padrão "couro ou microfibra", contra o FAQ da própria
+  // página, que pede cabedal que não absorve (auditoria de 18/12).
+  else if (molhado) cabedalPartes.push('material que não absorve água: couro comum encharca, e o hidrofugado resiste só por um tempo')
   if (r.quimico === 'oleo-solvente' || temOleo) cabedalPartes.push('resistência a óleo, graxa e solvente')
   if (r.quimico === 'forte') cabedalPartes.push('resistência ao produto específico, confirmada na tabela do fabricante — a compatibilidade varia de produto para produto')
   if (r.quimico === 'nao-sei') cabedalPartes.push('compatibilidade com o produto, a confirmar pela ficha de segurança dele')

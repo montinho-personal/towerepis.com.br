@@ -70,6 +70,9 @@ for (const calor of ['sim', 'nao']) for (const incomodos of INCS) {
   if (leveza && ((/calor/.test(leveza) && calor !== 'sim') || (/em pé/.test(leveza) && jornada !== 'pe-intenso') || (/peso/.test(leveza) && !incomodos.includes('peso')))) v('leveza da biqueira cita resposta não dada', ex)
   if (piso === 'seco' && !incomodos.includes('molhar') && /turno é molhado/.test(s.conforto.frase)) v('conforto fala em turno molhado com piso seco', ex)
   if (s.insuficiente && piso === 'submerso') v('insuficiente com pé dentro de líquido (a categoria já é bota)', ex)
+  // Auditoria de 18/12/2026.
+  if (eletricidade === 'nao-sei' && /^Aço/.test(bq)) v('eletricidade não sei com aço liberado', ex)
+  if ((piso === 'sempre' || piso === 'as-vezes') && !s.insuficiente && /couro ou microfibra/.test(s.cabedal.frase)) v('piso molhado com cabedal padrão de couro', ex)
   for (const a of ['porque', 'alertas', 'confirmar']) if (new Set(s[a]).size !== s[a].length) v(`frase duplicada em ${a}`, ex)
   const m = q.mensagemWhatsApp({ ...r, para: 'equipe', equipe: '300+', atividadeOutro: 'x'.repeat(80) }, s)
   maior = Math.max(maior, m.length); if (m.length > 1400) v('mensagem acima de 1400', ex)
