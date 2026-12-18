@@ -158,7 +158,10 @@ export const QUANTIDADE_MAX = 99999
  * U+200B criava a seção "QUEM ESTÁ PEDINDO" com uma linha em branco
  * (auditoria de 15/12). No meio do texto nada sai, para não partir emoji.
  */
-const INVISIVEL_NA_PONTA = /^[\s\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]+|[\s\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]+$/g
+// Os de preenchimento (U+3164, U+2800, U+115F, U+1160, U+FFA0), o U+034F, o
+// U+180E, o U+061C e os U+17B4/5 ainda passavam (QA de 18/12): a mesma lista
+// do campo "Outro" do Qual calçado.
+const INVISIVEL_NA_PONTA = /^[\s\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2069\u2800\u3164\uFEFF\uFFA0]+|[\s\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2069\u2800\u3164\uFEFF\uFFA0]+$/g
 export const aparar = (s: string) => s.replace(INVISIVEL_NA_PONTA, '')
 
 export function quantidadeValida(texto: string | undefined): number | null {

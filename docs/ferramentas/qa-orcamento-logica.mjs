@@ -49,6 +49,12 @@ const item = (x) => ({ id: 'i', categoria: 'Calçado de segurança', descricao: 
   }
   const inv = w.mensagemCotacao({ ...base, nome: '\u200b', observacao: ' \u200b ', itens: [item({ categoria: 'Luvas', quantidade: '2' })] })
   if (/QUEM ESTÁ PEDINDO|OBSERVAÇÃO/.test(inv)) f(`seção vazia com caractere invisível: ${inv}`)
+  // QA de 18/12/2026: caracteres de preenchimento e invisíveis fora da lista
+  // antiga criavam seção vazia, "Cidade: ㅤ" e linha em branco no item.
+  for (const ch of ['\u3164', '\u2800', '\u034F', '\u180E', '\u115F', '\u1160', '\uFFA0', '\u061C']) {
+    const x = w.mensagemCotacao({ ...base, nome: ch, empresa: ch, cidade: ch, observacao: ch, itens: [item({ categoria: 'Luvas', quantidade: '2', descricao: ch })] })
+    if (/QUEM ESTÁ PEDINDO|OBSERVAÇÃO|Cidade:/.test(x) || x.includes(ch)) f(`caractere U+${ch.codePointAt(0).toString(16).toUpperCase()} passou: ${JSON.stringify(x)}`)
+  }
   // QA de 15/12/2026: milhar também em cada número da grade.
   const mil = w.mensagemCotacao({ ...base, itens: [item({ numeracao: { 40: '1200', 41: '3' } })] })
   if (!mil.includes('Numeração: 40x1.200, 41x3 (1.203 pares)')) f(`milhar na grade: ${mil}`)
