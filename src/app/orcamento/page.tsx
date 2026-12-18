@@ -82,19 +82,19 @@ export default function Cotacao() {
 
             <div className="border border-rule p-[min(1.5rem,5vw)]">
               <p className="eyebrow">Em dúvida sobre o que pedir?</p>
-              <ul className="mt-4 space-y-3 text-[0.95rem]">
+              <ul className="mt-3 space-y-1 text-[0.95rem]">
                 <li>
-                  <Link href="/calcados/comparativo/" className="underline underline-offset-4">
+                  <Link href="/calcados/comparativo/" className="inline-flex min-h-11 items-center underline underline-offset-4">
                     Preciso de biqueira ou não?
                   </Link>
                 </li>
                 <li>
-                  <Link href="/para-seu-trabalho/" className="underline underline-offset-4">
+                  <Link href="/para-seu-trabalho/" className="inline-flex min-h-11 items-center underline underline-offset-4">
                     Ver o que se usa na minha profissão
                   </Link>
                 </li>
                 <li>
-                  <Link href="/encontrar-epi/" className="underline underline-offset-4">
+                  <Link href="/encontrar-epi/" className="inline-flex min-h-11 items-center underline underline-offset-4">
                     Responder 3 perguntas e descobrir
                   </Link>
                 </li>

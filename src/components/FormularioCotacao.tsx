@@ -152,15 +152,20 @@ export function FormularioCotacao() {
     try {
       await navigator.clipboard.writeText(mensagem)
       setFalhaCopia(false)
-      setCopiado(true)
-      // Copiar de novo reinicia o tempo do aviso (QA de 09/12).
+      // Copiar de novo reinicia o tempo do aviso (QA de 09/12). Limpa antes:
+      // a mesma frase de novo não era anunciada ao leitor de tela (QA de 18/12).
+      setCopiado(false)
       window.clearTimeout(relogioCopia.current)
-      relogioCopia.current = window.setTimeout(() => setCopiado(false), 2500)
+      relogioCopia.current = window.setTimeout(() => {
+        setCopiado(true)
+        relogioCopia.current = window.setTimeout(() => setCopiado(false), 2500)
+      }, 100)
     } catch {
       // Com a mensagem longa, este é o único caminho que sobra: falhar calado
       // deixava o cliente sem saída.
       setCopiado(false)
-      setFalhaCopia(true)
+      setFalhaCopia(false)
+      window.setTimeout(() => setFalhaCopia(true), 100)
     }
   }
 
@@ -230,7 +235,9 @@ export function FormularioCotacao() {
                     }
                     className={campo}
                   >
-                    <option value="">Selecione a categoria</option>
+                    {/* "Selecione a categoria" saía "Selecione a" com texto a
+                        200% no celular (QA de 18/12); o rótulo já diz o quê. */}
+                    <option value="">Selecione</option>
                     {CATEGORIAS_COTACAO.map((c) => (
                       <option key={c.valor} value={c.valor}>
                         {c.rotulo}
@@ -277,7 +284,7 @@ export function FormularioCotacao() {
                           Preencha só as que precisar. Se for um par só, marque 1 na sua
                           numeração.
                         </p>
-                        <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2 sm:grid-cols-8">
+                        <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(3.5rem,1fr))] gap-2 sm:grid-cols-8">
                           {NUMERACOES.map((n) => (
                             <label key={n} className="block">
                               <span className="block text-center font-display text-xs font-bold text-ink-2">
