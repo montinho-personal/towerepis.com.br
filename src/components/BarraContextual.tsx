@@ -285,7 +285,10 @@ export function BarraContextual() {
             <span className="hidden sm:inline">{barra.rotulo}</span>
             <span className="sm:hidden">WhatsApp</span>
             {/* A partir de 640px o rótulo não diz "WhatsApp" (QA de 10/12). */}
-            <span className="sr-only"> (<span className="hidden sm:inline">WhatsApp, </span>abre em nova aba)</span>
+            {/* Com o span escondido dentro, o nome saía "WhatsApp ( abre em nova
+                aba)" (QA de 19/12): duas frases inteiras, uma por largura. */}
+            <span className="sr-only sm:hidden"> (abre em nova aba)</span>
+            <span className="sr-only hidden sm:inline"> (WhatsApp, abre em nova aba)</span>
           </a>
 
           <button

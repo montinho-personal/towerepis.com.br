@@ -136,7 +136,8 @@
      palavra maior que a linha partia sem hífen — "orçame|nto" a 320 px com
      texto a 200% (QA de 15/12). Só ali: no computador o título não hifeniza. */
   @media (max-width: 30rem) {
-    h1, h2, h3 { hyphens: auto; }
+    /* .eyebrow: "ESCREVE|U" a 320 px com texto a 200% (QA de 19/12). */
+    h1, h2, h3, .eyebrow { hyphens: auto; }
   }
 
   /* Foco visível de verdade — requisito de acessibilidade, não detalhe. */

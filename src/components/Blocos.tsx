@@ -487,9 +487,11 @@ export function Ponte({
   return (
     <Link
       href={href}
-      className="group flex items-center justify-between gap-6 border border-rule bg-paper-2 p-6 transition-colors hover:border-ink"
+      // Com texto a 200%, a seta e os recuos deixavam uma coluna de 54 a 146 px
+      // e as palavras partiam sem hífen — "Respon|da" (QA de 19/12).
+      className="group flex items-center justify-between gap-[min(1.5rem,4vw)] border border-rule bg-paper-2 p-[min(1.5rem,5vw)] transition-colors hover:border-ink"
     >
-      <div>
+      <div className="min-w-0 hyphens-auto">
         <p className="eyebrow">{rotulo}</p>
         <p className="mt-2 font-display text-lg font-bold group-hover:text-tower-red">
           {texto}
