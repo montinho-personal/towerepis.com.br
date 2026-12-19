@@ -5493,8 +5493,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'Como limpar e conservar calçado de segurança: a rotina de dois minutos, o que nunca fazer com couro e solado, e por que alternar pares faz durar mais.',
     publicado: '2026-09-11',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-19',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Calçados',
     blocos: [
       {
@@ -5559,6 +5559,11 @@ export const ARTIGOS: Artigo[] = [
             'Couro',
             'Pano úmido com sabão neutro, por fora, e secagem à sombra.',
             'Imersão, máquina de lavar, água sanitária e solvente. Ressecam, endurecem e atacam a costura.',
+          ],
+          [
+            'Nobuck e camurça (o couro aveludado da botina amarela)',
+            'Escova macia ou borracha própria, com o par seco. Mancha leve sai com pano só úmido, sem esfregar.',
+            'Graxa, cera e hidratante de couro liso, que empastam e escurecem; água em excesso e escova dura molhada, que mancham o acabamento.',
           ],
           [
             'Microfibra e sintético',
@@ -5673,6 +5678,11 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'Graxa e hidratante de couro servem em calçado de trabalho?',
         resposta:
           'Em couro liso, um produto próprio para couro ajuda a evitar ressecamento e trinca. Em nobuck, camurça e microfibra, não: o acabamento é outro e o produto empasta. E nada disso vai no solado, porque qualquer coisa oleosa ali reduz a aderência.',
+      },
+      {
+        pergunta: 'Como limpar botina amarela de nobuck ou camurça?',
+        resposta:
+          'A seco, com escova macia ou borracha própria para esse couro, e só depois de o par secar por completo. Mancha leve sai com pano apenas úmido, sem esfregar. Graxa, cera e hidratante de couro liso não servem: empastam o acabamento aveludado e escurecem a cor.',
       },
       {
         pergunta: 'Como tirar o cheiro do calçado?',

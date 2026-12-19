@@ -1,0 +1,64 @@
+{
+ "data": "2026-12-19",
+ "como-limpar-e-conservar-calcado-de-seguranca": {
+  "busca": "como limpar botina de segurança",
+  "autocompletar_de": "como limpar botina",
+  "autocompletar": [
+   "como limpar botina de couro",
+   "como limpar botina de camurça",
+   "como limpar botina de couro marrom",
+   "como limpar botina de segurança",
+   "como limpar botina de couro amarelo",
+   "como limpar botina nobuck",
+   "como limpar botina zebu",
+   "como limpar botina de couro camurça",
+   "como limpar botina new holland",
+   "como limpar botina amarela",
+   "como limpar botina marrom",
+   "como limpar botina garotti",
+   "como limpar botina don diego",
+   "como limpar botina com vinagre",
+   "como limpar botina marluvas"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Como limpar botina de trabalho?",
+   "Como deixar a botina de couro brilhando?",
+   "Qual produto devo usar para limpar botina de couro?",
+   "Como deixar a botina preta?"
+  ],
+  "outras_pesquisas": [],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "SegurAveiro",
+    "titulo": "Cuidados com Botas Militares: Durabilidade e Desempenho"
+   },
+   {
+    "pos": 2,
+    "fonte": "7mboots.com.br",
+    "titulo": "Como cuidar e conservar suas botas - 7M Boots"
+   },
+   {
+    "pos": 3,
+    "fonte": "toworkfor",
+    "titulo": "Guia de cuidados e manutenção - Calçado de segurança | proteção"
+   },
+   {
+    "pos": 4,
+    "fonte": "usepassato.com.br",
+    "titulo": "https://usepassato.com.br/blogs/noticias/como-limp..."
+   },
+   {
+    "pos": 5,
+    "fonte": "pt.sinyangshoes.com",
+    "titulo": "Como limpar sapatos de seguro de trabalho? - Notícia"
+   },
+   {
+    "pos": 6,
+    "fonte": "Pinterest · marialucia1394",
+    "titulo": "Como limpar sapatos de diferentes materiais e tecidos (GUIA)"
+   }
+  ]
+ }
+}
