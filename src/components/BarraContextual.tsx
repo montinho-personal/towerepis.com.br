@@ -18,8 +18,10 @@ import { IconeWhatsApp } from './Icones'
  * o círculo verde fazia — atalho sempre disponível — e faz o que ele não
  * fazia: dizer POR QUE falar agora.
  *
- * NÃO GUARDA NADA. O fechamento vive em estado de React: sobrevive à
- * navegação dentro do site e some num recarregamento. Dava para persistir em
+ * NÃO GUARDA NADA. O fechamento vive em estado de React: vale para a página
+ * em que a pessoa fechou, e a barra volta na rota seguinte, ao voltar no
+ * histórico e num recarregamento (efeito "Rota nova, barra nova"; comentário
+ * corrigido no QA de 19/12). Dava para persistir em
  * sessionStorage, e eu não persisti de propósito. Desde que o GA4 entrou, o
  * site grava uma coisa no navegador: a resposta ao banner de consentimento —
  * e é só. Somar um segundo registro para lembrar que alguém fechou uma barra
