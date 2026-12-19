@@ -153,10 +153,17 @@ export function Medicao() {
     window.setTimeout(() => {
       raiz.style.pointerEvents = ''
     }, 700)
-    setAviso(
-      novo === 'aceito'
-        ? 'Resposta registrada: medição aceita. Dá para mudar na política de cookies.'
-        : 'Resposta registrada: medição recusada. Dá para mudar na política de cookies.',
+    // Limpa antes: a mesma resposta depois de "Apagar minha resposta" deixava
+    // o texto igual e o leitor de tela não ouvia nada (QA de 19/12).
+    setAviso('')
+    window.setTimeout(
+      () =>
+        setAviso(
+          novo === 'aceito'
+            ? 'Resposta registrada: medição aceita. Dá para mudar na política de cookies.'
+            : 'Resposta registrada: medição recusada. Dá para mudar na política de cookies.',
+        ),
+      100,
     )
   }, [])
 
@@ -241,10 +248,15 @@ function Banner({ onResponder: responderFora }: { onResponder: (e: Estado) => vo
     responderFora(e)
     if (!tinhaFoco) return
     requestAnimationFrame(() => {
+      // Quem chegou ao banner pelo Tab a partir do rodapé tinha o foco jogado
+      // para o <main>, inteiro acima da tela (QA de 19/12): vai para a região
+      // que está na tela, o rodapé, quando o conteúdo já ficou para trás.
       const main = document.getElementById('conteudo')
-      if (!main) return
-      if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1')
-      main.focus({ preventScroll: true })
+      const rodape = document.querySelector('footer')
+      const alvo = main && main.getBoundingClientRect().bottom <= 0 && rodape ? rodape : main
+      if (!alvo) return
+      if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1')
+      alvo.focus({ preventScroll: true })
     })
   }
 

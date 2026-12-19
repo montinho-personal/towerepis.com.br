@@ -60,6 +60,10 @@ export function ControleConsentimento() {
       setEstado(e)
       const bannerAberto = !!document.querySelector('[aria-labelledby="consentimento-titulo"]')
       if (proprio.current || !bannerAberto) setAnuncio(textoDoEstado(e))
+      // Respondido pelo banner, a frase anterior ficava na região e o cursor
+      // virtual lia "ainda não respondeu" logo abaixo de "Você aceitou" (QA de
+      // 19/12): a região se esvazia.
+      else setAnuncio('')
       proprio.current = false
     })
   }, [])
