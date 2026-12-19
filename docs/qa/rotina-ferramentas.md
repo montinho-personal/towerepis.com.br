@@ -812,3 +812,38 @@ equipe.** Seis especialistas; abre a terceira volta da fila.
   compartilhado; "1.200" com ponto é recusado no orçamento; item sem
   categoria é pulado e a mensagem renumera ("03" na tela vira "2)"); reenvio
   em menos de 1 s depois de editar é ignorado; não há total geral do pedido.
+
+**19/12/2026 — rodada 21: barra/WhatsApp e consentimento.** Seis
+especialistas; fecha a terceira volta da fila.
+
+- Barra e WhatsApp: o nome acessível do verde saía "WhatsApp ( abre em nova
+  aba)" no celular (136 de 160 medições), com um espaço sobrando — agora duas
+  frases inteiras, uma por largura. Com texto a 200%, os cartões "Sua rotina é
+  diferente?" e "Compra para uma equipe?" das 7 profissões partiam palavras
+  sem hífen ("Respon|da"), e os rótulos em caixa-alta também ("ESCREVE|U"):
+  recuos com teto pela largura e hifenização em tela estreita. O comentário do
+  componente dizia que o fechamento sobrevivia à navegação; vale só para a
+  página (corrigido o comentário, não o comportamento).
+- Consentimento: a mesma resposta dada de novo no banner, depois de "Apagar
+  minha resposta", não era anunciada (10 de 10 cenários); o status do controle
+  ficava com "ainda não respondeu" logo abaixo de "Você aceitou"; quem chegava
+  ao banner pelo Tab a partir do rodapé tinha o foco jogado para o <main>
+  inteiro acima da tela — agora vai para o rodapé, que está na tela.
+- Contas conferidas: barra, 1.070 links pelo auditor e 1.072 pelo QA em 130
+  rotas, 0 erro de número, codificação ou contexto; consentimento, cerca de
+  1.040 cargas e 9.800 comparações em três estados, com navegação, voltar,
+  recarregar e mudança de resposta, 0 cookie, host ou evento sem aceite, 1
+  page_view por página.
+- Pendente: com texto a 200%, o verde da barra fica em parte dentro da área
+  que rola a 568×320 deitado e a 320×568 na cozinha (mesma raiz do 320×480);
+  Shift+Tab com rolagem suave deixa o foco até 100 px sob a barra (AAA; 0 com
+  movimento reduzido); WhatsApp do cabeçalho e do rodapé com menos de 44 px de
+  altura (AAA); depois de "Apagar", o banner só é alcançado depois de 37 a 39
+  Tabs; responder pelo teclado no meio da página sobe o foco ao início do
+  conteúdo (decisão de 28/11); fechar a barra pelo teclado leva o próximo Tab
+  ao topo. Para o Renato: cada evento vai duas vezes à fila de medição
+  (objeto e gtag), risco de contagem dupla que só dá para medir com o GA no
+  ar; a trava de 1 s do WhatsApp vale para o site todo; o banner ignora
+  resposta nos primeiros 500 ms; mensagem da enfermagem fala só em calçado;
+  salina cita só o RN; hub de ferramentas fala só em equipe; três rótulos da
+  barra mais específicos ou mais vagos que a mensagem.
