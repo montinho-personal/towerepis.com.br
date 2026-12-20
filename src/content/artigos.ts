@@ -10616,8 +10616,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'O que separa EPI de EPC, a ordem que a NR-1 manda seguir, exemplos de proteção coletiva por risco e por que o EPI é a última camada, não a primeira.',
     publicado: '2026-10-24',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-20',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Normas',
     blocos: [
       {
@@ -10682,6 +10682,7 @@ export const ARTIGOS: Artigo[] = [
           ['Poeira, fumo e vapor', 'Exaustão e ventilação no ponto de geração', 'Respirador com o filtro certo'],
           ['Partícula projetada', 'Proteção na máquina, anteparo', 'Óculos ou protetor facial'],
           ['Piso escorregadio', 'Drenagem, limpeza, piso antiderrapante', 'Calçado com solado antiderrapante'],
+          ['Agente químico ou biológico, em laboratório e serviço de saúde', 'Capela de exaustão, cabine de segurança biológica, coletor rígido para material perfurocortante', 'Luva, avental, óculos ou protetor facial, respirador'],
         ],
       },
       {
@@ -10764,6 +10765,11 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'O EPC dispensa o EPI?',
         resposta:
           'Pode dispensar, quando controla o risco por completo. O artigo 166 da CLT manda fornecer EPI sempre que as medidas de ordem geral não ofereçam completa proteção, e a NR-1 manda usar EPI quando a proteção coletiva for inviável, insuficiente, estiver em implantação ou em caráter complementar ou emergencial.',
+      },
+      {
+        pergunta: 'A proteção coletiva é obrigação de quem?',
+        resposta:
+          'Da empresa. A NR-1 põe no empregador a implementação das medidas de prevenção, e a proteção coletiva é o degrau que vem logo depois de eliminar o risco. O mesmo vale para o EPI que completa a proteção: o artigo 166 da CLT obriga a fornecê-lo gratuitamente. Ao trabalhador, pela NR-6, cabe usar o EPI para a finalidade a que se destina e cuidar da guarda e da conservação.',
       },
       {
         pergunta: 'EPC precisa de Certificado de Aprovação?',
