@@ -58,13 +58,13 @@ async function caso(c, vp) {
 
   await p.getByRole('button', { name: /Começar/ }).click()
   await p.waitForFunction(() => document.querySelector('h2#etapa')?.textContent?.includes('Quanto mede'))
-  await p.waitForTimeout(1300)
+  await p.waitForTimeout(1700)
   // Na etapa 2 o foco vai direto ao campo: quem usa teclado digita sem Tab.
   if (!(await p.evaluate(() => document.activeElement?.id === 'medida'))) problemas.push(`${nome}: foco não foi para o campo da medida`)
 
   if (c.esq) {
     await p.getByLabel(/Medi os dois pés/).check()
-    await p.waitForTimeout(1300) // a caixa também trava a ferramenta (QA de 08/12)
+    await p.waitForTimeout(1700) // a caixa também trava a ferramenta (QA de 08/12)
     await p.fill('#medida-esq', c.esq)
     await p.fill('#medida-dir', c.dir)
   } else if (c.erros) {
@@ -79,7 +79,7 @@ async function caso(c, vp) {
       await p.waitForTimeout(1800)
     }
     await p.getByRole('button', { name: /Usar 26,4 cm/ }).click()
-    await p.waitForTimeout(1300)
+    await p.waitForTimeout(1700)
     if ((await p.inputValue('#medida')) !== '26,4') problemas.push(`${nome}: sugestão de mm não preencheu o campo`)
   } else {
     await p.fill('#medida', c.medida)
@@ -132,7 +132,7 @@ async function caso(c, vp) {
 
   // medir novamente volta ao campo, limpo
   await p.getByRole('button', { name: 'Medir novamente' }).click()
-  await p.waitForTimeout(1300)
+  await p.waitForTimeout(1700)
   if (!(await p.locator('#medida, #medida-esq').count())) problemas.push(`${nome}: "medir novamente" não voltou ao campo`)
 
   // Duplo clique no calcular: um resultado só, sem erro. (O foco não é

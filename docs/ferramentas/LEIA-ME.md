@@ -307,8 +307,8 @@ Para testar antes disso, gerar o build de prévia:
   Desde 17/12/2026 espera 1,4 s entre um erro e o próximo toque: a trava
   depois do erro passou a 1,3 s, e com a espera antiga de 700 ms o segundo
   "Calcular" era ignorado de propósito (falso positivo do teste, não do site).
-  Desde 20/12/2026 a trava de troca de etapa passou a 1,2 s e a de erro a
-  1,7 s: o teste espera 1,3 s e 1,8 s nesses pontos.
+  Desde 20/12/2026 a trava de troca de etapa passou a 1,6 s e a de erro a
+  1,7 s: o teste espera 1,7 s e 1,8 s nesses pontos.
 
 ## Calculadora de grade de numeração da equipe
 

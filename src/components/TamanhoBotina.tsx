@@ -139,12 +139,13 @@ export function TamanhoBotina() {
   // tirava o foco do campo.
   const raiz = useRef<HTMLDivElement>(null)
   const travadaAte = useRef(0)
-  const travar = (ms = 1200) => {
+  const travar = (ms = 1600) => {
     // 650ms: a rolagem suave da troca de etapa dura ~450ms, e um toque logo
     // depois ainda caía em outro controle (QA de 08/12). 1,2 s desde 20/12: um
     // clique sem pressa (650–1500 ms) depois de "Começar", "Medir novamente" ou
     // "Usar 26,4 cm" marcava "Medi os dois pés"; no celular, depois de "Já sei",
-    // caía em "Ver como medir". A mesma trava do Qual calçado e da grade.
+    // caía em "Ver como medir". 1,6 s, a mesma trava da grade: com 1,2 s um
+    // toque a 1,4 s ainda caía na caixa dos dois pés.
     travadaAte.current = performance.now() + ms
   }
   useEffect(() => {

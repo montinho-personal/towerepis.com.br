@@ -855,7 +855,8 @@ equipe.** Seis especialistas; abre a quarta volta da fila.
   "Medir novamente" ou "Usar 26,4 cm" marcava "Medi os dois pés" no
   computador; no Pixel 7 o segundo toque em "Já sei" voltava a "Ver como
   medir" e o de "Calcular" abria "Quero melhorar a estimativa" (10 de 10):
-  trava de troca de etapa de 0,65 para 1,2 s. Depois de erro, um clique a
+  trava de troca de etapa de 0,65 para 1,6 s (com 1,2 s, um toque a 1,4 s
+  ainda caía na caixa). Depois de erro, um clique a
   1,35–1,5 s ainda marcava "Para uma equipe" (8 de 8): trava de 1,3 para 1,7
   s. Deitado com texto a 200% (640×360, iPhone 13), a última linha do erro e
   o "Usar X cm" ficavam abaixo da tela: o fim da mensagem passa a mandar na
@@ -875,7 +876,7 @@ equipe.** Seis especialistas; abre a quarta volta da fila.
   da página e o FAQ, 0 divergência; grade, 116 casos e 21.917 comparações, 0
   divergência de conta (o defeito do "nº 41" é de leitura da lista).
 - Testes ajustados: `qa-grade-equipe-logica` com "nº 41", "N° 43" e "número
-  44" (falhava no código anterior); `qa-tamanho-botina` espera 1,3 s na troca
+  44" (falhava no código anterior); `qa-tamanho-botina` espera 1,7 s na troca
   de etapa e 1,8 s depois de erro, por causa das travas novas.
 - Pendente: botina — exatamente 2 mm do centro dá um número só sem a página
   dizer; duas casas decimais aceitas sem arredondar; números 27 a 33 e 47 a
