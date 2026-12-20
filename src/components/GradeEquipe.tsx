@@ -246,7 +246,14 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
     setAviso('Grade apagada.')
     // Na etapa Equipe a etapa não muda, e o efeito que leva o foco ao título
     // não rodava: o foco caía no <body> (QA de 03/12).
-    requestAnimationFrame(() => document.getElementById('etapa')?.focus({ preventScroll: true }))
+    // O foco ia ao título sem rolar: o título ficava até 10.000 px acima da
+    // tela e a pessoa via só o fim do formulário vazio (QA de 20/12).
+    requestAnimationFrame(() => {
+      const t = document.getElementById('etapa')
+      if (!t) return
+      t.focus({ preventScroll: true })
+      t.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    })
     try {
       window.localStorage.removeItem(CHAVE_LOCAL)
     } catch {}
@@ -1404,16 +1411,18 @@ function ResultadoGrade({
         Grade da sua equipe
       </h2>
 
-      <dl className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,6.5rem),1fr))] border border-ink sm:grid-cols-5">
+      <dl className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] border border-ink sm:grid-cols-5">
         {[
           ['Pessoas com numeração', r.pessoas],
           ['Pares por pessoa', r.paresPorPessoa],
           ['Pares-base', r.base],
           ['Reserva', r.reserva],
         ].map(([k, v]) => (
+          // "156.050" passava da célula com o celular deitado (QA de 20/12):
+          // fonte com teto menor pela largura.
           <div key={k} className="border-b border-r border-rule px-4 py-3">
             <dt className="hyphens-auto text-xs uppercase tracking-wide text-ink-2">{k}</dt>
-            <dd className="mt-1 font-display text-[min(1.5rem,6vw)] font-bold tabular-nums [overflow-wrap:normal]">{Number(v).toLocaleString('pt-BR')}</dd>
+            <dd className="mt-1 font-display text-[min(1.5rem,4.5vw)] font-bold tabular-nums [overflow-wrap:normal]">{Number(v).toLocaleString('pt-BR')}</dd>
           </div>
         ))}
         <div className="col-span-full bg-ink px-4 py-3 text-paper sm:col-span-1">
