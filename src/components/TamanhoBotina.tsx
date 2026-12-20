@@ -139,9 +139,12 @@ export function TamanhoBotina() {
   // tirava o foco do campo.
   const raiz = useRef<HTMLDivElement>(null)
   const travadaAte = useRef(0)
-  const travar = (ms = 650) => {
+  const travar = (ms = 1200) => {
     // 650ms: a rolagem suave da troca de etapa dura ~450ms, e um toque logo
-    // depois ainda caía em outro controle (QA de 08/12).
+    // depois ainda caía em outro controle (QA de 08/12). 1,2 s desde 20/12: um
+    // clique sem pressa (650–1500 ms) depois de "Começar", "Medir novamente" ou
+    // "Usar 26,4 cm" marcava "Medi os dois pés"; no celular, depois de "Já sei",
+    // caía em "Ver como medir". A mesma trava do Qual calçado e da grade.
     travadaAte.current = performance.now() + ms
   }
   useEffect(() => {
@@ -200,8 +203,10 @@ export function TamanhoBotina() {
   function falhar(campo: 'unico' | 'esq' | 'dir', leitura: Exclude<Leitura, { ok: true }>) {
     // O erro entra acima do botão e o foco no campo rola a página até ~1 s
     // depois: um segundo toque sem pressa caía em "Para uma equipe", na caixa
-    // dos dois pés ou em "Ver como medir" (QA de 17/12). Trava de 1,3 s.
-    travar(1300)
+    // dos dois pés ou em "Ver como medir" (QA de 17/12). Trava de 1,3 s, e de
+    // 1,7 s desde 20/12: no computador, um clique a 1350–1500 ms ainda caía em
+    // "Para uma equipe".
+    travar(1700)
     // vez muda a cada tentativa: o alerta remonta e o leitor de tela anuncia
     // de novo o mesmo erro (QA de 11/12).
     setErro({ campo, leitura, vez: Date.now() })
@@ -692,7 +697,9 @@ function Resultado({
 
       {dif && dif.diferenca >= 0.5 && (
         <p className="mt-4 border-l-4 border-ink bg-paper-2 px-4 py-3 text-[0.95rem]">
-          Seus pés têm {formatarCm(dif.diferenca)} cm de diferença. É comum. A numeração vem do
+          {/* "16,0 cm de diferença. É comum." com 18 e 34 cm (QA de 20/12). */}
+          Seus pés têm {formatarCm(dif.diferenca)} cm de diferença.{' '}
+          {dif.diferenca > 1 ? 'Antes de comprar, vale medir de novo os dois, para conferir.' : 'É comum.'} A numeração vem do
           maior, e a prova se faz com os dois pés calçados.
         </p>
       )}
@@ -867,7 +874,8 @@ function Resultado({
       {!b2b && (
         <p className="mt-6 text-[0.95rem] text-ink-2">
           Comprando para uma equipe?{' '}
-          <Link href="/ferramentas/grade-de-numeracao/" className="font-semibold underline underline-offset-4 hover:text-tower-red" onClick={() => rastrearCta('grade-equipe', CAMINHO)}>
+          {/* Levava à grade sem a família do teste de calçado (QA de 20/12). */}
+          <Link href={`/ferramentas/grade-de-numeracao/${estado.calcado ? `?calcado=${estado.calcado}` : ''}`} className="font-semibold underline underline-offset-4 hover:text-tower-red" onClick={() => rastrearCta('grade-equipe', CAMINHO)}>
             Monte a grade de numeração
           </Link>{' '}
           e envie o pedido pronto.
