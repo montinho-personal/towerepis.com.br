@@ -847,3 +847,42 @@ especialistas; fecha a terceira volta da fila.
   resposta nos primeiros 500 ms; mensagem da enfermagem fala só em calçado;
   salina cita só o RN; hub de ferramentas fala só em equipe; três rótulos da
   barra mais específicos ou mais vagos que a mensagem.
+
+**20/12/2026 — rodada 22: calculadora de tamanho de botina e grade da
+equipe.** Seis especialistas; abre a quarta volta da fila.
+
+- Botina: um segundo clique sem pressa (0,65–1,5 s) depois de "Começar",
+  "Medir novamente" ou "Usar 26,4 cm" marcava "Medi os dois pés" no
+  computador; no Pixel 7 o segundo toque em "Já sei" voltava a "Ver como
+  medir" e o de "Calcular" abria "Quero melhorar a estimativa" (10 de 10):
+  trava de troca de etapa de 0,65 para 1,2 s. Depois de erro, um clique a
+  1,35–1,5 s ainda marcava "Para uma equipe" (8 de 8): trava de 1,3 para 1,7
+  s. Deitado com texto a 200% (640×360, iPhone 13), a última linha do erro e
+  o "Usar X cm" ficavam abaixo da tela: o fim da mensagem passa a mandar na
+  rolagem. "16,0 cm de diferença. É comum." com 18 e 34 cm: acima de 1 cm
+  pede medir de novo. O link "Monte a grade" do resultado individual perdia
+  a família do teste de calçado.
+- Grade: "nº 41", "N° 41" ou "número 41" numa célula da lista colada fazia a
+  linha virar cabeçalho — a pessoa sumia sem aviso e as seguintes perdiam
+  nome e setor. O "+" passava de 20.000. "Limpar grade" na etapa 1 deixava o
+  título 1.500 a 10.000 px acima da tela. "156.050" passava da célula do
+  resumo com o celular deitado. Toque a 1,2–1,5 s depois de trocar de etapa
+  ainda mudava opção da etapa nova (12 de 80 no Pixel 7; "Voltar" duas vezes
+  trocava para o modo lista em 14 de 14): trava de 1,2 para 1,6 s. Enter
+  segurado no + e no − repetia ~30 cliques por segundo, e no − da reserva o
+  foco pulava para o + e passava a somar.
+- Contas conferidas: botina, 779 entradas e 7.519 comparações, mais a tabela
+  da página e o FAQ, 0 divergência; grade, 116 casos e 21.917 comparações, 0
+  divergência de conta (o defeito do "nº 41" é de leitura da lista).
+- Testes ajustados: `qa-grade-equipe-logica` com "nº 41", "N° 43" e "número
+  44" (falhava no código anterior); `qa-tamanho-botina` espera 1,3 s na troca
+  de etapa e 1,8 s depois de erro, por causa das travas novas.
+- Pendente: botina — exatamente 2 mm do centro dá um número só sem a página
+  dizer; duas casas decimais aceitas sem arredondar; números 27 a 33 e 47 a
+  51 fora da tabela da página; URL editada à mão com "esq/dir" maiores que
+  "pe" usa o "pe"; "?pe=264" volta à etapa 1 sem a sugestão de mm. Grade —
+  Tab dado 0,9–1,2 s depois de trocar de etapa pode deixar o foco fora da
+  tela (3 de 40, AAA); dúvidas de regra para o Renato: setor diferencia
+  maiúsculas; "1.000" recusado; "não sei" e "a confirmar" viram pendente sem
+  a ajuda dizer; setores fora da cópia, do CSV e da impressão; frase fixa
+  "10 pessoas no 40" na etapa 2.
