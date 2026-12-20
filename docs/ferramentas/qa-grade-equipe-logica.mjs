@@ -298,6 +298,14 @@ for (const lixo of [null, '', '{', '[]', '{"versao":2}', '{"versao":1,"contagem"
   if (v && (v.contagem['40'] || v.contagem['99'] || v.paresPorPessoa > g.PARES_POR_PESSOA_MAX || (v.reserva.tipo === 'percentual' && v.reserva.pct > g.RESERVA_PCT_MAX))) f(`salvo adulterado passou: ${lixo}`)
 }
 
+/* ---- auditoria de 20/12/2026: "nº 41" numa célula virava cabeçalho ---- */
+for (const sep of [';', '\t']) {
+  const t = ['nome;numeração;setor', 'Ana;40;Expedição', 'Bia;nº 41;Logística', 'Caio;42;Expedição', 'Davi;N° 43;Logística', 'Edu;número 44;Logística'].join('\n').replaceAll(';', sep)
+  const r = g.interpretarLista(t)
+  const got = r.pessoas.map((p) => [p.nome, p.numero, p.grupo])
+  eq(got, [['Ana', 40, 'Expedição'], ['Bia', 41, 'Logística'], ['Caio', 42, 'Expedição'], ['Davi', 43, 'Logística'], ['Edu', 44, 'Logística']], `"nº 41" com separador ${JSON.stringify(sep)}`)
+}
+
 /* ---- entradas ---- */
 eq(['', '0', '12', '-1', '1.5', 'abc', '20001', ' 7 '].map((x) => g.lerQuantidade(x)), [0, 0, 12, null, null, null, null, 7], 'lerQuantidade')
 

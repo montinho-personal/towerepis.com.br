@@ -459,7 +459,12 @@ export function interpretarLista(texto: string): Importacao {
     if (!linha) return
     // Com tabulação, só espaços saem das pontas: a tabulação final é a célula
     // vazia do fim e conta como coluna.
-    const brutas = colunas(bruta.includes('\t') ? bruta.replace(/^ +| +$/g, '') : linha)
+    // "nº 41", "N° 41", "número 41" numa célula fazia a linha parecer
+    // cabeçalho: a pessoa sumia sem aviso e as linhas seguintes perdiam nome e
+    // setor (auditoria de 20/12). O prefixo sai e fica o número.
+    const brutas = colunas(bruta.includes('\t') ? bruta.replace(/^ +| +$/g, '') : linha).map((c) =>
+      c.replace(/^\s*(?:n[ºo°]\.?|n[uú]m(?:ero|\.)?|tam(?:anho|\.)?)\s*(\d{2})\s*$/i, '$1'),
+    )
     let partes = brutas.filter(Boolean)
     // Sem separador ("Carlos 40 Expedição"): as palavras viram colunas, e a
     // numeração separa o nome, antes, do grupo, depois.

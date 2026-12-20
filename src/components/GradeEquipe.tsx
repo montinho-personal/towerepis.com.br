@@ -567,7 +567,8 @@ function ModoGrade({
   }
   function passo(n: string, d: number) {
     const atual = estado.contagem[n] ?? 0
-    const novo = Math.max(0, atual + d)
+    // O "+" passava de 20.000 e o campo ia a 20001 (auditoria de 20/12).
+    const novo = Math.min(LIMITE_POR_NUMERO, Math.max(0, atual + d))
     definir(n, String(novo))
     // Em 0 o "−" fica desabilitado e perdia o foco (QA de 03/12): vai ao campo.
     if (novo === 0) requestAnimationFrame(() => document.getElementById(`n-${n}`)?.focus())
@@ -615,7 +616,7 @@ function ModoGrade({
                   aria-describedby={invalido || alto ? `n-${n}-msg` : undefined}
                   className={`${CAMPO_NUM} ${invalido ? 'border-tower-red' : ''}`}
                 />
-                <button type="button" className={BOTAO_PASSO} onClick={() => passo(n, 1)} aria-label={`Mais uma pessoa no ${n}`}>
+                <button type="button" className={BOTAO_PASSO} onClick={() => passo(n, 1)} disabled={q >= LIMITE_POR_NUMERO} aria-label={`Mais uma pessoa no ${n}`}>
                   +
                 </button>
               </div>
