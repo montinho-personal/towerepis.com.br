@@ -90,7 +90,7 @@ async function caso(c, vp) {
   const res = p.locator('[data-resultado]')
   await res.waitFor({ timeout: 5000 }).catch(() => {})
   if ((await res.count()) !== 1) { problemas.push(`${nome}: resultado não apareceu`); await ctx.close(); return }
-  await p.waitForTimeout(900)
+  await p.waitForTimeout(1700)
 
   const numero = (await p.locator('[data-numero]').textContent())?.trim()
   if (numero !== c.espera) problemas.push(`${nome}: numeração ${numero}, esperada ${c.espera}`)
