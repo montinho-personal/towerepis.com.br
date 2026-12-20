@@ -56,7 +56,7 @@ CA do EPI e NCM da botina (outubro e novembro de 2026).
 | 45 | `calcado-de-seguranca-feminino-o-que-muda` | 2026-10-24 | 2026-12-17 (7e2b4db) |
 | 46 | `como-escolher-fornecedor-de-epi` | 2026-10-24 | 2026-12-18 (cf89283) |
 | 47 | `como-limpar-e-conservar-calcado-de-seguranca` | 2026-10-24 | 2026-12-19 (e9d7c5b) |
-| 48 | `epi-e-epc-qual-a-diferenca` | 2026-10-24 | |
+| 48 | `epi-e-epc-qual-a-diferenca` | 2026-10-24 | 2026-12-20 (7c6d1da) |
 | 49 | `epi-elimina-insalubridade` | 2026-10-24 | |
 | 50 | `epi-na-construcao-civil-o-que-a-nr-18-exige` | 2026-10-24 | |
 | 51 | `epi-na-nr-32-o-que-a-norma-exige-em-servicos-de-saude` | 2026-10-24 | |
