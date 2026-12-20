@@ -73,6 +73,12 @@ const ETAPAS: { id: Etapa; rotulo: string }[] = [
 
 const GRUPOS_SUGERIDOS = ['Produção', 'Logística', 'Manutenção', 'Limpeza', 'Cozinha', 'Administrativo', 'Forma feminina']
 
+// Enter segurado no + e no − repetia o clique ~30 vezes por segundo, e no −
+// da reserva o foco pulava para o + e passava a somar (QA de 20/12). Espaço já
+// não repetia.
+const semRepeticao = (e: React.KeyboardEvent) => {
+  if (e.repeat) e.preventDefault()
+}
 const BOTAO_PASSO =
   'flex h-11 w-11 shrink-0 items-center justify-center border border-campo bg-paper font-display text-xl font-bold hover:border-ink hover:bg-paper-2 disabled:opacity-40'
 const CAMPO_NUM =
@@ -206,7 +212,10 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
     // 450 ms cobriam só o toque rápido: um segundo toque "sem pressa" (500 a
     // 1000 ms) caía numa opção da etapa nova e mudava pares por pessoa, modo
     // ou reserva sem a pessoa ver (QA de 17/12). Toque fica bloqueado 1,2 s.
-    window.setTimeout(() => (document.body.style.pointerEvents = ''), 1200)
+    // 1,6 s desde 20/12: a 1,2–1,5 s a página já parou com uma opção sob o
+    // dedo — "Ajustar" duas vezes virava 3 pares por pessoa (72 em vez de 24),
+    // "Voltar" duas vezes trocava para o modo lista (14 de 14 no Pixel 7).
+    window.setTimeout(() => (document.body.style.pointerEvents = ''), 1600)
   }
 
   function gerar() {
@@ -607,7 +616,7 @@ function ModoGrade({
                   {n}
                   <span className="sr-only"> — pessoas que calçam {n}</span>
                 </label>
-                <button type="button" className={BOTAO_PASSO} onClick={() => passo(n, -1)} disabled={q === 0} aria-label={`Menos uma pessoa no ${n}`}>
+                <button type="button" className={BOTAO_PASSO} onKeyDown={semRepeticao} onClick={() => passo(n, -1)} disabled={q === 0} aria-label={`Menos uma pessoa no ${n}`}>
                   −
                 </button>
                 <input
@@ -623,7 +632,7 @@ function ModoGrade({
                   aria-describedby={invalido || alto ? `n-${n}-msg` : undefined}
                   className={`${CAMPO_NUM} ${invalido ? 'border-tower-red' : ''}`}
                 />
-                <button type="button" className={BOTAO_PASSO} onClick={() => passo(n, 1)} disabled={q >= LIMITE_POR_NUMERO} aria-label={`Mais uma pessoa no ${n}`}>
+                <button type="button" className={BOTAO_PASSO} onKeyDown={semRepeticao} onClick={() => passo(n, 1)} disabled={q >= LIMITE_POR_NUMERO} aria-label={`Mais uma pessoa no ${n}`}>
                   +
                 </button>
               </div>
@@ -643,7 +652,7 @@ function ModoGrade({
           Numeração a confirmar
         </label>
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" className={BOTAO_PASSO} onClick={() => {
+          <button type="button" className={BOTAO_PASSO} onKeyDown={semRepeticao} onClick={() => {
               mudar({ pendentes: Math.max(0, estado.pendentes - 1) })
               if (estado.pendentes <= 1) requestAnimationFrame(() => document.getElementById('pendentes')?.focus())
             }} disabled={!estado.pendentes} aria-label="Menos uma pessoa pendente">
@@ -662,7 +671,7 @@ function ModoGrade({
             }}
             className={CAMPO_NUM}
           />
-          <button type="button" className={BOTAO_PASSO} onClick={() => mudar({ pendentes: Math.min(LIMITE_POR_NUMERO, estado.pendentes + 1) })} aria-label="Mais uma pessoa pendente">
+          <button type="button" className={BOTAO_PASSO} onKeyDown={semRepeticao} onClick={() => mudar({ pendentes: Math.min(LIMITE_POR_NUMERO, estado.pendentes + 1) })} aria-label="Mais uma pessoa pendente">
             +
           </button>
         </div>
@@ -1180,7 +1189,7 @@ function EtapaPedido({
                     </span>
                     <button
                       type="button"
-                      className={BOTAO_PASSO}
+                      className={BOTAO_PASSO} onKeyDown={semRepeticao}
                       onClick={(ev) => {
                         porNumero(n, Math.max(0, v - 1))
                         // No 0 o botão desabilita e o foco caía no <body> (QA de
@@ -1197,7 +1206,7 @@ function EtapaPedido({
                       {v}
                     </span>
                     <span className="sr-only" aria-live="polite">{`Reserva no ${n}: ${v}`}</span>
-                    <button type="button" data-mais className={BOTAO_PASSO} onClick={() => porNumero(n, v + 1)} aria-label={`Mais um par de reserva no ${n}`}>
+                    <button type="button" data-mais className={BOTAO_PASSO} onKeyDown={semRepeticao} onClick={() => porNumero(n, v + 1)} aria-label={`Mais um par de reserva no ${n}`}>
                       +
                     </button>
                   </li>
