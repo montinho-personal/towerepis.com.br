@@ -545,7 +545,19 @@ function Campo({
             if (window.innerWidth < 768 || window.innerHeight < 500)
               setTimeout(() => {
                 const comErro = el.getAttribute('aria-invalid') === 'true'
-                el.scrollIntoView({ block: comErro ? 'start' : 'center', behavior: suave() })
+                const aviso = comErro ? document.getElementById(msg) : null
+                if (!aviso) {
+                  el.scrollIntoView({ block: 'center', behavior: suave() })
+                  return
+                }
+                // Campo no topo; se o campo, a dica e a mensagem não cabem
+                // juntos, o fim da mensagem manda: deitado com texto a 200% o
+                // "Usar 26,4 cm" ficava abaixo da tela (QA de 20/12).
+                const margem = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+                const topo = el.getBoundingClientRect().top + window.scrollY - margem
+                const fim = aviso.getBoundingClientRect().bottom + window.scrollY + 8
+                const alvo = fim - topo > window.innerHeight ? fim - window.innerHeight : topo
+                window.scrollTo({ top: alvo, behavior: suave() })
               }, 250)
           }}
           aria-invalid={erro ? true : undefined}
