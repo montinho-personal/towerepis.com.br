@@ -73,6 +73,9 @@ for (const calor of ['sim', 'nao']) for (const incomodos of INCS) {
   // Auditoria de 18/12/2026.
   if (eletricidade === 'nao-sei' && /^Aço/.test(bq)) v('eletricidade não sei com aço liberado', ex)
   if ((piso === 'sempre' || piso === 'as-vezes') && !s.insuficiente && /couro ou microfibra/.test(s.cabedal.frase)) v('piso molhado com cabedal padrão de couro', ex)
+  // Auditoria de 21/12/2026: biqueira a confirmar sem a condição da eletricidade.
+  if (/^(Depende|A confirmar)/.test(bq) && eletricidade === 'sim' && !/sem metal/.test(s.biqueira.frase)) v('biqueira a confirmar sem a regra de eletricidade', ex)
+  if (/^(Depende|A confirmar)/.test(bq) && eletricidade === 'nao-sei' && !/risco elétrico/.test(s.biqueira.frase)) v('biqueira a confirmar sem ressalva de eletricidade não sei', ex)
   for (const a of ['porque', 'alertas', 'confirmar']) if (new Set(s[a]).size !== s[a].length) v(`frase duplicada em ${a}`, ex)
   const m = q.mensagemWhatsApp({ ...r, para: 'equipe', equipe: '300+', atividadeOutro: 'x'.repeat(80) }, s)
   maior = Math.max(maior, m.length); if (m.length > 1400) v('mensagem acima de 1400', ex)

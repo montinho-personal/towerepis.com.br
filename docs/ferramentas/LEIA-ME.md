@@ -257,6 +257,9 @@ repetição.
   Desde 18/12/2026, mais duas: eletricidade "não sei" não libera aço, e piso
   molhado não cai no cabedal padrão de couro; as duas falhavam no código
   anterior (76.545 e 19.368 combinações).
+  Desde 21/12/2026, mais duas: biqueira "Depende…" ou "A confirmar" com
+  eletricidade "sim" precisa citar biqueira sem metal, e com "não sei" a
+  ressalva do risco elétrico; falhavam no código anterior.
 - `qa-orcamento-logica.mjs` — não abre navegador: transpila
   `src/lib/whatsapp.ts` e confere a leitura das quantidades, a grade com
   valores inválidos e 5.000 orçamentos sorteados (semente 20261127) contra a

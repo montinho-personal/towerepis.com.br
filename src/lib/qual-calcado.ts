@@ -397,6 +397,19 @@ export function calcular(r: Respostas): Resultado {
   // confirmar" (QA de 03/12).
   if (r.impacto === 'nao-sei' && biqueira.nome !== 'A confirmar' && !biqueira.nome.startsWith('Sem') && !biqueira.nome.startsWith('Depende'))
     biqueira = { ...biqueira, nome: `${biqueira.nome}, se houver impacto` }
+  // Impacto "não sei" fora das atividades que tendem a ter impacto: o cartão
+  // dizia só "Depende da resposta sobre impacto" ou "A confirmar" e a regra da
+  // eletricidade sumia — inclusive na própria área elétrica (auditoria de
+  // 21/12, 123 casos). A condição vai junto da biqueira a confirmar.
+  if ((biqueira.nome.startsWith('Depende') || biqueira.nome === 'A confirmar') && r.eletricidade !== 'nao')
+    biqueira = {
+      ...biqueira,
+      frase:
+        biqueira.frase +
+        (r.eletricidade === 'sim'
+          ? ' Havendo impacto, prefira biqueira sem metal (composite): em atividade elétrica é a escolha usual.'
+          : ' Havendo impacto, composite; aço só depois de confirmar que não há risco elétrico.'),
+    }
 
   /* ---- perfuração: requisito à parte */
   if (r.perfuracao === 'sim') {
