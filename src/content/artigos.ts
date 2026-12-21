@@ -11494,8 +11494,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'O EPI pode neutralizar a insalubridade e encerrar o adicional, mas entregar não basta: a CLT, a NR-15 e a Súmula 289 do TST exigem uso efetivo e prova pericial.',
     publicado: '2026-10-24',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-21',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Normas',
     blocos: [
       {
@@ -11587,7 +11587,7 @@ export const ARTIGOS: Artigo[] = [
     ],
     fontes: [
       {
-        titulo: 'CLT — Decreto-Lei 5.452/1943, artigos 191, 192 e 194',
+        titulo: 'CLT — Decreto-Lei 5.452/1943, artigos 191 a 194',
         url: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm',
       },
       {
@@ -11628,6 +11628,11 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'Quem comprova que o EPI neutralizou a insalubridade?',
         resposta:
           'A avaliação pericial. Pela NR-15, a eliminação ou neutralização fica caracterizada por avaliação pericial de órgão competente que comprove a inexistência de risco à saúde do trabalhador (item 15.4.1.2).',
+      },
+      {
+        pergunta: 'EPI elimina a periculosidade?',
+        resposta:
+          'A CLT só prevê a neutralização por EPI para a insalubridade (artigo 191). A periculosidade, definida no artigo 193 pela exposição permanente a inflamáveis, explosivos, energia elétrica e outras situações de risco acentuado, não tem regra equivalente: o artigo 194 diz apenas que o adicional cessa com a eliminação do risco. O EPI continua obrigatório nessas atividades, mas a lei não o trata como forma de afastar o adicional de periculosidade.',
       },
       {
         pergunta: 'Dá para receber adicional de insalubridade por dois agentes?',

@@ -1,0 +1,75 @@
+{
+ "data": "2026-12-21",
+ "epi-elimina-insalubridade": {
+  "busca": "epi elimina insalubridade",
+  "autocompletar_de": "epi elimina insalubridade",
+  "autocompletar": [
+   "epi não elimina insalubridade",
+   "epi elimina adicional de insalubridade",
+   "epi elimina periculosidade"
+  ],
+  "pessoas_tambem_perguntam": [
+   "O uso de EPI cobre a insalubridade?",
+   "O uso de EPI neutraliza a periculosidade?",
+   "A empresa é obrigada a pagar insalubridade mesmo fornecendo EPIs?",
+   "O que a NR 32 exige sobre EPIs?"
+  ],
+  "outras_pesquisas": [
+   "Insalubridade ruído tabela",
+   "Fornecimento de EPI não afasta insalubridade jurisprudência",
+   "Insalubridade ruído nr 15",
+   "Insalubridade ruído aposentadoria",
+   "NR 15 insalubridade",
+   "Súmula 80 TST",
+   "Graus de insalubridade",
+   "Súmula 289 do TST",
+   "Adicional de insalubridade",
+   "Tema 555 TST",
+   "NR6",
+   "Súmula 289"
+  ],
+  "visao_de_ia": "veio na busca comum",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Conexão Trabalho",
+    "titulo": "TST reafirma que uso de EPI eficaz afasta insalubridade"
+   },
+   {
+    "pos": 2,
+    "fonte": "TST",
+    "titulo": "Uso eficaz de protetores auriculares afasta pagamento de adicional de insalubridade"
+   },
+   {
+    "pos": 3,
+    "fonte": "Segurança do Trabalho nwn",
+    "titulo": "Fornecimento de EPI elimina o pagamento de insalubridade"
+   },
+   {
+    "pos": 4,
+    "fonte": "Jusbrasil",
+    "titulo": "O EPI elimina a insalubridade? O que diz a lei"
+   },
+   {
+    "pos": 5,
+    "fonte": "Instagram · alexandreferreira_adv",
+    "titulo": "A empresa pode deixar de pagar insalubridade apenas alegando que fornece EPIs? O ..."
+   },
+   {
+    "pos": 6,
+    "fonte": "TRT-MG",
+    "titulo": "Fornecimento de EPI não desobriga empregador de pagar adicional de insalubridade"
+   },
+   {
+    "pos": 7,
+    "fonte": "Kadesh - Calçados Profissionais",
+    "titulo": "O fornecimento do EPI isenta o pagamento de insalubridade?"
+   },
+   {
+    "pos": 8,
+    "fonte": "Consultor Jurídico",
+    "titulo": "Laudo que confirma eficácia de EPI impede pagamento de adicional de insalubridade"
+   }
+  ]
+ }
+}
