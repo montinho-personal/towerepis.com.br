@@ -887,3 +887,42 @@ equipe.** Seis especialistas; abre a quarta volta da fila.
   maiúsculas; "1.000" recusado; "não sei" e "a confirmar" viram pendente sem
   a ajuda dizer; setores fora da cópia, do CSV e da impressão; frase fixa
   "10 pessoas no 40" na etapa 2.
+
+**21/12/2026 — rodada 23: qual calçado e orçamento.** Seis especialistas.
+
+- Qual calçado: com impacto "não sei" fora das atividades que tendem a ter
+  impacto, a biqueira "Depende…" ou "A confirmar" perdia a regra da
+  eletricidade — inclusive na própria área elétrica (123 casos): agora diz
+  "prefira biqueira sem metal" com eletricidade "sim" e "aço só depois de
+  confirmar que não há risco elétrico" com "não sei". Toque a 1,2–1,5 s depois
+  de responder, do Voltar e do Refazer ainda passava em 100% (Voltar trocava
+  "Molhado às vezes" por "pé dentro de líquido"): trava de 1,2 para 1,6 s,
+  como a grade e a botina. Enter segurado no "Outro" abria o campo e enviava
+  vazio (5 de 5): o "Outro" entra na mesma trava e o campo ignora a repetição.
+  O "Outro" partia emoji com junção (👷🏽‍♀️) e aceitava só acento solto, cor
+  de pele ou caracteres de tag: o U+200D fica, e texto sem letra, número ou
+  emoji conta como vazio. A segunda cópia do link compartilhado não era
+  anunciada e o aviso sumia 2,5 s depois do primeiro toque.
+- Orçamento: quatro faixas de invisíveis (seletores de variação, tags,
+  formatação musical e de taquigrafia) criavam seção vazia (20 casos): o
+  filtro passou a usar a propriedade Unicode Default_Ignorable_Code_Point,
+  mais U+2800. Com o celular deitado e texto a 200%, Enter logo depois do Tab
+  em "Remover" deixava o seletor metade abaixo da tela (o scrollIntoView
+  herdava a rolagem suave). A partir de 1024 px o seletor de prazo cortava
+  "Estou levantando preço, sem pressa": o prazo escolhido aparece por extenso
+  em qualquer largura.
+- Contas conferidas: qual calçado, 800 combinações e 33.932 comparações mais
+  12 percursos clicados, 0 erro fora o da biqueira a confirmar; orçamento,
+  335 orçamentos e 3.078 comparações, 0 divergência de conta.
+- Testes ajustados: `qa-qual-calcado-logica` com as duas regras da biqueira a
+  confirmar (falhavam em 130.680 combinações cada no código anterior);
+  `qa-orcamento-logica` com mais cinco invisíveis; `qa-qual-calcado` espera
+  1,7 s entre respostas e depois do "Outro".
+- Pendente: "Início" da trilha com 17 px de altura em todo o site (AA passa);
+  foco pelo Tab no campo "Mais alguma coisa?" até 75 px fora da tela;
+  caracteres de tag no meio do "Outro" ficam; a URL do resultado perde
+  utm_source e gclid. Para o Renato: eletricidade "sim" sem impacto não entra
+  no "por que"; impacto "não sei" em cozinha, limpeza, saúde e serviços dá
+  "ocupacional, a confirmar"; agricultura dá botina; limite de 1.400 conta
+  unidades UTF-16 (emoji de família vale 8); trocar a categoria apaga a
+  quantidade sem aviso; sem limite de itens no orçamento.
