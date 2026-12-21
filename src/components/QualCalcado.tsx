@@ -764,6 +764,7 @@ function Resultado({
     window.history.replaceState(null, '', `${CAMINHO}?${qs}`)
   }, [r])
 
+  const relogioCopia = useRef(0)
   async function compartilhar() {
     rastrearCta('compartilhar-resultado', CAMINHO)
     const url = window.location.href
@@ -777,8 +778,14 @@ function Resultado({
     }
     try {
       await navigator.clipboard.writeText(url)
-      setCopiado(true)
-      setTimeout(() => setCopiado(false), 2500)
+      // A segunda cópia não era anunciada (texto igual) e o aviso sumia 2,5 s
+      // depois da PRIMEIRA (QA de 21/12): limpa, reinicia o tempo e repõe.
+      setCopiado(false)
+      window.clearTimeout(relogioCopia.current)
+      relogioCopia.current = window.setTimeout(() => {
+        setCopiado(true)
+        relogioCopia.current = window.setTimeout(() => setCopiado(false), 2500)
+      }, 100)
     } catch {
       window.prompt('Copie o link:', url)
     }
