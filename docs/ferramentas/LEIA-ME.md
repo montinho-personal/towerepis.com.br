@@ -279,7 +279,8 @@ repetição.
   respostas; com 150ms, como antes, ele mesmo passava por duplo clique e falhava.
   Desde 18/12/2026 a trava vale 1,2 s depois de cada resposta, do Voltar e do
   Refazer, e a tela de incômodos ignora toque no primeiro 1,2 s: o teste
-  espera 1.300ms entre respostas.
+  espera 1.300ms entre respostas. Desde 21/12/2026 a trava é de 1,6 s (também
+  no "Outro") e o teste espera 1.700ms.
 
 ## Calculadora de tamanho de botina
 

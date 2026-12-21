@@ -69,7 +69,8 @@ async function percorrer(nomeCaminho, respostas, viewport) {
     // 09/12: com 500 o primeiro incômodo se perdia e o teste não via).
     // 1.300ms desde 18/12/2026: a trava passou a 1,2 s depois de cada
     // resposta, contra o toque sem pressa que caía na pergunta seguinte.
-    await p.waitForTimeout(1300)
+    // 1.700ms desde 21/12/2026: a trava passou a 1,6 s.
+    await p.waitForTimeout(1700)
     if ((await pergunta.count()) !== 1) { problemas.push(`${nomeCaminho}: tela sem h2#pergunta único`); break }
     const focado = await p.evaluate(() => document.activeElement?.id === 'pergunta')
     anterior = await pergunta.textContent()
@@ -81,7 +82,7 @@ async function percorrer(nomeCaminho, respostas, viewport) {
       await p.getByRole('button', { name: /Ver meu resultado/ }).click()
     } else if (r === 'Outro') {
       await clicar(p, 'Outro')
-      await p.waitForTimeout(600) // o Outro entra na trava de 500ms (QA de 09/12)
+      await p.waitForTimeout(1700) // o Outro entra na trava (500ms em 09/12; 1,6 s desde 21/12)
       await p.fill('#outro', 'lavagem de carros')
       await p.getByRole('button', { name: /Continuar/ }).click()
     } else {

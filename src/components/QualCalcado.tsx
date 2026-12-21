@@ -272,9 +272,10 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
         if (agora - ultimaResposta.current < 500) return
         // Um toque sem pressa (550–1000 ms) depois de responder caía numa opção
         // da pergunta seguinte, que a pessoa não viu: "Às vezes" no óleo virava
-        // "pé dentro de líquido" no piso (QA de 18/12). Trava de 1,2 s, como o
-        // Voltar.
-        ultimaResposta.current = agora + 700
+        // "pé dentro de líquido" no piso (QA de 18/12). Trava de 1,6 s desde
+        // 21/12 (a 1,2–1,5 s ainda passava em 100%), como a grade, a botina
+        // e o Voltar.
+        ultimaResposta.current = agora + 1100
       }
       if (!iniciou.current) {
         iniciou.current = true
@@ -317,17 +318,17 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
     // O Voltar muda de altura de uma tela para outra: um segundo toque sem
     // pressa (520–900 ms) caía na opção que ficou no lugar dele e trocava a
     // resposta, "molhado" virava "pé dentro de líquido" (QA de 15/12). Depois
-    // de voltar, a trava vale 1,2 s.
-    ultimaResposta.current = agora + 700
+    // de voltar, a trava vale 1,6 s (era 1,2 s; QA de 21/12).
+    ultimaResposta.current = agora + 1100
     if (passo > 0) setPasso((p) => p - 1)
   }
 
   function refazer() {
     // O segundo toque em "Refazer" caía numa atividade da pergunta 1 (24 de 24
-    // com 450–1000 ms, QA de 18/12): a mesma trava de 1,2 s.
+    // com 450–1000 ms, QA de 18/12): a mesma trava de 1,6 s.
     const agora = Date.now()
     if (agora - ultimaResposta.current < 500) return
-    ultimaResposta.current = agora + 700
+    ultimaResposta.current = agora + 1100
     rastrearFerramentaReiniciada(FERRAMENTA)
     setR({ incomodos: undefined })
     setPasso(0)
@@ -393,7 +394,9 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
                     // Também conta na trava: dois Enter seguidos enviavam o
                     // campo vazio sem a pessoa ver (QA de 09/12).
                     if (Date.now() - ultimaResposta.current < 500) return
-                    ultimaResposta.current = Date.now()
+                    // + 1,1 s como as respostas: Enter segurado abria o campo e a
+                    // repetição enviava vazio (QA de 21/12).
+                    ultimaResposta.current = Date.now() + 1100
                     // A ancoragem de rolagem do navegador saltava ~209 px quando
                     // o formulário aparecia, e o segundo toque caía no fundo do
                     // formulário (QA de 12/12): desligada até ele montar.
@@ -424,8 +427,12 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
                 // Espaço invisível colado saía como "Outra atividade ()" (QA de 12/12);
                 // U+3164, U+2800, U+034F, U+180E e o separador de linha U+2028
                 // ainda passavam (QA de 15/12).
-                const limpo = outroTexto.replace(/[\u2028\u2029]/g, ' ').replace(/[\u00AD\u034F\u115F\u1160\u17B4\u17B5\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2069\u2800\u3164\uFEFF\uFFA0]/g, '').replace(/^[\s\p{Default_Ignorable_Code_Point}\u2800]+|[\s\p{Default_Ignorable_Code_Point}\u2800]+$/gu, '')
-                responder('atividade', 'outro', { atividadeOutro: limpo || undefined })
+                const limpo = outroTexto.replace(/[\u2028\u2029]/g, ' ').replace(/[\u00AD\u034F\u115F\u1160\u17B4\u17B5\u180E\u200B\u200C\u200E\u200F\u202A-\u202E\u2060-\u2069\u2800\u3164\uFEFF\uFFA0]/g, '').replace(/^[\s\p{Default_Ignorable_Code_Point}\u2800]+|[\s\p{Default_Ignorable_Code_Point}\u2800]+$/gu, '')
+                // O U+200D (junção) fica: tirá-lo partia emoji como 👷🏽‍♀️ em dois
+                // (QA de 21/12). Sem nenhuma letra, número ou emoji — só acento
+                // solto, cor de pele ou invisível — conta como vazio.
+                const temConteudo = /[\p{L}\p{N}\p{Extended_Pictographic}]/u.test(limpo)
+                responder('atividade', 'outro', { atividadeOutro: temConteudo ? limpo : undefined })
               }}
             >
               <label htmlFor="outro" className="block font-display text-sm font-bold">
@@ -437,6 +444,9 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
                 maxLength={80}
                 value={outroTexto}
                 onChange={(e) => setOutroTexto(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && e.repeat) e.preventDefault()
+                }}
                 className="mt-2 w-full border border-campo bg-paper px-4 py-3 text-base"
                 placeholder="Ex.: reforma de móveis, lavagem de carros…"
                 autoComplete="off"
@@ -673,8 +683,8 @@ const Incomodos = forwardRef<HTMLHeadingElement, { selecionados: Incomodo[]; onC
     // 450ms das respostas não cobria esta tela.
     const montou = useRef(Date.now())
     function alternar(v: Incomodo) {
-      // 1,2 s desde 18/12, como as respostas.
-      if (Date.now() - montou.current < 1200) return
+      // 1,6 s desde 21/12, como as respostas.
+      if (Date.now() - montou.current < 1600) return
       setLista((atual) => {
         if (v === 'nenhum') return atual.includes('nenhum') ? [] : ['nenhum']
         const sem = atual.filter((i) => i !== 'nenhum')
