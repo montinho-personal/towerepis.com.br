@@ -424,7 +424,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
                 // Espaço invisível colado saía como "Outra atividade ()" (QA de 12/12);
                 // U+3164, U+2800, U+034F, U+180E e o separador de linha U+2028
                 // ainda passavam (QA de 15/12).
-                const limpo = outroTexto.replace(/[\u2028\u2029]/g, ' ').replace(/[\u00AD\u034F\u115F\u1160\u17B4\u17B5\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2069\u2800\u3164\uFEFF\uFFA0]/g, '').trim()
+                const limpo = outroTexto.replace(/[\u2028\u2029]/g, ' ').replace(/[\u00AD\u034F\u115F\u1160\u17B4\u17B5\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2069\u2800\u3164\uFEFF\uFFA0]/g, '').replace(/^[\s\p{Default_Ignorable_Code_Point}\u2800]+|[\s\p{Default_Ignorable_Code_Point}\u2800]+$/gu, '')
                 responder('atividade', 'outro', { atividadeOutro: limpo || undefined })
               }}
             >

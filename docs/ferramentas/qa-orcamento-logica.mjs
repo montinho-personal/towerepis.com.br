@@ -51,7 +51,7 @@ const item = (x) => ({ id: 'i', categoria: 'Calçado de segurança', descricao: 
   if (/QUEM ESTÁ PEDINDO|OBSERVAÇÃO/.test(inv)) f(`seção vazia com caractere invisível: ${inv}`)
   // QA de 18/12/2026: caracteres de preenchimento e invisíveis fora da lista
   // antiga criavam seção vazia, "Cidade: ㅤ" e linha em branco no item.
-  for (const ch of ['\u3164', '\u2800', '\u034F', '\u180E', '\u115F', '\u1160', '\uFFA0', '\u061C']) {
+  for (const ch of ['\u3164', '\u2800', '\u034F', '\u180E', '\u115F', '\u1160', '\uFFA0', '\u061C', '\uFE0F', '\u{E0020}', '\u{E0001}', '\u{1D173}', '\u{1BCA0}']) {
     const x = w.mensagemCotacao({ ...base, nome: ch, empresa: ch, cidade: ch, observacao: ch, itens: [item({ categoria: 'Luvas', quantidade: '2', descricao: ch })] })
     if (/QUEM ESTÁ PEDINDO|OBSERVAÇÃO|Cidade:/.test(x) || x.includes(ch)) f(`caractere U+${ch.codePointAt(0).toString(16).toUpperCase()} passou: ${JSON.stringify(x)}`)
   }

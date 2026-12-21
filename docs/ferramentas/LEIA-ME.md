@@ -268,7 +268,8 @@ repetição.
   pode criar seção vazia. Desde 18/12/2026, oito caracteres de preenchimento
   e invisíveis (U+3164, U+2800, U+034F, U+180E, U+115F, U+1160, U+FFA0,
   U+061C) em nome, empresa, cidade, observação e descrição do item; falhavam
-  no código anterior.
+  no código anterior. Desde 21/12/2026, mais cinco (U+FE0F, U+E0020, U+E0001,
+  U+1D173, U+1BCA0), que a lista antiga deixava passar.
 
 - Desde 27/11/2026 a ferramenta ignora resposta dada menos de 450ms depois da
   anterior (trava de duplo clique). O `qa-qual-calcado.mjs` espera 500ms entre
