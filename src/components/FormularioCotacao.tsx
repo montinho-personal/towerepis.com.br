@@ -207,7 +207,10 @@ export function FormularioCotacao() {
                       requestAnimationFrame(() => {
                         const el = vizinho ? document.getElementById(`cat-${vizinho.id}`) : botaoAdicionar.current
                         el?.focus({ preventScroll: true })
-                        el?.scrollIntoView({ block: 'nearest' })
+                        // behavior explícito: sem ele herdava o scroll-behavior
+                        // suave do <html>, e com Enter logo depois do Tab o
+                        // seletor ficava metade abaixo da tela (QA de 21/12).
+                        el?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
                       })
                     }}
                     aria-label={`Remover o item ${indice + 1}`}
@@ -401,8 +404,10 @@ export function FormularioCotacao() {
                 </option>
               ))}
             </select>
+            {/* Sem md:hidden: a partir de 1024 px a coluna do prazo é estreita e o
+                seletor cortava "Estou levantando preço, sem pressa" (QA de 21/12). */}
             {prazo && (
-              <p aria-hidden="true" className="mt-1 hyphens-auto text-sm text-ink-2 md:hidden">
+              <p aria-hidden="true" className="mt-1 hyphens-auto text-sm text-ink-2">
                 {prazo}
               </p>
             )}
