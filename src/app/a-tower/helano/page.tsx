@@ -42,7 +42,10 @@ export default function PaginaHelano() {
             separa os dois em nenhum enquadramento — ela está atrás dele em
             todos. Em tamanho pequeno aquilo virava uma mancha escura sem
             sentido; grande o bastante, lê-se como o que é. */}
-        <div className="grid gap-9 sm:grid-cols-[17rem_1fr] sm:items-end sm:gap-12">
+        {/* Coluna da foto com teto pela metade da grade: em 17rem fixos, com
+            texto a 200% ela media 544px e a página rolava para o lado a 640 e
+            768px (QA de 22/12). */}
+        <div className="grid gap-9 sm:grid-cols-[min(17rem,calc(50%-1.5rem))_minmax(0,1fr)] sm:items-end sm:gap-12">
           <Retrato
             src="/fotos/pessoas/helano.jpg"
             alt="Helano, sócio-proprietário da Tower EPI's e técnico de segurança do trabalho, com a mão de Cristina em seu ombro."
