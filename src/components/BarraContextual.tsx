@@ -120,7 +120,7 @@ export function BarraContextual() {
     const observador = new ResizeObserver(() => setAltura(el.getBoundingClientRect().height))
     observador.observe(el)
     return () => observador.disconnect()
-  }, [barra])
+  }, [barra, pathname])
 
   useEffect(() => {
     const alvos = document.querySelectorAll('main a[href*="wa.me"]')
@@ -225,7 +225,12 @@ export function BarraContextual() {
         style={altura ? { height: altura } : undefined}
       />
 
+      {/* `key` pela rota: sem ela, a barra da página anterior fazia a
+          transição de saída (300ms) já com a frase da página nova, inteira à
+          vista no topo dela (QA de 22/12). A rota nova começa com a barra
+          escondida e sem animação. */}
       <div
+        key={pathname}
         ref={caixa}
         role="complementary"
         aria-label="Atendimento rápido"
