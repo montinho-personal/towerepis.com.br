@@ -57,8 +57,15 @@ export function BarraContextual() {
   const pathname = usePathname()
   const barra = barraDaRota(pathname)
 
-  const [visivel, setVisivel] = useState(false)
-  const [fechada, setFechada] = useState(false)
+  // Visível e fechada valem para a rota em que aconteceram. Com booleanos, o
+  // primeiro render da rota nova herdava "visível" da anterior (o reset abaixo
+  // roda só depois do render): a barra nova aparecia no topo da página e
+  // descia, e a impressão `barra_exibida` era contada sem a pessoa rolar
+  // (QA de 22/12).
+  const [visivelEm, setVisivelEm] = useState<string | null>(null)
+  const [fechadaEm, setFechadaEm] = useState<string | null>(null)
+  const visivel = visivelEm === pathname
+  const fechada = fechadaEm === pathname
   const [focoNaBarra, setFocoNaBarra] = useState(false)
   // Duplo toque no Fechar: a barra fica inert na hora e ainda desliza por
   // 300ms, e o segundo toque abria o que estava atrás (QA de 07/12). Por
@@ -94,8 +101,8 @@ export function BarraContextual() {
   // Rota nova, barra nova: quem fechou numa página não fica sem barra no site
   // inteiro. Fechar é "agora não", não é "nunca mais".
   useEffect(() => {
-    setFechada(false)
-    setVisivel(false)
+    setFechadaEm(null)
+    setVisivelEm(null)
   }, [pathname])
 
   // Recolhe perto de um CTA do conteúdo. A margem inferior negativa impede
@@ -143,7 +150,7 @@ export function BarraContextual() {
       // Página curta demais para ter rolagem própria: mostra depois de um
       // tempo de leitura, em vez de nunca.
       const proporcao = rolavel > 200 ? window.scrollY / rolavel : 1
-      if (proporcao >= barra.gatilho) setVisivel(true)
+      if (proporcao >= barra.gatilho) setVisivelEm(pathname)
     }
     const aoRolar = () => {
       if (!pedido) pedido = requestAnimationFrame(avaliar)
@@ -186,7 +193,10 @@ export function BarraContextual() {
     const ativo = document.activeElement
     if (ativo instanceof HTMLElement && ativo !== document.body && !ativo.closest('[aria-label="Atendimento rápido"]')) {
       const r = ativo.getBoundingClientRect()
-      if (r.bottom > window.innerHeight - altura) ativo.scrollIntoView({ block: 'nearest' })
+      // Rolagem imediata: a suave (scroll-behavior do site) ainda corria quando
+      // vinha o Tab seguinte, que perdia a própria rolagem e deixava o foco
+      // inteiro sob a barra com CPU lenta (QA de 22/12).
+      if (r.bottom > window.innerHeight - altura) ativo.scrollIntoView({ block: 'nearest', behavior: 'instant' })
     }
     return () => {
       raiz.style.scrollPaddingBottom = ''
@@ -300,7 +310,7 @@ export function BarraContextual() {
               // pelo teclado volta ao início do conteúdo (QA de 28/11).
               fechouEm.current = Date.now()
               setFocoNaBarra(false)
-              setFechada(true)
+              setFechadaEm(pathname)
               // Teclado, toque ou clique: o foco vai ao início do conteúdo. No
               // toque ia para o <body>, e um leitor de tela que toca perdia o
               // lugar (QA de 10/12).

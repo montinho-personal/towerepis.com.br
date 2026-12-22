@@ -120,14 +120,22 @@ export function limparConsentimento() {
   } catch {
     /* nada a fazer */
   }
+  // Com o armazenamento bloqueado ou cheio não há registro a apagar, o evento
+  // `storage` não dispara e a outra aba, que vivia da memória, seguia medindo
+  // depois de "Apagar minha resposta" (QA de 22/12). O canal avisa também.
+  if (gravacaoFalhou) avisarOutrasAbas(null)
   window.dispatchEvent(new CustomEvent(EVENTO, { detail: null }))
 }
 
 const CANAL = 'tower-consentimento'
-function avisarOutrasAbas(estado: Estado) {
+// O canal entrega a mensagem também aos ouvintes desta mesma aba: o eco
+// chegava depois de o banner fechar e o controle da política anunciava por
+// cima do banner (QA de 22/12). Cada aba assina o que manda e ignora o seu.
+const ESTA_ABA = Math.random().toString(36).slice(2)
+function avisarOutrasAbas(estado: Estado | null) {
   try {
     const c = new BroadcastChannel(CANAL)
-    c.postMessage(estado)
+    c.postMessage({ estado, aba: ESTA_ABA })
     c.close()
   } catch {
     /* navegador sem BroadcastChannel */
@@ -143,10 +151,12 @@ export function ouvirConsentimento(fn: (estado: Estado | null) => void) {
   try {
     canal = new BroadcastChannel(CANAL)
     canal.onmessage = (m) => {
-      if (m.data !== 'aceito' && m.data !== 'recusado') return
-      memoria = m.data
+      const d = m.data as { estado?: unknown; aba?: unknown } | null
+      if (!d || d.aba === ESTA_ABA) return
+      if (d.estado !== 'aceito' && d.estado !== 'recusado' && d.estado !== null) return
+      memoria = d.estado
       gravacaoFalhou = true
-      fn(m.data)
+      fn(d.estado)
     }
   } catch {
     canal = null

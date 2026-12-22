@@ -169,8 +169,12 @@ export function ControleConsentimento() {
 export function apagarCookiesDoGa() {
   if (typeof document === 'undefined') return
   const dominios = [location.hostname, `.${location.hostname}`]
+  // Todos os domínios-pai com pelo menos dois rótulos. Antes só entravam os
+  // dois últimos, e em www.towerepis.com.br isso dava ".com.br", sufixo
+  // público: o _ga de ".towerepis.com.br" nunca saía (QA de 22/12). O
+  // navegador ignora a tentativa num sufixo público, então ela é inofensiva.
   const partes = location.hostname.split('.')
-  if (partes.length > 2) dominios.push(`.${partes.slice(-2).join('.')}`)
+  for (let i = 1; i < partes.length - 1; i++) dominios.push(`.${partes.slice(i).join('.')}`)
 
   for (const bruto of document.cookie.split(';')) {
     const nome = bruto.split('=')[0]?.trim()

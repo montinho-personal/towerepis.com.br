@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { rastrearWhatsApp } from '@/lib/analytics'
 
 /**
- * Dois ajustes do site inteiro, num lugar só (QA das ferramentas de 04/12).
+ * Três ajustes do site inteiro, num lugar só (QA das ferramentas de 04/12).
  *
  * 1. DUPLO CLIQUE NO WHATSAPP (e em todo link que abre nova aba). Dois cliques ou dois toques rápidos num link
  *    de WhatsApp abriam duas abas — em todos os botões do site, menos na barra,
@@ -17,6 +17,14 @@ import { rastrearWhatsApp } from '@/lib/analytics'
  *    página de destino rolava com animação de ~1s desde a posição antiga, e a
  *    barra contextual lia "fim da página" no caminho e ficava no topo. No
  *    popstate a rolagem fica instantânea por um instante.
+ *
+ * 3. ÂNCORA NA MESMA PÁGINA. Clicar num link "#…" nativo ("Pular para o
+ *    conteúdo", sumários) criava uma entrada de histórico sem o estado do
+ *    roteador do Next; depois de ir a outra página e voltar, a URL era a da
+ *    página anterior e a tela continuava a da seguinte (auditoria de 22/12,
+ *    4 de 4). O clique passa a gravar a entrada pelo pushState, que o Next
+ *    acompanha, e faz o resto que o navegador fazia: rola até o alvo e põe o
+ *    ponto de partida do Tab nele.
  */
 export function AjustesNavegacao() {
   useEffect(() => {
@@ -52,10 +60,30 @@ export function AjustesNavegacao() {
         raiz.style.scrollBehavior = ''
       }, 1000)
     }
+    const aoAncora = (ev: MouseEvent) => {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return
+      const a = (ev.target as Element | null)?.closest?.('a[href^="#"]') as HTMLAnchorElement | null
+      if (!a || (a.target && a.target !== '_self')) return
+      let id = ''
+      try {
+        id = decodeURIComponent(a.getAttribute('href')!.slice(1))
+      } catch {
+        return
+      }
+      const alvo = id ? document.getElementById(id) : null
+      if (!alvo) return
+      ev.preventDefault()
+      if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`)
+      alvo.scrollIntoView({ block: 'start' })
+      if (!alvo.matches('a[href], button, input, select, textarea, [tabindex]')) alvo.setAttribute('tabindex', '-1')
+      alvo.focus({ preventScroll: true })
+    }
     document.addEventListener('click', aoClicar, true)
+    document.addEventListener('click', aoAncora)
     window.addEventListener('popstate', aoVoltar)
     return () => {
       document.removeEventListener('click', aoClicar, true)
+      document.removeEventListener('click', aoAncora)
       window.removeEventListener('popstate', aoVoltar)
       window.clearTimeout(relogio)
     }

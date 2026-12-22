@@ -1,5 +1,5 @@
 import { destinoDaRota } from './contexto-rota'
-import type { ContextoWhatsApp } from './whatsapp'
+import { mensagemDoContexto, type ContextoWhatsApp } from './whatsapp'
 import { PROFISSOES } from '@/content/profissoes'
 import { PROTECOES } from '@/content/protecoes'
 import { CALCADOS } from '@/content/calcados'
@@ -548,7 +548,10 @@ export function barraDaRota(pathname: string): Barra | null {
     return {
       // Cozinha e enfermagem mandam mensagem só de calçado; a frase falava em
       // "EPI" (auditoria de 13/12 e 16/12). A frase acompanha a mensagem.
-      chamada: /calçado/i.test(base.mensagem ?? '') && !/\bEPI\b/.test(base.mensagem ?? '')
+      // A profissão não traz mensagem própria, só o contexto: sem a mensagem
+      // do contexto, o teste rodava sobre '' e a frase ficava sempre em "EPI"
+      // (auditoria de 22/12).
+      chamada: soCalcado(base.mensagem ?? mensagemDoContexto(base.contexto))
         ? `Quer ajuda para escolher o calçado de ${profissao.nome.toLowerCase()}?`
         : `Quer ajuda para escolher o EPI de ${profissao.nome.toLowerCase()}?`,
       rotulo: 'Perguntar no WhatsApp',
@@ -606,4 +609,8 @@ export function barraDaRota(pathname: string): Barra | null {
 
   // 8. Padrão inteligente.
   return { ...PADRAO, ...base }
+}
+
+function soCalcado(mensagem: string): boolean {
+  return /calçado/i.test(mensagem) && !/\bEPI\b/.test(mensagem)
 }

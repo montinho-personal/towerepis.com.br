@@ -98,7 +98,10 @@ export function CtaLinha({
       <p className="max-w-lg font-display text-[1.05rem] font-bold leading-snug">
         {texto}
       </p>
-      <div className="shrink-0">
+      {/* Sem shrink-0: com texto a 200% a partir de 640px o botão não cabia
+          ao lado da frase e a página rolava para o lado (QA de 22/12). Agora
+          ele encolhe e o rótulo quebra entre palavras. */}
+      <div className="min-w-0">
         <WhatsAppCta
           contexto={contexto}
           secao={secao}

@@ -34,6 +34,7 @@ export function Medicao() {
   const [estado, setEstado] = useState<Estado | null>(null)
   const [decidiu, setDecidiu] = useState(false)
   const carregado = useRef(false)
+  const respondeuAqui = useRef(false)
 
   // Lê a escolha depois da hidratação. Antes disso o servidor não sabe — e
   // renderizar o banner no HTML estático faria ele piscar para quem já
@@ -47,7 +48,20 @@ export function Medicao() {
     if (inicial !== 'aceito') apagarCookiesDoGa()
     setEstado(inicial)
     setDecidiu(true)
-    return ouvirConsentimento((novo) => setEstado(novo))
+    return ouvirConsentimento((novo) => {
+      // Resposta dada em outra aba com o banner aberto nesta: o banner sumia,
+      // o foco caía no <body> e ninguém anunciava nada; o controle da
+      // política também ficava calado, contando com o banner (QA de 22/12).
+      // Aqui o banner é tratado como se tivesse sido respondido nesta aba.
+      const banner = document.querySelector<HTMLElement>('[aria-labelledby="consentimento-titulo"]')
+      if (banner && novo !== null && !respondeuAqui.current) {
+        const tinhaFoco = banner.contains(document.activeElement)
+        anunciar(novo, ' em outra aba')
+        if (tinhaFoco) requestAnimationFrame(focarDepoisDoBanner)
+      }
+      respondeuAqui.current = false
+      setEstado(novo)
+    })
   }, [])
 
   // Carrega o gtag.js uma única vez, e só com aceite.
@@ -138,7 +152,22 @@ export function Medicao() {
   // O banner some ao responder, e com ele o botão que tinha o foco. Quem usa
   // leitor de tela não ouviria nada; esta região avisa que a escolha valeu.
   const [aviso, setAviso] = useState('')
+  const anunciar = useCallback((novo: Estado, onde = '') => {
+    // Limpa antes: a mesma resposta depois de "Apagar minha resposta" deixava
+    // o texto igual e o leitor de tela não ouvia nada (QA de 19/12).
+    setAviso('')
+    window.setTimeout(
+      () =>
+        setAviso(
+          novo === 'aceito'
+            ? `Resposta registrada${onde}: medição aceita. Dá para mudar na política de cookies.`
+            : `Resposta registrada${onde}: medição recusada. Dá para mudar na política de cookies.`,
+        ),
+      100,
+    )
+  }, [])
   const responder = useCallback((novo: Estado) => {
+    respondeuAqui.current = true
     gravarConsentimento(novo)
     // Recusar no banner também apaga _ga que tenha sobrado de um aceite
     // anterior (versão nova da pergunta, armazenamento limpo à mão). Antes,
@@ -153,19 +182,8 @@ export function Medicao() {
     window.setTimeout(() => {
       raiz.style.pointerEvents = ''
     }, 700)
-    // Limpa antes: a mesma resposta depois de "Apagar minha resposta" deixava
-    // o texto igual e o leitor de tela não ouvia nada (QA de 19/12).
-    setAviso('')
-    window.setTimeout(
-      () =>
-        setAviso(
-          novo === 'aceito'
-            ? 'Resposta registrada: medição aceita. Dá para mudar na política de cookies.'
-            : 'Resposta registrada: medição recusada. Dá para mudar na política de cookies.',
-        ),
-      100,
-    )
-  }, [])
+    anunciar(novo)
+  }, [anunciar])
 
   if (!MEDICAO_CONFIGURADA) return null
   const status = (
@@ -185,6 +203,18 @@ export function Medicao() {
 }
 
 /** Endereço da página sem `?…` nem `#…`. */
+// Quem chegou ao banner pelo Tab a partir do rodapé tinha o foco jogado
+// para o <main>, inteiro acima da tela (QA de 19/12): vai para a região
+// que está na tela, o rodapé, quando o conteúdo já ficou para trás.
+function focarDepoisDoBanner() {
+  const main = document.getElementById('conteudo')
+  const rodape = document.querySelector('footer')
+  const alvo = main && main.getBoundingClientRect().bottom <= 0 && rodape ? rodape : main
+  if (!alvo) return
+  if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1')
+  alvo.focus({ preventScroll: true })
+}
+
 function enderecoSemParametros() {
   return `${window.location.origin}${window.location.pathname}`
 }
@@ -247,17 +277,7 @@ function Banner({ onResponder: responderFora }: { onResponder: (e: Estado) => vo
     const tinhaFoco = !!caixa.current?.contains(document.activeElement)
     responderFora(e)
     if (!tinhaFoco) return
-    requestAnimationFrame(() => {
-      // Quem chegou ao banner pelo Tab a partir do rodapé tinha o foco jogado
-      // para o <main>, inteiro acima da tela (QA de 19/12): vai para a região
-      // que está na tela, o rodapé, quando o conteúdo já ficou para trás.
-      const main = document.getElementById('conteudo')
-      const rodape = document.querySelector('footer')
-      const alvo = main && main.getBoundingClientRect().bottom <= 0 && rodape ? rodape : main
-      if (!alvo) return
-      if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1')
-      alvo.focus({ preventScroll: true })
-    })
+    requestAnimationFrame(focarDepoisDoBanner)
   }
 
   // Foco entra no banner ao aparecer, para quem navega por teclado não ter de

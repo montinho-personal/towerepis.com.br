@@ -80,6 +80,29 @@ for (const rota of rotas) {
   const msg = decodeURIComponent((href.split('text=')[1] || '')).replace(/\s+/g, ' ');
   linhas.push({ rota, tipo: tipo(rota), chamada, rotulo, msg, gatilho, apareceuAntes: antes });
 }
+// Navegação por link com a barra da página anterior à vista: a barra da
+// página nova não pode aparecer no topo dela (QA de 22/12 — aparecia inteira
+// e descia, e a impressão era contada sem rolagem).
+const herdadas = [];
+for (const [de, para] of [['/', '/protecao/maos/'], ['/a-tower/helano/', '/calcados/seguranca/']]) {
+  await p.goto(BASE + de, { waitUntil: 'networkidle' });
+  await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await p.waitForTimeout(1200);
+  const ok = await p.evaluate(async (alvo) => {
+    const a = document.querySelector(`a[href="${alvo}"]`);
+    if (!a) return 'sem link';
+    a.click();
+    const fim = performance.now() + 1500;
+    let vista = 0;
+    while (performance.now() < fim) {
+      await new Promise((r) => requestAnimationFrame(r));
+      const el = document.querySelector('[aria-label="Atendimento rápido"]');
+      if (location.pathname === alvo && window.scrollY === 0 && el && el.getBoundingClientRect().top < window.innerHeight - 4) vista++;
+    }
+    return vista;
+  }, para);
+  if (ok !== 0) herdadas.push(`${de} → ${para}: ${ok === 'sem link' ? 'link não encontrado' : ok + ' quadros com a barra no topo'}`);
+}
 await b.close();
 
 const ativas = linhas.filter(l => !l.silencio);
@@ -90,6 +113,13 @@ const cedo = ativas.filter(l => l.apareceuAntes);
 console.log('\nAPARECEU SEM ROLAGEM (defeito): ' + (cedo.length ? cedo.map(l => l.rota).join(' ') : 'nenhuma'));
 const nunca = ativas.filter(l => l.gatilho === null);
 console.log('NUNCA APARECEU (defeito): ' + (nunca.length ? nunca.map(l => l.rota).join(' ') : 'nenhuma'));
+
+console.log('BARRA HERDADA NA NAVEGAÇÃO (defeito): ' + (herdadas.length ? herdadas.join(' | ') : 'nenhuma'));
+// A frase acompanha a mensagem: mensagem só de calçado não leva frase de
+// "EPI" (a regra de 16/12 nunca pegou as profissões; QA de 22/12).
+const epiSoCalcado = ativas.filter(l => /\bEPI\b/.test(l.chamada) && /calçado/i.test(l.msg) && !/\bEPI\b/.test(l.msg));
+console.log('FRASE EM "EPI" COM MENSAGEM SÓ DE CALÇADO (defeito): ' + (epiSoCalcado.length ? epiSoCalcado.map(l => l.rota).join(' ') : 'nenhuma'));
+if (cedo.length || nunca.length || herdadas.length || epiSoCalcado.length) process.exitCode = 1;
 
 const frases = new Map();
 for (const l of ativas) frases.set(l.chamada, [...(frases.get(l.chamada) || []), l.rota]);

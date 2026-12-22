@@ -115,6 +115,15 @@ Acusa três defeitos que não se veem olhando uma página por vez: frase repetid
 em páginas diferentes, página que aparece sem rolagem e página onde a barra
 nunca aparece.
 
+Desde 22/12/2026 acusa mais dois, e sai com código 1 quando qualquer defeito
+aparece (antes só imprimia): frase que fala em "EPI" quando a mensagem é só
+de calçado (cozinha e enfermagem passavam desde 16/12, porque a regra testava
+uma mensagem vazia nas profissões), e barra herdada na navegação por link —
+de `/` para `/protecao/maos/` e de `/a-tower/helano/` para
+`/calcados/seguranca/`, com a barra da página anterior à vista, conta os
+quadros em que a barra nova aparece com a página no topo (aparecia inteira e
+descia, 20 de 20). Os dois falhavam no código anterior.
+
 O rótulo do botão é lido sem o "(abre em nova aba)": desde 28/11 o link da
 barra termina nesse texto só para leitor de tela, e a coluna "Botão" passou a
 mostrá-lo nas 121 páginas (falso positivo achado na QA de 04/12, corrigido no
