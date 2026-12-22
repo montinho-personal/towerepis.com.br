@@ -294,12 +294,15 @@ export function BarraContextual() {
                 secao: 'barra-contextual',
               })
             }}
-            className="btn btn-zap shrink-0 whitespace-nowrap px-[min(1rem,3vw)] py-2.5 text-[0.85rem] sm:px-5 sm:text-[0.9rem]"
+            className="btn btn-zap max-w-full shrink-0 whitespace-nowrap px-[min(1rem,3vw)] py-2.5 text-[0.85rem] sm:px-5 sm:text-[0.9rem]"
           >
-            <IconeWhatsApp className="h-4 w-4" />
+            <IconeWhatsApp className="h-4 w-4 shrink-0" />
+            {/* A partir de 640px o rótulo inteiro pode quebrar linha: com texto
+                a 200%, "Perguntar ao Helano…" passava da tela e a página
+                rolava para o lado (116px a 640, 28px a 768; QA de 22/12). */}
             {/* No celular o rótulo curto: a frase acima já carrega o
                 contexto, e o botão precisa caber sem quebrar. */}
-            <span className="hidden sm:inline">{barra.rotulo}</span>
+            <span className="hidden whitespace-normal sm:inline">{barra.rotulo}</span>
             <span className="sm:hidden">WhatsApp</span>
             {/* A partir de 640px o rótulo não diz "WhatsApp" (QA de 10/12). */}
             {/* Com o span escondido dentro, o nome saía "WhatsApp ( abre em nova
