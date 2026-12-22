@@ -17,8 +17,8 @@ cada três dias.
 | 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-20 (4621003) |
 | 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-21 (977bfd1) |
 | 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-21 (977bfd1) |
-| 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-19 (2db4410) |
-| 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-19 (2db4410) |
+| 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-22 (94b70b7) |
+| 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-22 (94b70b7) |
 
 ## Os especialistas
 
@@ -926,3 +926,45 @@ equipe.** Seis especialistas; abre a quarta volta da fila.
   "ocupacional, a confirmar"; agricultura dá botina; limite de 1.400 conta
   unidades UTF-16 (emoji de família vale 8); trocar a categoria apaga a
   quantidade sem aviso; sem limite de itens no orçamento.
+
+**22/12/2026 — rodada 24: barra contextual/WhatsApp e consentimento.** Seis
+especialistas.
+
+- Barra e WhatsApp: em cozinha e enfermagem a frase falava em "EPI" e a
+  mensagem só em calçado (a base da profissão não tem mensagem própria; a regra
+  passou a ler a mensagem do contexto). Na troca de página por link, a página
+  nova herdava "visível" da anterior: a impressão `barra_exibida` era contada
+  sem rolagem, e a barra da página anterior descia por 300 ms no topo da nova
+  já com a frase nova (14 a 16 quadros, 5 de 5). Agora o estado vale para a
+  rota, e a barra é montada de novo a cada rota, sem a transição de saída.
+  Com CPU 6× mais lenta, o Tab para a frente deixava o foco inteiro sob a
+  barra (a rolagem suave do ajuste ainda corria quando vinha o Tab seguinte):
+  a rolagem passou a ser imediata. Com texto a 200%, a partir de 640 px, o
+  verde do `CtaLinha` não quebrava linha e a página rolava para o lado (13
+  rotas a 640, as 5 cidades a 768). Em `/a-tower/helano/` a página também
+  rolava (116 px a 640, 28 px a 768): a coluna da foto tinha 17rem fixos (544
+  px a 200%) e passou a ter teto pela metade da grade; o rótulo do botão da
+  barra também passou a quebrar linha a partir de 640 px.
+- Consentimento: com o armazenamento bloqueado ou cheio, "Apagar" não parava
+  as outras abas (agora avisa por BroadcastChannel); a própria aba recebia o
+  eco do aviso e anunciava duas vezes (o aviso leva a identidade da aba);
+  `_ga` gravado em `.towerepis.com.br` sobrevivia quando a página estava em
+  www (apaga em todos os domínios-pai); resposta dada em outra aba fechava o
+  banner sem anúncio e com o foco perdido (anuncia "em outra aba" e leva o
+  foco para o conteúdo). Clique numa âncora `#` seguido de Voltar mostrava a
+  página errada (o App Router do Next perdia o próprio estado no histórico):
+  a âncora passa por `AjustesNavegacao`.
+- Contas conferidas: 130 rotas × 2 = 260 cargas, 1.200 links de WhatsApp e
+  14.892 comparações de frase, rótulo e mensagem contra o contexto, 0
+  divergência fora a de cozinha e enfermagem; número = `empresa.ts` em todos.
+  Consentimento: 652 cargas com 0 cookie e 0 host externo antes do aceite e
+  depois da recusa, 62 `page_view` para 62 visitas, 1 por documento em cerca
+  de 1.830 navegações.
+- Testes ajustados: `qa-barra` acusa barra herdada na navegação e frase em
+  "EPI" com mensagem só de calçado, e sai com código 1 em qualquer defeito.
+- Pendente: "Recu-sar/Acei-tar" hifenizados a 200% em 320 e 360 px (empilhar
+  foi recusado em 13/12); cabeçalho sai da tela a 200% em 1024 px; o menu do
+  celular fica aberto depois do WhatsApp; clique do meio (auxclick) não entra
+  na trava. Para o Renato: cada evento entra duas vezes na fila (objeto e
+  gtag); cinco rótulos da barra mais vagos que a mensagem (CA vencido, O que é
+  CA, NR-6, trabalha em pé e "Falar com um técnico" das cidades).
