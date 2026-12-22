@@ -10787,8 +10787,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'A NR-18 não traz lista fixa de EPI: manda o PGR do canteiro listar. O que ela exige, a proteção coletiva que vem antes e o EPI que costuma aparecer na obra.',
     publicado: '2026-10-24',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-22',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Normas',
     blocos: [
       {
@@ -10814,6 +10814,7 @@ export const ARTIGOS: Artigo[] = [
           '<strong>Atualizado por etapa.</strong> O PGR acompanha a etapa em que o canteiro se encontra (18.4.3.1). Fundação, estrutura e acabamento não pedem a mesma lista.',
           '<strong>Terceirizados incluídos.</strong> As contratadas entregam o inventário de riscos das suas atividades, que entra no PGR do canteiro (18.4.4). Quem fornece o EPI do terceirizado está em <a href="/conhecimento/epi-para-terceirizados-de-quem-e-a-obrigacao/">EPI de terceirizado</a>.',
           '<strong>Sinalização e alta visibilidade.</strong> O canteiro é sinalizado para alertar quanto à obrigatoriedade do uso de EPI (18.13.1), e quem trabalha em área de movimentação de veículos e cargas usa vestimenta de alta visibilidade, colete ou outro meio, no tórax e nas costas (18.13.2).',
+          '<strong>Treinamento que inclui o EPI.</strong> O treinamento básico em segurança do trabalho é presencial (18.14.3), com 4 horas no início e 4 horas a cada 2 anos, e o conteúdo inicial inclui o uso adequado dos EPI e o PGR do canteiro (Anexo I, Quadro 1 e item 2.1).',
         ],
       },
       {
@@ -10920,6 +10921,11 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'Obra pequena precisa de PGR?',
         resposta:
           'Sim. O PGR é obrigatório em todo canteiro de obras (item 18.4.1 da NR-18). O que muda na obra pequena, de até 7 metros de altura e no máximo 10 trabalhadores, é que ele pode ser elaborado por profissional qualificado, e não só por profissional legalmente habilitado.',
+      },
+      {
+        pergunta: 'O que o item 18.14 da NR-18 exige?',
+        resposta:
+          'É o item da capacitação. O treinamento segue a NR-1, com carga horária, periodicidade e conteúdo definidos no Anexo I da NR-18 (18.14.1). O básico em segurança do trabalho é presencial (18.14.3), tem 4 horas no treinamento inicial e 4 horas a cada 2 anos, e o conteúdo inicial inclui o uso adequado dos EPI e o PGR do canteiro (Anexo I, item 2.1). Os treinamentos têm avaliação, exceto o inicial (18.14.5).',
       },
     ],
   },

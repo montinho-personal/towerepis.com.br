@@ -1,0 +1,82 @@
+{
+ "data": "2026-12-22",
+ "epi-na-construcao-civil-o-que-a-nr-18-exige": {
+  "busca": "epi na construção civil nr 18",
+  "autocompletar_de": "epi na construção civil",
+  "autocompletar": [
+   "epi usado na construção civil",
+   "epi construção civil pdf",
+   "epi de segurança na construção civil",
+   "uso de epi na construção civil",
+   "epi e epc na construção civil",
+   "tipos de epi na construção civil",
+   "importancia do epi na construção civil",
+   "epi pedreiro construção civil",
+   "epi obrigatorio construção civil",
+   "epi na construcao civil"
+  ],
+  "pessoas_tambem_perguntam": [
+   "O que a NR 18 estabelece na construção civil?",
+   "É obrigatório usar EPIs na construção civil?",
+   "O que o item 18.4.3 da NR 18 exige?",
+   "O que a NR 18 item 18.14 determina?"
+  ],
+  "outras_pesquisas": [
+   "NR 18 construção civil",
+   "NR-18 construção civil atualizada",
+   "NR-18 atualizada PDF",
+   "Conteúdo programático NR 18 atualizada",
+   "NR-18 PEMT",
+   "NR-18 atualizada 2026",
+   "NR-18 andaimes",
+   "NR-18 atualizada 2026 PDF",
+   "NR-18 escavação",
+   "NR-18 área de vivência",
+   "NR-18 MTE",
+   "NR-18 download"
+  ],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "gov.br",
+    "titulo": "NR 18 - CONDIÇÕES DE SEGURANÇA E SAÚDE NO TRABALHO NA INDÚSTRIA DA CONSTRUÇÃO - Portal Gov.br"
+   },
+   {
+    "pos": 2,
+    "fonte": "gov.br",
+    "titulo": "NR 18 - CONDIÇÕES E MEIO AMBIENTE DE TRABALHO NA INDÚSTRIA DA CONSTRUÇÃO - Portal Gov.br"
+   },
+   {
+    "pos": 3,
+    "fonte": "OrçaFascio",
+    "titulo": "NR 18: guia completo sobre segurança e saúde na construção civil"
+   },
+   {
+    "pos": 4,
+    "fonte": "Iaco",
+    "titulo": "NR 18: segurança e condições de trabalho na construção civil"
+   },
+   {
+    "pos": 5,
+    "fonte": "Prevenção Saúde e Segurança do Trabalho",
+    "titulo": "NR 18: O Guia Completo para Segurança e Saúde na Indústria da Construção Civil"
+   },
+   {
+    "pos": 6,
+    "fonte": "siawise.com.br",
+    "titulo": "NR-6 e NR-18 e o uso de EPIs na Construção Civil - SIAWISE"
+   },
+   {
+    "pos": 7,
+    "fonte": "paggo.com.br",
+    "titulo": "NR-18 na construção civil: guia de segurança para obras - Paggo"
+   },
+   {
+    "pos": 8,
+    "fonte": "Equipaminas",
+    "titulo": "Entenda a NR-18 e a importância de EPIs na construção civil"
+   }
+  ]
+ }
+}
