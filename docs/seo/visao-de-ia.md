@@ -35,7 +35,7 @@ são lojas virtuais, Instagram e páginas de categoria de distribuidoras.
 
 | Intenção (origem) | Decisão |
 |---|---|
-| "Loja de EPI em Caucaia", "Loja de EPI Maracanaú" (outras pesquisas, 3 das 5 buscas) | **Vale um artigo**: página de cidade da Região Metropolitana, como as de Teresina e Natal — atendimento por área, sem endereço e sem "loja" (regra 3) |
+| "Loja de EPI em Caucaia", "Loja de EPI Maracanaú" (outras pesquisas, 3 das 5 buscas) | **Vale um artigo**: página de cidade da Região Metropolitana, como as de Teresina e Natal — atendimento por área, sem endereço e sem "loja" (regra 3) — **feito em 23/12/2026**: `/epi-por-cidade/caucaia-ce/` e `/epi-por-cidade/maracanau-ce/` |
 | "Quem tem direito ao EPI?" (PAA, epi fortaleza) | **Cabe em página existente**: FAQ do artigo da NR-6, com o item da norma |
 | "Quais são os 4 tipos de EPI?" (PAA, duas buscas) | **Cabe em página existente**: FAQ de /protecao/, pelo Anexo I da NR-6 (a norma não divide em quatro; a resposta corrige isso com a fonte) |
 | "Qual a melhor marca de botinas de segurança?" (PAA) | **Cabe em página existente**: o artigo "qual a melhor botina", sem ranquear marca |

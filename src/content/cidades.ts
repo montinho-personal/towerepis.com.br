@@ -304,6 +304,210 @@ export const CIDADES: Cidade[] = [
       'Olá! Vim pelo site da Tower. Sou de Barbalha, no Cariri, e gostaria de um orçamento de EPI para a minha empresa.',
   },
 
+  {
+    slug: 'caucaia-ce',
+    nome: 'Caucaia',
+    uf: 'CE',
+    estado: 'ceara',
+    regiao: 'Região Metropolitana de Fortaleza',
+    titleSeo: 'EPI em Caucaia: calçados e proteção para empresas',
+    descricaoSeo:
+      'Atendimento a empresas de Caucaia, do entorno do Pecém ao litoral: calçado de segurança, luvas, proteção auditiva e respiratória, com o CA de cada item.',
+    h1: 'EPI em Caucaia: do Pecém ao litoral',
+    resumo:
+      'Caucaia é vizinha de Fortaleza e tem parte do Complexo do Pecém dentro do próprio território. Na mesma cidade convivem indústria pesada, fábrica de alimentos e cozinha de pousada, e cada uma pede um EPI diferente.',
+    emUmaFrase:
+      'A Tower EPI’s atende empresas de Caucaia com calçado de segurança e ocupacional, luvas, proteção auditiva, respiratória e ocular. Não tem loja na cidade: o pedido é feito pelo WhatsApp, com um dos sócios, e o orçamento sai com o Certificado de Aprovação (CA) de cada item.',
+    economia: [
+      'Caucaia tem um pedaço do Complexo Industrial e Portuário do Pecém. O porto fica em São Gonçalo do Amarante, mas a área do complexo também entra nos distritos caucaienses de Catuana e Guararu, segundo o IPECE. O complexo foi pensado para receber siderúrgica, termelétrica, refinaria e outras indústrias de base, numa área que cruza a divisa entre os dois municípios.',
+      'Longe do Pecém, a cidade tem outra cara. No levantamento do IPECE sobre os municípios do complexo, a indústria de transformação de Caucaia tem destaque em produtos alimentares, o comércio varejista domina entre as empresas comerciais e, nos serviços, quase todos os estabelecimentos são de alojamento e alimentação: hotel, pousada e restaurante.',
+    ],
+    fontes: [
+      { titulo: 'IBGE Cidades — Caucaia (CE)', url: 'https://cidades.ibge.gov.br/brasil/ce/caucaia/panorama' },
+      {
+        titulo: 'IPECE — Caracterização socioeconômica dos municípios do Complexo do Pecém (2009, PDF)',
+        url: 'https://www.ipece.ce.gov.br/wp-content/uploads/sites/45/2014/02/TD_65.pdf',
+      },
+    ],
+    oQuePede: [
+      {
+        titulo: 'Indústria no entorno do Pecém',
+        texto:
+          'Indústria de base reúne quase todos os riscos de uma vez: carga pesada, ruído contínuo, poeira e calor. O calçado de segurança com biqueira é o ponto de partida, e o protetor auricular precisa ter atenuação compatível com o ruído medido no posto. Quem trabalha no cais segue a NR-29, que tem lógica própria.',
+      },
+      {
+        titulo: 'Fábrica de alimentos',
+        texto:
+          'Piso molhado o turno inteiro, lavagem com produto químico e, em muitas linhas, câmara fria. Aqui o calçado é impermeável e antiderrapante, sem biqueira quando não há risco de queda de carga, e a luva muda de função para função: a da desossa não é a da higienização.',
+      },
+      {
+        titulo: 'Hotelaria e cozinha no litoral',
+        texto:
+          'Pousada e restaurante têm poucos funcionários por função, e o erro comum é comprar um item só para todos. A cozinha pede calçado antiderrapante fechado; a governança, luva para o produto de limpeza que ela usa; a manutenção, calçado de segurança e proteção ocular.',
+      },
+    ],
+    setores: [
+      {
+        href: '/empresas/industria/',
+        nome: 'Indústria',
+        porque: 'A indústria de base do Pecém e as fábricas de alimentos da cidade.',
+      },
+      {
+        href: '/empresas/alimentacao/',
+        nome: 'Alimentação',
+        porque: 'Cozinha de hotel, pousada e restaurante, que concentram os serviços da cidade.',
+      },
+    ],
+    guias: [
+      {
+        href: '/conhecimento/epi-para-trabalho-portuario-e-nr-29/',
+        titulo: 'EPI para trabalho portuário',
+        texto: 'Do cais ao porão do navio, pelo que a NR-29 manda.',
+      },
+      {
+        href: '/conhecimento/epi-para-frigorifico-e-camara-fria/',
+        titulo: 'EPI para frigorífico e câmara fria',
+        texto: 'O frio, o piso e a faca: as três coisas que mudam a lista na fábrica de alimentos.',
+      },
+      {
+        href: '/conhecimento/epi-na-regiao-metropolitana-de-fortaleza/',
+        titulo: 'EPI na Região Metropolitana de Fortaleza',
+        texto: 'Por que a empresa com unidade em Caucaia e outra na capital precisa de dois pedidos.',
+      },
+    ],
+    atendimento:
+      'Quem procura EPI em Caucaia costuma procurar loja, e para a peça que faltou hoje o balcão resolve. A Tower atende o outro caso: a empresa que precisa equipar uma equipe. Quando a administração fica em Fortaleza e a operação em Caucaia, o pedido costuma ser montado por quem não vê o posto. Antes do orçamento, vale perguntar a quem está na operação como é o piso e o que se carrega.',
+    ondeNaoSomos:
+      'Parte do trabalho no Pecém é em altura e perto de energia elétrica, e a pergunta aparece: cinto tipo paraquedista, talabarte, linha de vida e vestimenta para arco elétrico. A Tower não distribui esse tipo de equipamento, que vem junto com exigência de treinamento e inspeção periódica. É melhor saber disso antes de montar o pedido.',
+    atualizado: '2026-12-23',
+    perguntas: [
+      {
+        pergunta: 'A Tower EPI’s atende empresas em Caucaia?',
+        resposta:
+          'Sim. Caucaia faz parte da Região Metropolitana de Fortaleza, que a Tower atende. O atendimento é remoto, sem loja nem balcão na cidade: o pedido começa pelo WhatsApp e prazo e entrega são combinados no orçamento.',
+      },
+      {
+        pergunta: 'A Tower atende a indústria do Complexo do Pecém?',
+        resposta:
+          'Atende com calçado de segurança, luvas, proteção auditiva, respiratória e ocular. Não fornece equipamento para trabalho em altura nem para serviço em energia elétrica, como cinto tipo paraquedista, talabarte e vestimenta para arco elétrico.',
+      },
+      {
+        pergunta: 'Qual calçado usar em fábrica de alimentos?',
+        resposta:
+          'Na maioria das linhas, calçado ocupacional impermeável e antiderrapante, porque o piso fica molhado e com gordura o turno inteiro. A biqueira entra só onde há risco de queda de carga sobre o pé, e em câmara fria o calçado precisa de isolamento térmico. A escolha sai da avaliação de riscos de cada função.',
+      },
+      {
+        pergunta: 'Onde comprar EPI em Caucaia para uma equipe inteira?',
+        resposta:
+          'Para a peça avulsa do dia, uma loja de balcão resolve. Para equipar uma equipe, o que pesa é o item certo para cada função, a grade de numeração e a reposição. A Tower faz esse trabalho com empresas de Caucaia pelo WhatsApp, com o CA de cada item no orçamento.',
+      },
+    ],
+    contexto: 'cidade-caucaia',
+    mensagemWhats:
+      'Olá! Vim pelo site da Tower. Minha empresa é de Caucaia e gostaria de um orçamento de EPI para a equipe.',
+  },
+  {
+    slug: 'maracanau-ce',
+    nome: 'Maracanaú',
+    uf: 'CE',
+    estado: 'ceara',
+    regiao: 'Região Metropolitana de Fortaleza',
+    titleSeo: 'EPI em Maracanaú: proteção para a indústria',
+    descricaoSeo:
+      'Atendimento a empresas dos distritos industriais de Maracanaú: calçado de segurança, luvas, proteção auditiva e respiratória, com o CA de cada item no orçamento.',
+    h1: 'EPI em Maracanaú: cinco distritos, cinco pedidos',
+    resumo:
+      'Maracanaú tem cinco distritos industriais, e eles não fazem a mesma coisa. Fábrica, centro atacadista e confecção dividem a cidade, e o EPI de cada um é outro.',
+    emUmaFrase:
+      'A Tower EPI’s atende empresas de Maracanaú com calçado de segurança, luvas, proteção auditiva, respiratória e ocular. Não tem loja na cidade: o pedido é feito pelo WhatsApp, com um dos sócios, e o orçamento sai com o Certificado de Aprovação (CA) de cada item.',
+    economia: [
+      'A prefeitura apresenta Maracanaú como o maior polo industrial do Ceará e a segunda economia do estado. A indústria se espalha por cinco distritos: o Distrito Industrial I, o III e o municipal, chamado DI 2000; o Distrito Industrial II, no Alto Alegre, que funciona como centro atacadista e tem acesso à ferrovia; e o distrito de Piratininga, voltado a confecção e têxtil.',
+      'Para quem compra EPI, essa divisão importa mais que o tamanho. A fábrica, o galpão do atacado e a confecção ficam a poucos quilômetros um do outro e não têm quase nenhum risco em comum.',
+    ],
+    fontes: [
+      { titulo: 'IBGE Cidades — Maracanaú (CE)', url: 'https://cidades.ibge.gov.br/brasil/ce/maracanau/panorama' },
+      {
+        titulo: 'Prefeitura de Maracanaú — guia do investidor, com os distritos industriais (em inglês)',
+        url: 'https://www.maracanau.ce.gov.br/maracanaus-investment-guide',
+      },
+    ],
+    oQuePede: [
+      {
+        titulo: 'Fábrica nos distritos industriais',
+        texto:
+          'Máquina, ruído contínuo e peça pesada passando pelo chão. O calçado de segurança com biqueira e o protetor auricular são o básico, e a luva sai da tarefa: anticorte para quem lida com chapa e lâmina, química para quem lida com óleo e solvente. Num distrito com indústrias de ramos diferentes, a lista do vizinho quase nunca serve.',
+      },
+      {
+        titulo: 'Centro atacadista do Alto Alegre',
+        texto:
+          'Armazém é movimentação de carga o dia inteiro: palete, empilhadeira, caixa que cai. Aqui a biqueira não é opcional, e a luva precisa dar pegada sem tirar o tato de quem separa pedido. Com equipe que muda muito, a grade de numeração precisa acompanhar cada contratação.',
+      },
+      {
+        titulo: 'Confecção e têxtil em Piratininga',
+        texto:
+          'Ruído de máquina de costura e de tear, fibra no ar e tesoura. Proteção auditiva com atenuação compatível com o ruído medido, máscara para particulado e luva anticorte no corte do tecido. A indústria têxtil é o setor que a Tower atende há mais tempo: o cliente mais antigo da casa é uma indústria têxtil.',
+      },
+    ],
+    setores: [
+      {
+        href: '/empresas/industria/',
+        nome: 'Indústria',
+        porque: 'Os distritos industriais e as confecções de Piratininga.',
+      },
+      {
+        href: '/para-seu-trabalho/logistica-e-estoque/',
+        nome: 'Logística e estoque',
+        porque: 'O centro atacadista do Alto Alegre, onde o risco é a carga.',
+      },
+    ],
+    guias: [
+      {
+        href: '/conhecimento/epi-para-industria-textil/',
+        titulo: 'EPI para indústria têxtil',
+        texto: 'Ruído, fibra e corte: o que muda na escolha para a confecção.',
+      },
+      {
+        href: '/conhecimento/biqueira-de-composite-ou-de-aco-qual-escolher/',
+        titulo: 'Biqueira de composite ou de aço',
+        texto: 'Qual escolher para galpão, fábrica e área com detector de metal.',
+      },
+      {
+        href: '/conhecimento/grade-de-numeracao-como-definir-para-a-equipe/',
+        titulo: 'Grade de numeração da equipe',
+        texto: 'Calçado de numeração errada fica no armário, e a equipe trabalha sem.',
+      },
+    ],
+    atendimento:
+      'Quando a fábrica tem técnico de segurança ou SESMT, a conversa começa pela lista de funções e pelo PGR, e anda rápido. Quando a empresa tem mais de uma unidade na cidade, vale mandar a lista separada por unidade: o galpão do atacado e a linha de produção raramente precisam do mesmo calçado ou da mesma luva.',
+    ondeNaoSomos: null,
+    atualizado: '2026-12-23',
+    perguntas: [
+      {
+        pergunta: 'A Tower EPI’s atende empresas em Maracanaú?',
+        resposta:
+          'Sim. Maracanaú faz parte da Região Metropolitana de Fortaleza, que a Tower atende. O atendimento é remoto, sem loja nem balcão na cidade: o pedido começa pelo WhatsApp e prazo e entrega são combinados no orçamento.',
+      },
+      {
+        pergunta: 'Quais EPIs uma indústria de Maracanaú precisa?',
+        resposta:
+          'Depende do que a fábrica faz, e não da cidade. Calçado de segurança e protetor auricular aparecem em quase toda linha de produção; a luva, a proteção respiratória e a ocular saem da tarefa de cada função. Quem define a lista é a avaliação de riscos da empresa, no PGR.',
+      },
+      {
+        pergunta: 'Qual EPI usar em armazém e centro de distribuição?',
+        resposta:
+          'O básico é calçado de segurança com biqueira, por causa da queda de carga sobre o pé, e luva que dê pegada sem tirar o tato. Em área com empilhadeira, a proteção do pé é a primeira a ser cobrada.',
+      },
+      {
+        pergunta: 'A Tower atende confecção em Maracanaú?',
+        resposta:
+          'Sim. A indústria têxtil é o setor que a Tower atende há mais tempo. Para confecção, os itens que mais aparecem são proteção auditiva, máscara para particulado e luva anticorte para o corte do tecido.',
+      },
+    ],
+    contexto: 'cidade-maracanau',
+    mensagemWhats:
+      'Olá! Vim pelo site da Tower. Minha empresa fica em Maracanaú e gostaria de um orçamento de EPI para a equipe.',
+  },
+
   // ---------------------------------------------------------------- PIAUÍ
   {
     slug: 'teresina-pi',

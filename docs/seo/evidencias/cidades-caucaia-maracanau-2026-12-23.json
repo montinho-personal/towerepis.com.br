@@ -1,0 +1,146 @@
+{
+ "data": "2026-12-23",
+ "finalidade": "pesquisa para as páginas de cidade de Caucaia e Maracanaú (autorizadas pelo Renato em 23/12)",
+ "caucaia-ce": {
+  "busca": "epi caucaia",
+  "pessoas_tambem_perguntam": [
+   "Quanto custa um EPI?",
+   "Quais são os 4 tipos de EPI?",
+   "Como emitir certificado de EPI?",
+   "Quem paga pelo EPI?"
+  ],
+  "outras_pesquisas": [
+   "EPI Fortaleza",
+   "Foco EPI",
+   "Loja de EPI Centro Fortaleza",
+   "Distribuidora de EPI em Fortaleza",
+   "Loja de EPI próximo a mim",
+   "Power EPI"
+  ],
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "gardeisequipamentos.com.br",
+    "titulo": "Loja de EPI Caucaia CE - Gardéis Equipamentos"
+   },
+   {
+    "pos": 2,
+    "fonte": "Instagram · focoepi",
+    "titulo": "Foco Epi (@focoepi) · Caucaia, CE"
+   },
+   {
+    "pos": 3,
+    "fonte": "Original EPI",
+    "titulo": "Loja de EPI - Caucaia CE"
+   },
+   {
+    "pos": 4,
+    "fonte": "Acal Home Center",
+    "titulo": "EPI - Tudo Para Sua Proteção!"
+   },
+   {
+    "pos": 5,
+    "fonte": "acheisst.com.br",
+    "titulo": "5 lojas de EPI em Caucaia (CE) - AcheiSST"
+   },
+   {
+    "pos": 6,
+    "fonte": "Facebook · Foco Equipamentos",
+    "titulo": "Foco Equipamentos | Caucaia CE"
+   },
+   {
+    "pos": 7,
+    "fonte": "Power Epi",
+    "titulo": "Power Epi - Sua Proteção é a nossa meta!"
+   },
+   {
+    "pos": 8,
+    "fonte": "Portal Nacional da Indústria",
+    "titulo": "Foco EPI - EPI's - Ceará"
+   }
+  ],
+  "mapa": [],
+  "visao_de_ia": [
+   "A Foco Epi [Início do texto destacado] é um fornecedor de EPIs, EPCs e vestuário de proteção em Caucaia, no Ceará, com mais de 15 anos de atuação declarada no mercado e foco em atendimento para empresas [Fim do texto destacado] .",
+   "Especialidades e linha de produtos",
+   "Vestuário e proteção corporal: fardamentos, capas de chuva, cintas ergonômicas e itens de proteção UV/solar.",
+   "Calçados: botas e botinas (bico composite, couro, PVC, linha combat, frigorífica, Bellga Nobuck e Crival).",
+   "Mãos, cabeça e vias aéreas: luvas (pigmentada, anti-impacto, química, vaqueta mista, PVC, látex e vulcanizadas), óculos, balaclavas, máscaras PFF2, respiradores e protetores auriculares.",
+   "Serviços e dinâmica de atendimento",
+   "Oferece compra na loja, retirada no local e entrega (com divulgação de envios nacionais em seus canais).",
+   "A unidade conta com acessibilidade (entrada e estacionamento acessíveis) e identificação como empresa liderada por mulheres.",
+   "Nos registros cadastrais, a razão social Foco Equipamentos de Proteção Individual Ltda consta como ativa desde 2021 (com histórico de endereço anterior citado em publicações/cadastros).",
+   "O que os clientes costumam comentar",
+   "Com avaliação média de 4,4 em 113 avaliações, há elogios para a consultoria e o suporte na escolha de soluções para o dia a dia operacional.",
+   "Entre os pontos de atenção, aparece relato pontual de falha na confirmação de estoque reservado e divergência de preço na retirada — vale confirmar disponibilidade e orçamento por escrito antes de deslocar a equipe.",
+   "Para acompanhar novidades e catálogo, veja o perfil da Foco Epi no Instagram.",
+   "Se você quiser conferir opções adequadas à sua operação, me diga:",
+   "Ramo de atividade (construção, indústria, logística, frigorífico)",
+   "Itens e quantidade aproximada",
+   "Prazo ou necessidade de CA específico"
+  ],
+  "visao_de_ia_referencias": [
+   "Instagram",
+   "Google",
+   "CNPJ Biz",
+   "www.acheisst.com.br"
+  ],
+  "tower_entre_os_8": false
+ },
+ "maracanau-ce": {
+  "busca": "loja de epi maracanaú",
+  "pessoas_tambem_perguntam": [],
+  "outras_pesquisas": [],
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "gardeisequipamentos.com.br",
+    "titulo": "Loja de EPI Maracanaú CE - Gardéis Equipamentos"
+   },
+   {
+    "pos": 2,
+    "fonte": "Original EPI",
+    "titulo": "Loja de EPI - Maracanaú CE"
+   },
+   {
+    "pos": 3,
+    "fonte": "Comercial Maia",
+    "titulo": "EPI -EQUIPAMENTOS DE PROTECAO INDIVIDUAL"
+   },
+   {
+    "pos": 4,
+    "fonte": "Instagram · mspecasltda",
+    "titulo": "MS Peças e Serviços (@mspecasltda) · Maracanaú, CE"
+   },
+   {
+    "pos": 5,
+    "fonte": "Super Luvas",
+    "titulo": "Epi uniformes profissionais"
+   },
+   {
+    "pos": 6,
+    "fonte": "acheisst.com.br",
+    "titulo": "4 fornecedores de equipamentos de segurança em Maracanaú (CE) - AcheiSST"
+   },
+   {
+    "pos": 7,
+    "fonte": "Matercol",
+    "titulo": "Matercol – Soluções em EPI e Ferramentas"
+   },
+   {
+    "pos": 8,
+    "fonte": "Normatel",
+    "titulo": "ferramentas-e-epi/epis"
+   }
+  ],
+  "mapa": [
+   "Parafull - Fixadores e Ferramentas",
+   "Bravus Fardamentos e Acessórios",
+   "MATERCOL EPI'S e FERRAMENTAS"
+  ],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto",
+  "visao_de_ia_referencias": [],
+  "tower_entre_os_8": false
+ },
+ "nao_repetidas": "'epi maracanaú' e o autocompletar de 'epi caucaia' já estão em revisao-2026-11-18-soldador-e-rmf.json"
+}

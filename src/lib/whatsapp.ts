@@ -37,6 +37,8 @@ export type ContextoWhatsApp =
   | 'profissao-manutencao'
   | 'epi-por-cidade'
   | 'cidade-barbalha'
+  | 'cidade-caucaia'
+  | 'cidade-maracanau'
   | 'cidade-teresina'
   | 'cidade-parnaiba'
   | 'cidade-natal'
@@ -90,6 +92,8 @@ const MENSAGENS: Record<ContextoWhatsApp, string> = {
   // precisar perguntar.
   'epi-por-cidade': `${ABERTURA} Gostaria de saber se vocês atendem a minha cidade.`,
   'cidade-barbalha': `${ABERTURA} Sou de Barbalha, no Cariri, e gostaria de um orçamento de EPI para a minha empresa.`,
+  'cidade-caucaia': `${ABERTURA} Minha empresa é de Caucaia e gostaria de um orçamento de EPI para a equipe.`,
+  'cidade-maracanau': `${ABERTURA} Minha empresa fica em Maracanaú e gostaria de um orçamento de EPI para a equipe.`,
   'cidade-teresina': `${ABERTURA} Sou de Teresina e gostaria de um orçamento de EPI para a minha equipe.`,
   'cidade-parnaiba': `${ABERTURA} Sou de Parnaíba e gostaria de um orçamento de EPI para a minha equipe.`,
   'cidade-natal': `${ABERTURA} Sou de Natal e gostaria de um orçamento de EPI para a minha empresa.`,
