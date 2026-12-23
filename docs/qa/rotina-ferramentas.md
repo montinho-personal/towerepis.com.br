@@ -13,8 +13,8 @@ cada três dias.
 
 | # | Ferramenta | Rota | Testes próprios | Contas que precisam fechar | Última rodada |
 |---|---|---|---|---|---|
-| 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-20 (4621003) |
-| 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-20 (4621003) |
+| 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-23 (c798144) |
+| 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-23 (c798144) |
 | 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-21 (977bfd1) |
 | 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-21 (977bfd1) |
 | 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-22 (94b70b7) |
@@ -968,3 +968,38 @@ especialistas.
   na trava. Para o Renato: cada evento entra duas vezes na fila (objeto e
   gtag); cinco rótulos da barra mais vagos que a mensagem (CA vencido, O que é
   CA, NR-6, trabalha em pé e "Falar com um técnico" das cidades).
+
+**23/12/2026 — rodada 25: calculadora de tamanho de botina e grade da
+equipe.** Seis especialistas; abre a quinta volta da fila.
+
+- Botina: com erro no campo (vazio, "abc", "264", "50"), no celular em pé, o
+  campo ia para o topo da tela debaixo do cabeçalho fixo — a conta descontava
+  só a margem do próprio campo, que é 0 (108 de 108 execuções em pé; em 78 o
+  campo sumia inteiro). A rolagem passou a descontar o cabeçalho fixo e a
+  folga do site, a partir do rótulo. A frase abaixo da tabela dizia que a
+  calculadora mostra dois números "quando a medida cai no meio de dois",
+  promessa menor que a regra real (a mais de 2 mm do centro): o texto passou
+  a dizer a regra.
+- Grade: lista só com pendentes passava da etapa 1 e travava no "Gerar
+  grade" desabilitado, sem frase nenhuma, e fora do Tab (nos dois modos):
+  agora para na etapa 1 com o motivo, e a etapa 2 explica se chegar lá.
+  Enter segurado em "Copiar grade" copiava ~30 vezes por segundo e contava o
+  evento a cada vez: entra na trava de 1 s do CSV e da impressão. O "Total do
+  pedido" na quinta coluna passava da célula com o celular deitado a partir
+  de 160.000 pares, e 1.440.000 pares faziam a página rolar 19 px: o total
+  ocupa a linha inteira. Os + e − da contagem não anunciavam nada ao leitor
+  de tela (os da reserva sim): anunciam "2 pessoas no 40". O desempate dos
+  maiores restos (mais pares, depois o menor número) passou a constar de
+  "Como a conta é feita", e a dica da lista colada cita "não sei".
+- Contas conferidas: botina, 463 entradas e 2.238 comparações do auditor
+  mais 8.057 verificações por link (18,00 a 34,00 cm de centésimo em
+  centésimo) do QA, 0 divergência; grade, 186 casos e 13.604 comparações
+  (tela, impressão, CSV, WhatsApp e texto copiado), 0 divergência.
+- Pendente: com texto ampliado só no `<html>` (método do roteiro), a 640,
+  768 e 844 px os rótulos do resumo quebram e o placar fica fixo com até 56%
+  da tela; com o tamanho de fonte do navegador, 0 casos — a media query em
+  rem não acompanha a fonte do `<html>`. Para o Renato: cancelar o
+  compartilhar no celular copia mesmo assim; "Medir novamente" guarda o
+  "para" e perde a largura; utm e gclid saem da URL; o WhatsApp leva só o pé
+  maior; aspas sem fechar, "040" e meia-risca na lista colada são recusados
+  com motivo que engana.
