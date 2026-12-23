@@ -270,7 +270,9 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
   }
 
   const indice = ETAPAS.findIndex((x) => x.id === etapa)
-  const vazio = resultado.pessoas === 0 && resultado.pendentes === 0
+  // Só pendentes também não gera grade: a etapa 2 ficava com o "Gerar grade"
+  // desabilitado e nenhuma frase dizia por quê (QA de 23/12).
+  const vazio = resultado.pessoas === 0
 
   return (
     <div className="max-w-4xl hyphens-auto" data-ferramenta={FERRAMENTA}>
@@ -366,7 +368,9 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
 
           {vazio && tentouVazio && (
             <p role="alert" className="mt-6 font-semibold text-tower-red-deep">
-              A grade está vazia. Informe pelo menos uma numeração.
+              {resultado.pendentes > 0
+                ? 'Todas as pessoas estão como pendentes. Informe a numeração de pelo menos uma para gerar a grade.'
+                : 'A grade está vazia. Informe pelo menos uma numeração.'}
             </p>
           )}
           <button
@@ -581,11 +585,16 @@ function ModoGrade({
     else delete contagem[n]
     mudar({ contagem })
   }
+  const [anuncioPasso, setAnuncioPasso] = useState('')
   function passo(n: string, d: number) {
     const atual = estado.contagem[n] ?? 0
     // O "+" passava de 20.000 e o campo ia a 20001 (auditoria de 20/12).
     const novo = Math.min(LIMITE_POR_NUMERO, Math.max(0, atual + d))
     definir(n, String(novo))
+    // O + e o − mudavam o campo em silêncio para o leitor de tela; os da
+    // reserva já anunciavam (QA de 23/12). Limpa antes, para repetir a frase.
+    setAnuncioPasso('')
+    window.setTimeout(() => setAnuncioPasso(`${novo === 1 ? '1 pessoa' : `${novo.toLocaleString('pt-BR')} pessoas`} no ${n}`), 100)
     // Em 0 o "−" fica desabilitado e perdia o foco (QA de 03/12): vai ao campo.
     if (novo === 0) requestAnimationFrame(() => document.getElementById(`n-${n}`)?.focus())
   }
@@ -593,6 +602,7 @@ function ModoGrade({
   return (
     <div className="mt-6">
       <p className="text-sm text-ink-3">Pessoas por numeração. Use + e − ou digite.</p>
+      <span role="status" className="sr-only">{anuncioPasso}</span>
       {/* Colunas pelo espaço, não pela tela: com o texto a 200% as duas colunas
           fixas se sobrepunham e o "+" de uma ficava sob o campo da outra (QA de 03/12). */}
       <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(min(100%,20rem),1fr))] gap-x-8 gap-y-2">
@@ -817,7 +827,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
         <summary className="flex min-h-11 cursor-pointer items-center font-display font-bold">Colar uma lista ou importar planilha</summary>
         <p className="mt-2 text-sm text-ink-2">
           Uma pessoa por linha, com a numeração em qualquer posição: <code>Carlos, 40</code> ou só{' '}
-          <code>40</code>. Para quem ainda não sabe, escreva <code>?</code> ou <code>pendente</code>. Para
+          <code>40</code>. Para quem ainda não sabe, escreva <code>?</code>, <code>pendente</code> ou <code>não sei</code>. Para
           separar por setor, comece com a linha de títulos <code>nome, numeração, setor</code> (em
           qualquer ordem).
         </p>
@@ -1302,6 +1312,11 @@ function EtapaPedido({
 
       {/* Ordem do DOM = ordem que o celular mostra (Gerar em cima), para o Tab
           seguir o que se vê; no computador, row-reverse põe o Voltar à esquerda. */}
+      {resultado.pedido === 0 && (
+        <p className="mt-6 font-semibold text-tower-red-deep">
+          Sem nenhuma numeração informada não há grade para gerar. Volte e informe a numeração de pelo menos uma pessoa.
+        </p>
+      )}
       <div className="mt-8 flex flex-col gap-3 sm:flex-row-reverse sm:justify-end">
         <button type="button" onClick={gerar} className="btn btn-red sm:min-w-56" disabled={resultado.pedido === 0}>
           Gerar grade <IconeSeta />
@@ -1328,7 +1343,7 @@ function Dado({ rotulo, valor }: { rotulo: string; valor: string }) {
 // Travas de duplo toque fora do estado do React: valem entre renderizações.
 let ultimoRemover = 0
 const ultimaSaida: Record<string, number> = {}
-const saidaRepetida = (qual: 'csv' | 'imprimir' | 'modelo') => {
+const saidaRepetida = (qual: 'csv' | 'imprimir' | 'modelo' | 'copiar') => {
   const agora = Date.now()
   if (agora - (ultimaSaida[qual] ?? 0) < 1000) return true
   ultimaSaida[qual] = agora
@@ -1382,6 +1397,9 @@ function ResultadoGrade({
   }
 
   async function copiar() {
+    // Enter segurado copiava ~30 vezes por segundo e contava o evento a cada
+    // vez (QA de 23/12): mesma trava de 1 s do CSV e da impressão.
+    if (saidaRepetida('copiar')) return
     rastrearCta('copiar-grade', CAMINHO)
     try {
       await navigator.clipboard.writeText(textoGrade(r, estado))
@@ -1420,7 +1438,7 @@ function ResultadoGrade({
         Grade da sua equipe
       </h2>
 
-      <dl className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] border border-ink sm:grid-cols-5">
+      <dl className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] border border-ink sm:grid-cols-4">
         {[
           ['Pessoas com numeração', r.pessoas],
           ['Pares por pessoa', r.paresPorPessoa],
@@ -1434,7 +1452,10 @@ function ResultadoGrade({
             <dd className="mt-1 font-display text-[min(1.5rem,4.5vw)] font-bold tabular-nums [overflow-wrap:normal]">{Number(v).toLocaleString('pt-BR')}</dd>
           </div>
         ))}
-        <div className="col-span-full bg-ink px-4 py-3 text-paper sm:col-span-1">
+        {/* O total ocupa a linha inteira em toda largura: numa quinta coluna,
+            "160.000 pares" já passava da célula com o celular deitado e
+            "1.440.000 pares" fazia a página rolar para o lado (QA de 23/12). */}
+        <div className="col-span-full bg-ink px-4 py-3 text-paper">
           <dt className="text-xs uppercase tracking-wide text-paper/75">Total do pedido</dt>
           {/* "172.048 pares" a 320 px com texto a 200% saía 43 px da tela
               (QA de 14/12): fonte com teto pela largura. */}
@@ -1466,7 +1487,7 @@ function ResultadoGrade({
           <li key={l.numero} className="border border-rule px-4 py-3">
             <div className="flex items-baseline justify-between gap-3">
               <span className="font-display text-2xl font-bold">{l.numero}</span>
-              <span className="font-display text-lg font-bold">{pares(l.pedido)}</span>
+              <span className="min-w-0 text-right font-display text-lg font-bold [overflow-wrap:anywhere]">{pares(l.pedido)}</span>
             </div>
             <p className="mt-1 text-sm text-ink-2">
               {pessoas(l.pessoas)}
@@ -1565,7 +1586,7 @@ function ResultadoGrade({
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={copiar} className="btn btn-ghost">
+        <button type="button" onClick={copiar} onKeyDown={(e) => e.repeat && e.preventDefault()} className="btn btn-ghost">
           Copiar grade
         </button>
         <button type="button" onClick={csv} onKeyDown={(e) => e.repeat && e.preventDefault()} className="btn btn-ghost">

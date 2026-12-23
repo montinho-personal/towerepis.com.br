@@ -150,8 +150,10 @@ export default function TamanhoDeBotina() {
             </table>
           </div>
           <p className="mt-3 max-w-2xl text-sm text-ink-2">
-            Quando a medida cai no meio de dois números, a calculadora mostra os dois. É o caso em que
-            as tabelas de fabricantes mais discordam entre si.
+            {/* "No meio de dois números" prometia menos do que a calculadora faz: ela
+                mostra os dois sempre que a medida passa de 2 mm do centro (QA de 23/12). */}
+            Quando a medida fica a mais de 2 mm do centro de um número, a calculadora mostra os dois
+            vizinhos. É a faixa em que as tabelas de fabricantes mais discordam entre si.
           </p>
 
           <div className="mt-14 grid gap-8 md:grid-cols-2 lg:gap-x-14">

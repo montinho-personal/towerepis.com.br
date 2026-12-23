@@ -559,8 +559,17 @@ function Campo({
                 // Campo no topo; se o campo, a dica e a mensagem não cabem
                 // juntos, o fim da mensagem manda: deitado com texto a 200% o
                 // "Usar 26,4 cm" ficava abaixo da tela (QA de 20/12).
-                const margem = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
-                const topo = el.getBoundingClientRect().top + window.scrollY - margem
+                // A folga desconta o cabeçalho fixo e a folga de rolagem do
+                // site, e o topo é o do rótulo: só com a margem do campo (0),
+                // campo e rótulo iam para baixo do cabeçalho no celular em pé
+                // (108 de 108 com erro, QA de 23/12).
+                const cabecalho = document.querySelector('header')
+                const fixo = cabecalho && getComputedStyle(cabecalho).position === 'sticky' ? cabecalho.getBoundingClientRect().height : 0
+                const folga = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+                const margem = Math.max(fixo, folga) + 8
+                const rotulo = el.id ? document.querySelector(`label[for="${el.id}"]`) : null
+                const acima = rotulo && rotulo.getBoundingClientRect().top < el.getBoundingClientRect().top ? rotulo : el
+                const topo = acima.getBoundingClientRect().top + window.scrollY - margem
                 const fim = aviso.getBoundingClientRect().bottom + window.scrollY + 8
                 const alvo = fim - topo > window.innerHeight ? fim - window.innerHeight : topo
                 window.scrollTo({ top: alvo, behavior: suave() })

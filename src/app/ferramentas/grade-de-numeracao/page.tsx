@@ -216,7 +216,7 @@ export default function GradeDeNumeracao() {
               <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-2">
                 Pessoas por número, vezes pares por pessoa, dá os pares-base. A reserva percentual é
                 aplicada sobre os pares-base, arredondada para cima e distribuída na proporção de cada
-                número pelo método dos maiores restos. A reserva por numeração é a que você define.
+                número pelo método dos maiores restos; no empate, vai para o número com mais pares e, persistindo, para o menor. A reserva por numeração é a que você define.
                 Pendentes ficam fora do pedido. Tudo é calculado no seu navegador.
               </p>
               <p className="mt-3 text-[0.95rem]">
