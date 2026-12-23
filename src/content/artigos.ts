@@ -10938,8 +10938,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'O que a NR-32 exige de EPI e vestimenta em serviços de saúde: calçado fechado, EPI à disposição no posto, luvas e lavagem das mãos, quimioterápicos e limpeza.',
     publicado: '2026-10-24',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-23',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Normas',
     blocos: [
       {
@@ -10950,7 +10950,7 @@ export const ARTIGOS: Artigo[] = [
       {
         tipo: 'p',
         texto:
-          'A NR-32 vale para qualquer edificação destinada à assistência à saúde da população e para as ações de promoção, recuperação, assistência, pesquisa e ensino em saúde (item 32.1.2): hospital, clínica, laboratório, consultório, posto de saúde. Ela também alcança as empresas de limpeza e de manutenção que trabalham dentro desses serviços (itens 32.8.3 e 32.9.1.1). No texto oficial consultado em outubro de 2026, a última alteração é a Portaria MTP nº 4.219, de dezembro de 2022.',
+          'A NR-32 vale para qualquer edificação destinada à assistência à saúde da população e para as ações de promoção, recuperação, assistência, pesquisa e ensino em saúde (item 32.1.2): hospital, clínica, laboratório, consultório, posto de saúde. Ela também alcança as empresas de limpeza e de manutenção que trabalham dentro desses serviços (itens 32.8.3 e 32.9.1.1). No texto oficial consultado em dezembro de 2026, a última alteração é a Portaria MTP nº 4.219, de dezembro de 2022.',
       },
       {
         tipo: 'h2',
@@ -10959,8 +10959,8 @@ export const ARTIGOS: Artigo[] = [
       {
         tipo: 'lista',
         itens: [
-          '<strong>Calçado aberto é proibido.</strong> O empregador deve vedar o uso de calçados abertos, e também adornos, nos postos de trabalho (item 32.2.4.5).',
-          '<strong>Vestimenta adequada e sem custo.</strong> Quem pode se expor a agente biológico usa vestimenta de trabalho adequada e confortável, fornecida sem ônus (32.2.4.6 e 32.2.4.6.1).',
+          '<strong>Calçado aberto é proibido.</strong> O empregador deve vedar o uso de calçados abertos (item 32.2.4.5, alínea e) e, nos postos de trabalho, o uso de adornos (alínea b).',
+          '<strong>Vestimenta adequada e sem custo.</strong> Quem pode se expor a agente biológico usa vestimenta de trabalho adequada e confortável, fornecida sem ônus (32.2.4.6 e 32.2.4.6.1). O empregador mantém local para entregar a vestimenta limpa e recolher a usada (32.2.4.6.3), e a lavagem fica por conta dele no centro cirúrgico e obstétrico, na terapia intensiva, nas unidades de doença infectocontagiosa e sempre que a vestimenta tiver contato direto com material orgânico (32.2.4.6.4).',
           '<strong>EPI e vestimenta não saem do local de trabalho.</strong> O trabalhador não deve deixar o local com o EPI e a vestimenta usados na atividade (32.2.4.6.2).',
           '<strong>EPI sempre à mão.</strong> Descartável ou não, o EPI fica à disposição em número suficiente no posto, para fornecimento ou reposição imediata (32.2.4.7).',
           '<strong>Luva não substitui a lavagem das mãos</strong>, que acontece no mínimo antes e depois do uso dela (32.2.4.3.2).',
@@ -11065,7 +11065,7 @@ export const ARTIGOS: Artigo[] = [
       {
         pergunta: 'A NR-32 proíbe calçado aberto?',
         resposta:
-          'Sim. O item 32.2.4.5 manda o empregador vedar o uso de calçados abertos nos postos de trabalho dos serviços de saúde, junto com adornos, consumo de alimentos e uso das pias de trabalho para outros fins.',
+          'Sim. O item 32.2.4.5 manda o empregador vedar o uso de calçados abertos (alínea e), na mesma lista que proíbe adornos, fumar e lente de contato nos postos de trabalho, o consumo de alimentos e o uso das pias de trabalho para outros fins.',
       },
       {
         pergunta: 'Pode sair do hospital com o jaleco?',
@@ -11073,9 +11073,19 @@ export const ARTIGOS: Artigo[] = [
           'Pela NR-32, os trabalhadores não devem deixar o local de trabalho com os equipamentos de proteção individual e as vestimentas usados nas atividades (item 32.2.4.6.2), e o empregador providencia local para fornecer vestimenta limpa e depositar a usada.',
       },
       {
+        pergunta: 'Qual a vestimenta exigida pela NR-32?',
+        resposta:
+          'A norma não define modelo de jaleco nem de uniforme. Ela exige vestimenta de trabalho adequada e confortável para quem pode se expor a agente biológico (item 32.2.4.6), fornecida sem custo (32.2.4.6.1), que não sai do local de trabalho (32.2.4.6.2). O empregador mantém local para a vestimenta limpa e a usada (32.2.4.6.3) e responde pela lavagem no centro cirúrgico e obstétrico, na terapia intensiva, nas unidades de doença infectocontagiosa e quando houver contato com material orgânico (32.2.4.6.4).',
+      },
+      {
+        pergunta: 'O que a NR-32 proíbe?',
+        resposta:
+          'No risco biológico, o item 32.2.4.5 manda o empregador vedar: usar as pias de trabalho para outros fins; fumar, usar adornos e manusear lente de contato nos postos de trabalho; comer e beber nos postos; guardar alimento em local não destinado a isso; e usar calçado aberto. O item 32.2.4.15 veda ainda reencapar e desconectar agulha com a mão.',
+      },
+      {
         pergunta: 'A NR-32 foi atualizada recentemente?',
         resposta:
-          'No texto oficial do Ministério do Trabalho e Emprego consultado em outubro de 2026, a última alteração da NR-32 é a Portaria MTP nº 4.219, de 20 de dezembro de 2022.',
+          'No texto oficial do Ministério do Trabalho e Emprego consultado em dezembro de 2026, a última alteração da NR-32 é a Portaria MTP nº 4.219, de 20 de dezembro de 2022.',
       },
     ],
   },

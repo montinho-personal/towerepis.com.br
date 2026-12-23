@@ -1,0 +1,60 @@
+{
+ "data": "2026-12-23",
+ "epi-na-nr-32-o-que-a-norma-exige-em-servicos-de-saude": {
+  "busca": "epi nr 32",
+  "autocompletar_de": "epi nr 32",
+  "autocompletar": [
+   "uso de epi nr 32",
+   "nr 32 epi enfermagem",
+   "epis nr 32"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Quais são os EPIs da NR 32?",
+   "O que a NR 32 exige?",
+   "Qual a vestimenta exigida pela NR 32?",
+   "O que a NR fala sobre EPI?"
+  ],
+  "outras_pesquisas": [
+   "NR 32 atualizada",
+   "NR-32 pdf",
+   "Qual a importância da NR 32 para os profissionais de saúde",
+   "NR-32 riscos biológicos",
+   "NR-32 pdf atualizada 2026",
+   "NR 32 enfermagem",
+   "NR 32 resumo",
+   "NR 32 atualizada 2026",
+   "NR-32 adornos",
+   "NR-32 resumo pdf",
+   "NR 32 enfermagem Resumo",
+   "O que a NR-32 proíbe"
+  ],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "gov.br",
+    "titulo": "NR 32 atualizada 2022-2 - Portal Gov.br"
+   },
+   {
+    "pos": 2,
+    "fonte": "gov.br",
+    "titulo": "Norma Regulamentadora No. 32 (NR-32) - Portal Gov.br"
+   },
+   {
+    "pos": 3,
+    "fonte": "Coren-MG",
+    "titulo": "NORMA REGULAMENTADORA 32 NORMA REGULAMENTADORA 32 Segurança e Saúde no Trabalho Segurança e Saúde no Trabalho em Serviços d"
+   },
+   {
+    "pos": 4,
+    "fonte": "Telemedicina Morsch",
+    "titulo": "NR-32: SST em serviços de saúde"
+   },
+   {
+    "pos": 5,
+    "fonte": "SafetyTrab",
+    "titulo": "EPIs hospitalares: quais são obrigatórios?"
+   }
+  ]
+ }
+}
