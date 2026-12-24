@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
 import { rastrearWhatsApp } from '@/lib/analytics'
 
 /**
- * Três ajustes do site inteiro, num lugar só (QA das ferramentas de 04/12).
+ * Quatro ajustes do site inteiro, num lugar só (QA das ferramentas de 04/12).
  *
  * 1. DUPLO CLIQUE NO WHATSAPP (e em todo link que abre nova aba). Dois cliques ou dois toques rápidos num link
  *    de WhatsApp abriam duas abas — em todos os botões do site, menos na barra,
@@ -25,8 +26,54 @@ import { rastrearWhatsApp } from '@/lib/analytics'
  *    4 de 4). O clique passa a gravar a entrada pelo pushState, que o Next
  *    acompanha, e faz o resto que o navegador fazia: rola até o alvo e põe o
  *    ponto de partida do Tab nele.
+ *
+ * 4. PÁGINA NOVA COMEÇA NO TOPO. Vindo por link de uma página rolada, a nova
+ *    chegava 10 a 58 px abaixo do topo, com o cabeçalho compacto e a trilha
+ *    sob ele (33 de 40 da home para o orçamento; uma vez no meio do
+ *    formulário, QA de 24/12): o Next rola até o segmento novo, e o cabeçalho
+ *    que cresce no topo desloca a conta. Depois de um clique num link interno
+ *    sem âncora, a página nova é posta no topo. Voltar e Avançar não passam
+ *    por aqui: neles vale a posição guardada.
  */
 export function AjustesNavegacao() {
+  const caminho = usePathname()
+  const destino = useRef<string | null>(null)
+  useEffect(() => {
+    if (destino.current !== caminho) return
+    destino.current = null
+    if (window.location.hash) return
+    const topo = () => {
+      if (window.scrollY !== 0) window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+    const quadro = requestAnimationFrame(topo)
+    const relogio = window.setTimeout(topo, 150)
+    return () => {
+      cancelAnimationFrame(quadro)
+      window.clearTimeout(relogio)
+    }
+  }, [caminho])
+
+  useEffect(() => {
+    // Sem olhar defaultPrevented: o Link do Next cancela o clique para navegar
+    // sozinho, e é justamente esse clique que interessa.
+    const aoLinkInterno = (ev: MouseEvent) => {
+      if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return
+      const a = (ev.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return
+      if (a.origin !== window.location.origin || a.hash || a.pathname === window.location.pathname) return
+      destino.current = a.pathname
+    }
+    document.addEventListener('click', aoLinkInterno)
+    const aoHistorico = () => {
+      destino.current = null
+    }
+    window.addEventListener('popstate', aoHistorico)
+    return () => {
+      document.removeEventListener('click', aoLinkInterno)
+      window.removeEventListener('popstate', aoHistorico)
+    }
+  }, [])
+
   useEffect(() => {
     // Um relógio por destino: todo WhatsApp conta como um só; os demais, por endereço.
     const ultimo = new Map<string, number>()

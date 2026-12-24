@@ -287,6 +287,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
       // antigo deste closure, e o texto nunca chegava à mensagem.
       const novo = { ...r, ...extra, [campo]: valor }
       if (campo === 'atividade' && valor !== 'outro') delete novo.atividadeOutro
+      semAncora()
       setR(novo)
       const proximas = telasPara(novo)
       const proximo = passo + 1
@@ -320,6 +321,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
     // resposta, "molhado" virava "pé dentro de líquido" (QA de 15/12). Depois
     // de voltar, a trava vale 1,6 s (era 1,2 s; QA de 21/12).
     ultimaResposta.current = agora + 1100
+    semAncora()
     if (passo > 0) setPasso((p) => p - 1)
   }
 
@@ -329,6 +331,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
     const agora = Date.now()
     if (agora - ultimaResposta.current < 500) return
     ultimaResposta.current = agora + 1100
+    semAncora()
     rastrearFerramentaReiniciada(FERRAMENTA)
     setR({ incomodos: undefined })
     setPasso(0)
@@ -1027,3 +1030,17 @@ function Resultado({
     </div>
   )
 }
+
+/**
+ * A ancoragem de rolagem do navegador compensava a troca de tela: a página
+ * pulava até 570 px e voltava em ~25 quadros a cada resposta (69 de 81, QA de
+ * 24/12), como já fazia no "Outro" (QA de 12/12). Desligada até a tela nova
+ * montar e a rolagem da ferramenta assumir.
+ */
+function semAncora() {
+  const html = document.documentElement
+  html.style.overflowAnchor = 'none'
+  window.clearTimeout(relogioAncora)
+  relogioAncora = window.setTimeout(() => (html.style.overflowAnchor = ''), 300)
+}
+let relogioAncora = 0

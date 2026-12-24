@@ -65,6 +65,9 @@ for (const calor of ['sim', 'nao']) for (const incomodos of INCS) {
   if (s.formato.nome === 'Sapato fechado' && !/caminha|intenso/.test(jornada) && /jornada longa/.test(s.formato.frase)) v('formato cita jornada longa sem ela', ex)
   if (s.insuficiente && s.porque.some(p => /resto do perfil/.test(p))) v('insuficiente promete o resto do perfil', ex)
   if (piso === 'submerso' && s.porque.some(p => /pesa contra cano alto/.test(p))) v('cano alto com "pesa contra cano alto"', ex)
+  // Eletricidade "sim" sempre aparece no "por que", decida ela a biqueira ou não
+  // (auditoria de 24/12: faltava em 376 de 694 combinações por link).
+  if (eletricidade === 'sim' && !s.insuficiente && !s.porque.some(p => /eletricidade/i.test(p))) v('eletricidade "sim" fora do "por que"', ex)
   // Auditoria de 15/12/2026.
   const leveza = s.porque.find(p => /leveza da biqueira/.test(p))
   if (leveza && ((/calor/.test(leveza) && calor !== 'sim') || (/em pé/.test(leveza) && jornada !== 'pe-intenso') || (/peso/.test(leveza) && !incomodos.includes('peso')))) v('leveza da biqueira cita resposta não dada', ex)

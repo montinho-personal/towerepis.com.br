@@ -15,8 +15,11 @@
  * O QUE ELA NÃO INVENTA. O site não tem catálogo de produto (a decisão está
  * em docs/18-catalogo-consultivo.md), então o resultado não aponta modelo:
  * aponta características e as linhas reais que a Tower trabalha. Nenhum
- * número de norma, de ensaio ou de CA aparece aqui — onde a resposta depende
- * de um dado que a ferramenta não tem, ela diz de onde o dado vem.
+ * número de ensaio ou de CA aparece aqui — onde a resposta depende de um dado
+ * que a ferramenta não tem, ela diz de onde o dado vem. A única norma citada é
+ * a NBR 16603, no alerta de eletricidade com piso molhado, a mesma do artigo
+ * da botina isolante (o cabeçalho dizia "nenhum número de norma"; auditoria de
+ * 24/12).
  *
  * A REGRA CENTRAL vem do resto do site e não foi inventada para o quiz: a
  * categoria (ocupacional ou de segurança) é decidida por uma pergunta só —
@@ -537,6 +540,11 @@ export function calcular(r: Respostas): Resultado {
 
   /* ---- eletricidade */
   if (r.eletricidade === 'sim') {
+    // Onde a eletricidade não decide a biqueira (sem impacto, impacto "não
+    // sei" fora das atividades de impacto, pé dentro de líquido), o "por que"
+    // não registrava a resposta (auditoria de 24/12, 376 de 694 por link).
+    if (!porque.some((p) => /eletricidade/i.test(p)))
+      porque.push('Você trabalha perto de eletricidade, e isso muda a especificação do calçado, que vem do responsável técnico da empresa.')
     alertas.push(
       'Atividade com eletricidade tem norma própria e a especificação vem do responsável técnico da empresa. O que esta orientação faz é lembrar que a escolha muda; ela não substitui essa especificação.',
     )

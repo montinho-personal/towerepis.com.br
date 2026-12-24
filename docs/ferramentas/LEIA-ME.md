@@ -281,7 +281,15 @@ repetição.
   e invisíveis (U+3164, U+2800, U+034F, U+180E, U+115F, U+1160, U+FFA0,
   U+061C) em nome, empresa, cidade, observação e descrição do item; falhavam
   no código anterior. Desde 21/12/2026, mais cinco (U+FE0F, U+E0020, U+E0001,
-  U+1D173, U+1BCA0), que a lista antiga deixava passar.
+  U+1D173, U+1BCA0), que a lista antiga deixava passar. Desde 24/12/2026,
+  controle e acento solto colados sozinhos (U+0007, U+0001, U+001B, U+0085,
+  U+009F, U+0301) e o aparo de "Ana ❤️", "☀️", "Obra ⚠️" e "Equipe 👷🏽‍♀️",
+  que não pode arrancar o seletor de variação nem a cor de pele do fim
+  (11 falhas no código anterior; o aparo passou a ser por grafema).
+  Desde 24/12/2026 também reprova eletricidade "sim" fora do "por que": quando
+  a eletricidade não decidia a biqueira (sem impacto, impacto "não sei" fora
+  das atividades de impacto, pé dentro de líquido), o "por que" não a citava
+  (320.760 combinações no código anterior).
 
 - Desde 27/11/2026 a ferramenta ignora resposta dada menos de 450ms depois da
   anterior (trava de duplo clique). O `qa-qual-calcado.mjs` espera 500ms entre

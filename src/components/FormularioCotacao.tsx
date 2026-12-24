@@ -252,7 +252,10 @@ export function FormularioCotacao() {
                       dos dois calçados (QA de 12/12). O nome inteiro aparece
                       embaixo; o leitor de tela já lê o valor do seletor. */}
                   {cat && (
-                    <p aria-hidden="true" className="mt-1 hyphens-auto text-sm text-ink-2 md:hidden">
+                    // Também a partir de 768 px: com texto a 200% o seletor cortava em
+                    // "Calçado de segurança (com" e os dois calçados ficavam iguais
+                    // (QA de 24/12), como o prazo da rodada 23.
+                    <p aria-hidden="true" className="mt-1 hyphens-auto text-sm text-ink-2">
                       {cat.rotulo}
                     </p>
                   )}
@@ -287,7 +290,11 @@ export function FormularioCotacao() {
                           Preencha só as que precisar. Se for um par só, marque 1 na sua
                           numeração.
                         </p>
-                        <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(3.5rem,1fr))] gap-2 sm:grid-cols-8">
+                        {/* Colunas pela largura em rem, não 8 fixas: com texto a 200% a partir
+                            de 640 px sobravam 8 a 23 px por caixa e "150" saía cortado; com
+                            3,5rem, "12000" ainda cortava a 320 px (QA de 24/12). 4rem cabe o
+                            máximo de 5 algarismos. */}
+                        <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(4rem,1fr))] gap-2">
                           {NUMERACOES.map((n) => (
                             <label key={n} className="block">
                               <span className="block text-center font-display text-xs font-bold text-ink-2">

@@ -169,8 +169,26 @@ export const QUANTIDADE_MAX = 99999
 // variação (U+FE0F sozinho), caracteres de tag (U+E0020) e formatação musical
 // e de taquigrafia (U+1D173, U+1BCA0) ainda passavam (auditoria de 21/12).
 // U+2800 não é "ignorável" pela Unicode, mas aparece em branco: entra à mão.
+// Desde 24/12, por caractere visível (grafema) em vez de por código: a lista
+// acima arrancava o U+FE0F do fim de "Ana ❤️" (o coração virava símbolo
+// preto), e caractere de controle (U+0007, U+0085) ou acento solto (U+0301)
+// colado sozinho criava seção vazia (QA de 24/12). Agora sai das pontas o
+// grafema que não tem letra, número, pontuação nem símbolo visível; o emoji
+// leva junto o seletor de variação, a cor de pele e a junção.
+const SEM_TINTA = /[\p{Default_Ignorable_Code_Point}\u2800]/gu
+const TEM_TINTA = /[\p{L}\p{N}\p{P}\p{S}]/u
+const segmentador = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter('pt-BR', { granularity: 'grapheme' }) : null
+const visivel = (g: string) => TEM_TINTA.test(g.replace(SEM_TINTA, ''))
 const INVISIVEL_NA_PONTA = /^[\s\p{Default_Ignorable_Code_Point}\u2800]+|[\s\p{Default_Ignorable_Code_Point}\u2800]+$/gu
-export const aparar = (s: string) => s.replace(INVISIVEL_NA_PONTA, '')
+export function aparar(s: string): string {
+  if (!segmentador) return s.replace(INVISIVEL_NA_PONTA, '')
+  const g = Array.from(segmentador.segment(s), (x) => x.segment)
+  let i = 0
+  let j = g.length
+  while (i < j && !visivel(g[i])) i++
+  while (j > i && !visivel(g[j - 1])) j--
+  return g.slice(i, j).join('')
+}
 
 export function quantidadeValida(texto: string | undefined): number | null {
   const t = aparar(texto ?? '')

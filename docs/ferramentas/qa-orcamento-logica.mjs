@@ -55,6 +55,15 @@ const item = (x) => ({ id: 'i', categoria: 'Calçado de segurança', descricao: 
     const x = w.mensagemCotacao({ ...base, nome: ch, empresa: ch, cidade: ch, observacao: ch, itens: [item({ categoria: 'Luvas', quantidade: '2', descricao: ch })] })
     if (/QUEM ESTÁ PEDINDO|OBSERVAÇÃO|Cidade:/.test(x) || x.includes(ch)) f(`caractere U+${ch.codePointAt(0).toString(16).toUpperCase()} passou: ${JSON.stringify(x)}`)
   }
+  // QA de 24/12/2026: controle e acento solto colados criavam seção vazia, e o
+  // aparo arrancava o U+FE0F do fim de "Ana ❤️" (o coração virava símbolo preto).
+  for (const ch of ['\u0007', '\u0001', '\u001B', '\u0085', '\u009F', '\u0301', ' \u0301 ']) {
+    const x = w.mensagemCotacao({ ...base, nome: ch, empresa: ch, cidade: ch, observacao: ch, itens: [item({ categoria: 'Luvas', quantidade: '2', descricao: ch })] })
+    if (/QUEM ESTÁ PEDINDO|OBSERVAÇÃO|Cidade:/.test(x) || x.includes(ch.trim())) f(`caractere U+${ch.trim().codePointAt(0).toString(16).toUpperCase()} passou: ${JSON.stringify(x)}`)
+  }
+  for (const t of ['Ana ❤️', '☀️', 'Obra ⚠️', 'Equipe 👷🏽‍♀️', 'Café']) {
+    if (w.aparar(` ${t}\u200b `) !== t) f(`aparar estragou ${JSON.stringify(t)}: ${JSON.stringify(w.aparar(` ${t}\u200b `))}`)
+  }
   // QA de 15/12/2026: milhar também em cada número da grade.
   const mil = w.mensagemCotacao({ ...base, itens: [item({ numeracao: { 40: '1200', 41: '3' } })] })
   if (!mil.includes('Numeração: 40x1.200, 41x3 (1.203 pares)')) f(`milhar na grade: ${mil}`)
