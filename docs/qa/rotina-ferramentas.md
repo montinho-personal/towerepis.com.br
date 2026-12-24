@@ -15,8 +15,8 @@ cada três dias.
 |---|---|---|---|---|---|
 | 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-23 (c798144) |
 | 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-23 (c798144) |
-| 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-21 (977bfd1) |
-| 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-21 (977bfd1) |
+| 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-24 (92d7fab) |
+| 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-24 (92d7fab) |
 | 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-22 (94b70b7) |
 | 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-22 (94b70b7) |
 
@@ -1003,3 +1003,43 @@ equipe.** Seis especialistas; abre a quinta volta da fila.
   "para" e perde a largura; utm e gclid saem da URL; o WhatsApp leva só o pé
   maior; aspas sem fechar, "040" e meia-risca na lista colada são recusados
   com motivo que engana.
+
+**24/12/2026 — rodada 26: qual calçado e orçamento.** Seis especialistas.
+
+- Qual calçado: com eletricidade "sim" e a biqueira decidida por outra
+  resposta (sem impacto, impacto "não sei" fora das atividades de impacto, pé
+  dentro de líquido), o "por que" não citava a eletricidade (376 de 694
+  combinações por link, 24 de 33 clicadas): passa a citar sempre. A ancoragem
+  de rolagem do navegador fazia a página pular até 570 px e voltar a cada
+  resposta, Voltar e Refazer (69 de 81 respostas): desligada na troca de tela,
+  como já era no "Outro". O cabeçalho de `qual-calcado.ts` dizia "nenhum
+  número de norma", e o alerta cita a NBR 16603: o comentário passou a dizer.
+- Orçamento: o aparo das pontas arrancava o U+FE0F do fim de "Ana ❤️" (o
+  coração virava símbolo preto, 10 de 10; regressão da rodada 23), e
+  caractere de controle ou acento solto colado sozinho criava seção vazia:
+  o aparo passou a ser por grafema. Com texto a 200%, a partir de 768 px, o
+  seletor cortava "Calçado de segurança (com" sem a linha de apoio (o prazo
+  já tinha sido corrigido na rodada 23): o nome aparece embaixo em qualquer
+  largura. As caixas da grade em 8 colunas fixas cortavam "150" a 200% e
+  "12000" a 320 px: colunas de 4rem pela largura. Vindo por link de uma
+  página rolada, a página nova chegava 10 a 58 px abaixo do topo (33 de 40
+  da home para o orçamento; uma vez no meio do formulário): depois de clique
+  em link interno sem âncora, a página nova é posta no topo
+  (`AjustesNavegacao`, vale para o site inteiro).
+- Contas conferidas: qual calçado, 2.226 combinações e 331.484 comparações,
+  0 divergência fora a do "por que"; orçamento, 462 casos e 6.181 comparações
+  do auditor mais 106 percursos de conta do QA, 0 divergência.
+- Testes ajustados: `qa-qual-calcado-logica` reprova eletricidade "sim" fora
+  do "por que" (320.760 combinações no código anterior);
+  `qa-orcamento-logica` com controle, acento solto e emoji no fim do campo
+  (11 falhas no código anterior).
+- Pendente: o seletor ainda corta o nome com texto a 200% (o nome inteiro
+  aparece embaixo); pelo Tab com rolagem suave o foco pode passar até 1,6 s
+  fora da tela antes de chegar; o contador "Pergunta 1 de 11" nasce numa
+  região viva nova depois do Refazer. Correção no registro da rodada 23: o
+  emoji de família vale 11 unidades UTF-16, não 8. Para o Renato: com calor,
+  "botina de cano no tornozelo" sai com "o calor pesa contra cano alto" (336
+  de 1.017); "Como o teste decide" diz que a eletricidade ajusta solado e
+  cano, e na prática só muda a biqueira; impacto "não sei" inclina a
+  categoria pela atividade; o limite de 80 do "Outro" pode partir um emoji;
+  o item sem categoria renumera a mensagem; não há total geral do pedido.
