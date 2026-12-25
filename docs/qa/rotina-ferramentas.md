@@ -17,8 +17,8 @@ cada três dias.
 | 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-23 (c798144) |
 | 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-24 (92d7fab) |
 | 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-24 (92d7fab) |
-| 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-22 (94b70b7) |
-| 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-22 (94b70b7) |
+| 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-25 (e6d66da) |
+| 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-25 (e6d66da) |
 
 ## Os especialistas
 
@@ -1043,3 +1043,36 @@ equipe.** Seis especialistas; abre a quinta volta da fila.
   cano, e na prática só muda a biqueira; impacto "não sei" inclina a
   categoria pela atividade; o limite de 80 do "Outro" pode partir um emoji;
   o item sem categoria renumera a mensagem; não há total geral do pedido.
+
+**25/12/2026 — rodada 27: barra/WhatsApp e consentimento.** Seis
+especialistas.
+
+- Barra e WhatsApp: rolando direto até um CTA do conteúdo, `barra_exibida`
+  era contado sem a barra entrar na tela (20 de 20 no computador, 12 de 12
+  no Pixel 7) — "visível" chegava antes do aviso do IntersectionObserver: a
+  impressão só conta depois de 300 ms com a barra de fato na tela. Com texto
+  a 200% pela raiz, nas 6 páginas de `/protecao/` a 640 e 768 px, o verde do
+  `CtaLinha` era espremido a 106 px e o ícone e "Falar no WhatsApp" vazavam
+  (12 de 12; efeito colateral do `min-w-0` de 22/12): a linha passa a
+  quebrar, o botão desce para baixo da frase sem encolher e nunca passa da
+  largura dela (a varredura de 22/12 a 640 e 768 px segue com 0 transbordo).
+- Consentimento: na política de cookies com o banner aberto, o controle
+  anunciava duas vezes, a segunda falsa ("em outra aba"; 27 de 27, regressão
+  de 22/12) — o ouvinte passou a saber se a mudança veio de outra aba.
+  Depois de "Apagar", responder no banner que volta mandava o foco ao topo do
+  `<main>`, até 7.322 px acima da tela: volta ao controle de onde a pessoa
+  veio (12 de 12). Com o armazenamento cheio, recusar numa aba fazia a outra
+  perguntar de novo quando o canal chegava antes do evento `storage` (11 de
+  46): a remoção que chega até 1 s depois do canal é ignorada (0 de 30).
+- Contas conferidas: barra e WhatsApp, 132 rotas, 1.226 links e 6.458
+  comparações, 0 divergência (número de `empresa.ts` em todos, Caucaia e
+  Maracanaú inclusive); consentimento, 1.398 cargas e 4.176 navegações com
+  0 cookie e 0 host externo antes do aceite e depois da recusa, 1
+  `page_view` por página e nenhum a mais por causa do ajuste de 24/12.
+- Pendente: com texto a 200% pela raiz, o banner ocupa 85% da tela e cobre
+  paradas de foco, e depois de "Apagar" sobram 0 a 23 px do "Recusar" entre
+  cabeçalho e banner (`block: 'start'` foi tentado e piorou o texto normal);
+  o verde dentro da área que rola da barra com o celular deitado; Voltar
+  devolve a página 48–56 px acima (cabeçalho que compacta); Voltar para
+  entrada "#" do sumário vai à âncora; "Recu-sar/Acei-tar" hifenizados.
+  `docs/14-barra-contextual.html` está desatualizado (52 páginas com barra).
