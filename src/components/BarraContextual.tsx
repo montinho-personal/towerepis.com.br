@@ -175,8 +175,15 @@ export function BarraContextual() {
   useEffect(() => {
     if (!visivel || fechada || ctaNaTela || aguardandoBanner || !barra) return
     if (jaContou.current === pathname) return
-    jaContou.current = pathname
-    rastrearBarra('barra_exibida', { pagina: pathname, chamada: barra.chamada })
+    // Conta só se a barra ficar na tela: rolando direto até um CTA do
+    // conteúdo, "visível" chegava antes do aviso do IntersectionObserver e a
+    // impressão saía sem a barra entrar (20 de 20, QA de 25/12). Se o CTA
+    // aparece nesse intervalo, a dependência muda e o relógio é cancelado.
+    const relogio = window.setTimeout(() => {
+      jaContou.current = pathname
+      rastrearBarra('barra_exibida', { pagina: pathname, chamada: barra.chamada })
+    }, 300)
+    return () => window.clearTimeout(relogio)
   }, [visivel, fechada, ctaNaTela, aguardandoBanner, barra, pathname])
 
   // Com a barra na tela, o Tab rolava o elemento com foco até a borda de

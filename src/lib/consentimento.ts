@@ -132,6 +132,7 @@ const CANAL = 'tower-consentimento'
 // chegava depois de o banner fechar e o controle da política anunciava por
 // cima do banner (QA de 22/12). Cada aba assina o que manda e ignora o seu.
 const ESTA_ABA = Math.random().toString(36).slice(2)
+let canalEm = 0
 function avisarOutrasAbas(estado: Estado | null) {
   try {
     const c = new BroadcastChannel(CANAL)
@@ -142,8 +143,11 @@ function avisarOutrasAbas(estado: Estado | null) {
   }
 }
 
-export function ouvirConsentimento(fn: (estado: Estado | null) => void) {
-  const aoMudar = (e: Event) => fn((e as CustomEvent).detail as Estado | null)
+// O segundo argumento diz se a mudança veio de outra aba (canal ou storage).
+// Sem ele, o banner aberto tratava a resposta dada no controle da própria
+// página como "de outra aba" e anunciava duas vezes (QA de 25/12).
+export function ouvirConsentimento(fn: (estado: Estado | null, deOutraAba: boolean) => void) {
+  const aoMudar = (e: Event) => fn((e as CustomEvent).detail as Estado | null, false)
   window.addEventListener(EVENTO, aoMudar)
   // Escolha de outra aba que não conseguiu gravar: vale aqui também, só na
   // memória, como lá.
@@ -156,17 +160,23 @@ export function ouvirConsentimento(fn: (estado: Estado | null) => void) {
       if (d.estado !== 'aceito' && d.estado !== 'recusado' && d.estado !== null) return
       memoria = d.estado
       gravacaoFalhou = true
-      fn(d.estado)
+      canalEm = Date.now()
+      fn(d.estado, true)
     }
   } catch {
     canal = null
   }
   // Outra aba decidiu: respeita a decisão sem esperar recarregar.
   const aoStorage = (e: StorageEvent) => {
+    // Com a cota cheia, recusar na outra aba manda o canal ("recusado") e
+    // apaga o registro (evento storage). Se o canal chegava primeiro, o storage
+    // zerava a memória e o banner voltava a perguntar (11 de 46, QA de 25/12):
+    // a remoção logo depois do canal é a mesma decisão, já entregue por ele.
+    if (e.key === CHAVE && e.newValue === null && Date.now() - canalEm < 1000) return
     if (e.key === CHAVE) {
       // Outra aba apagou ou mudou: a escolha guardada nesta aba não vale mais.
       memoria = undefined
-      fn(lerConsentimento())
+      fn(lerConsentimento(), true)
     }
   }
   window.addEventListener('storage', aoStorage)

@@ -48,13 +48,13 @@ export function Medicao() {
     if (inicial !== 'aceito') apagarCookiesDoGa()
     setEstado(inicial)
     setDecidiu(true)
-    return ouvirConsentimento((novo) => {
+    return ouvirConsentimento((novo, deOutraAba) => {
       // Resposta dada em outra aba com o banner aberto nesta: o banner sumia,
       // o foco caía no <body> e ninguém anunciava nada; o controle da
       // política também ficava calado, contando com o banner (QA de 22/12).
       // Aqui o banner é tratado como se tivesse sido respondido nesta aba.
       const banner = document.querySelector<HTMLElement>('[aria-labelledby="consentimento-titulo"]')
-      if (banner && novo !== null && !respondeuAqui.current) {
+      if (banner && novo !== null && !respondeuAqui.current && deOutraAba) {
         const tinhaFoco = banner.contains(document.activeElement)
         anunciar(novo, ' em outra aba')
         if (tinhaFoco) requestAnimationFrame(focarDepoisDoBanner)
@@ -202,11 +202,23 @@ export function Medicao() {
   )
 }
 
+let focoAntesDoBanner: HTMLElement | null = null
+
 /** Endereço da página sem `?…` nem `#…`. */
 // Quem chegou ao banner pelo Tab a partir do rodapé tinha o foco jogado
 // para o <main>, inteiro acima da tela (QA de 19/12): vai para a região
 // que está na tela, o rodapé, quando o conteúdo já ficou para trás.
 function focarDepoisDoBanner() {
+  // Quem estava num controle da página quando o banner abriu (o "Apagar" da
+  // política devolve o banner com o foco em "Recusar a medição") volta para
+  // ele: o foco ia ao topo do <main>, até 7.322 px acima da tela (QA de 25/12).
+  if (focoAntesDoBanner?.isConnected && !focoAntesDoBanner.closest('[aria-labelledby="consentimento-titulo"]')) {
+    const volta = focoAntesDoBanner
+    focoAntesDoBanner = null
+    volta.focus({ preventScroll: true })
+    volta.scrollIntoView({ block: 'nearest' })
+    return
+  }
   const main = document.getElementById('conteudo')
   const rodape = document.querySelector('footer')
   const alvo = main && main.getBoundingClientRect().bottom <= 0 && rodape ? rodape : main
@@ -285,7 +297,9 @@ function Banner({ onResponder: responderFora }: { onResponder: (e: Estado) => vo
   // Só que roubar foco de quem já começou a ler é pior do que o problema:
   // então só move se ninguém tiver interagido ainda.
   useEffect(() => {
-    if (document.activeElement === document.body || document.activeElement === null) {
+    const ativo = document.activeElement
+    focoAntesDoBanner = ativo instanceof HTMLElement && ativo !== document.body ? ativo : null
+    if (ativo === document.body || ativo === null) {
       caixa.current?.focus()
     }
   }, [])
