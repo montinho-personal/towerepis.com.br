@@ -136,9 +136,9 @@ export function ControleConsentimento() {
               recusarRef.current?.focus({ preventScroll: true })
               // Depois de o banner voltar e reservar o espaço embaixo: o botão
               // ficava 50 px acima da tela no iPhone a 200% (QA de 16/12).
-              // 'start', não 'center': com texto ampliado o centro da tela ficava sob o
-              // banner que volta, e sobravam 0 a 1 px do botão (QA de 25/12).
-              window.setTimeout(() => recusarRef.current?.scrollIntoView({ block: 'start' }), 150)
+              // 'center' e não 'start': com 'start' o botão ficava 13 a 31 px sob o
+              // cabeçalho, que encolhe depois da rolagem (QA de 25/12).
+              window.setTimeout(() => recusarRef.current?.scrollIntoView({ block: 'center' }), 150)
               proprio.current = true
               limparConsentimento()
               apagarCookiesDoGa()
