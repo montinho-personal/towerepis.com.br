@@ -212,6 +212,16 @@ export const NOME_FAMILIA: Record<FamiliaOrigem, string> = {
   confirmar: 'calçado profissional (categoria a confirmar)',
 }
 
+/**
+ * Família de origem válida, sem herança: `x in NOME_FAMILIA` aceitava
+ * "__proto__", "constructor" e "toString", e `?calcado=__proto__` derrubava a
+ * grade inteira (erro React #31), com o valor salvo derrubando de novo depois
+ * de recarregar; "constructor" punha "function Object()" na mensagem (QA de 26/12).
+ */
+export function ehFamilia(x: unknown): x is FamiliaOrigem {
+  return typeof x === 'string' && Object.prototype.hasOwnProperty.call(NOME_FAMILIA, x)
+}
+
 export const ORIENTACAO_LARGURA: Record<Largura, string | null> = {
   estreito:
     'Com pé estreito, o risco é o calcanhar sair do lugar ao andar. Na prova, feche bem o cadarço e caminhe: se o calcanhar sobe e desce, a forma é larga demais para você, e trocar de número não resolve.',

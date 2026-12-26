@@ -40,7 +40,7 @@
  */
 
 import { NUMERACOES } from '@/content/cotacao'
-import { NOME_FAMILIA, type FamiliaOrigem } from '@/lib/tamanho-calcado'
+import { NOME_FAMILIA, ehFamilia, type FamiliaOrigem } from '@/lib/tamanho-calcado'
 
 /* ------------------------------------------------------------ numeração */
 
@@ -366,7 +366,10 @@ export type Importacao = {
   cabecalhos: number
 }
 
-const PENDENTE = /^(\?+|-+|pendente|n[aã]o sei|a confirmar|sem n[uú]mero|s\/n)$/i
+// Entre parênteses também: "(não sei)" era recusado (auditoria de 26/12).
+const PENDENTE = /^\(?\s*(\?+|-+|pendente|n[aã]o sei|a confirmar|sem n[uú]mero|s\/n)\s*\)?$/i
+// Os de duas palavras, soltos numa linha sem separador.
+const PENDENTE_FRASE = /(^|\s)\(?\s*(n[aã]o sei|a confirmar|sem n[uú]mero)\s*\)?(?=\s|$)/gi
 /**
  * Corta por caractere, não por unidade de UTF-16. `slice` partia um emoji ao
  * meio, e o `encodeURIComponent` da mensagem derrubava a página inteira (QA de
@@ -469,7 +472,10 @@ export function interpretarLista(texto: string): Importacao {
     // Sem separador ("Carlos 40 Expedição"): as palavras viram colunas, e a
     // numeração separa o nome, antes, do grupo, depois.
     if (partes.length === 1) {
-      const palavras = partes[0].split(/\s+/)
+      // "Maria não sei" virava as palavras "não" e "sei" e a linha era recusada
+      // como "sem numeração", embora a dica mande escrever "não sei" (auditoria
+      // de 26/12): a frase vira uma palavra só antes de separar.
+      const palavras = partes[0].replace(PENDENTE_FRASE, '$1pendente').split(/\s+/)
       let i = palavras.findIndex((w) => /^\d{2}$/.test(w) && NUMEROS.includes(Number(w)))
       // "Paulo ?" sem separador: o pendente também separa o nome (QA 26/11/2026).
       if (i === -1) i = palavras.findIndex((w) => PENDENTE.test(w))
@@ -592,7 +598,7 @@ export function textoGrade(r: Resultado, e: Estado): string {
   if (e.modelo?.sabe === 'sim' && e.modelo.nome?.trim()) l.push(`Modelo: ${e.modelo.nome.trim()}`)
   // A tela e a mensagem traziam o tipo vindo do teste; o texto copiado e a
   // impressão diziam "a definir" (QA de 17/12).
-  else if (e.calcado && e.calcado in NOME_FAMILIA) l.push(`Tipo de calçado: ${NOME_FAMILIA[e.calcado as FamiliaOrigem]} (resultado do teste do site)`)
+  else if (ehFamilia(e.calcado)) l.push(`Tipo de calçado: ${NOME_FAMILIA[e.calcado as FamiliaOrigem]} (resultado do teste do site)`)
   l.push('', 'Grade montada em towerepis.com.br/ferramentas/grade-de-numeracao/')
   return l.join('\n')
 }
@@ -626,7 +632,7 @@ export function mensagemWhatsApp(r: Resultado, e: Estado, limite = 1400): string
   if (r.pendentes) topo.push(`Numeração pendente: ${r.pendentes.toLocaleString('pt-BR')} ${r.pendentes === 1 ? 'pessoa' : 'pessoas'} (fora do total)`)
   const modelo = e.modelo?.sabe === 'sim' ? e.modelo.nome?.trim() : undefined
   if (modelo) topo.push(`Modelo: ${cortar(modelo, 80)}`)
-  else if (e.calcado && e.calcado in NOME_FAMILIA) topo.push(`Tipo de calçado: ${NOME_FAMILIA[e.calcado as FamiliaOrigem]} (resultado do teste do site)`)
+  else if (ehFamilia(e.calcado)) topo.push(`Tipo de calçado: ${NOME_FAMILIA[e.calcado as FamiliaOrigem]} (resultado do teste do site)`)
   else if (e.modelo?.sabe === 'nao' || e.modelo?.sabe === 'avaliando') topo.push('Ainda estou definindo o modelo.')
 
   const grade = ['', 'Grade:', ...r.linhas.filter((x) => x.pedido > 0).map((x) => `${x.numero} — ${x.pedido.toLocaleString('pt-BR')}`)]
@@ -695,7 +701,7 @@ export function lerSalvo(bruto: string | null): Estado | null {
       paresPorPessoa: Math.max(1, inteiro(d.paresPorPessoa, PARES_POR_PESSOA_MAX)),
       reserva,
       modelo: sabe ? { sabe, nome: typeof d.modelo.nome === 'string' ? cortar(d.modelo.nome, 80) : undefined } : undefined,
-      calcado: typeof d.calcado === 'string' && d.calcado in NOME_FAMILIA ? d.calcado : undefined,
+      calcado: ehFamilia(d.calcado) ? d.calcado : undefined,
     }
   } catch {
     return null

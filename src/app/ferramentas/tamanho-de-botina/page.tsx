@@ -153,7 +153,7 @@ export default function TamanhoDeBotina() {
             {/* "No meio de dois números" prometia menos do que a calculadora faz: ela
                 mostra os dois sempre que a medida passa de 2 mm do centro (QA de 23/12). */}
             Quando a medida fica a mais de 2 mm do centro de um número, a calculadora mostra os dois
-            vizinhos. É a faixa em que as tabelas de fabricantes mais discordam entre si.
+            números entre os quais ela fica. É a faixa em que as tabelas de fabricantes mais discordam entre si.
           </p>
 
           <div className="mt-14 grid gap-8 md:grid-cols-2 lg:gap-x-14">

@@ -76,24 +76,45 @@ const MENSAGEM_ERRO: Record<Exclude<Leitura, { ok: true }>['erro'], string> = {
   mm: 'Parece que a medida está em milímetros.',
 }
 
+// Piso em rem no tamanho: com teto só pela largura (8vw, 5vw), o valor digitado
+// e o "cm" não cresciam com o texto ampliado (WCAG 1.4.4, QA de 26/12).
 const CAMPO =
-  'w-full min-w-0 border border-campo bg-paper px-[min(1rem,3vw)] py-3 font-display text-[min(1.875rem,8vw)] font-bold tabular-nums tracking-tight focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink'
+  'w-full min-w-0 border border-campo bg-paper px-[min(1rem,3vw)] py-3 font-display text-[max(1.25rem,min(1.875rem,8vw))] font-bold tabular-nums tracking-tight focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink'
 
 /** Rolagem suave só para quem não pediu menos movimento (QA de 03/12). */
 const suave = (): ScrollBehavior =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
 
+// Depois da primeira hidratação, a ferramenta monta de novo só por navegação
+// dentro do site (Voltar, link com ?pe=), sem HTML de servidor para casar.
+let jaHidratou = false
+
 export function TamanhoBotina() {
-  const [etapa, setEtapa] = useState<Etapa>('medir')
+  // Voltar de outra página montava a etapa "medir" e só depois trocava para o
+  // resultado; a restauração de rolagem do navegador se guiava pelo conteúdo
+  // de baixo e deixava a página 800 a 900 px abaixo, com o resultado inteiro
+  // acima da tela (12 de 12, QA de 26/12; não era a ancoragem de rolagem: com
+  // ela desligada pulava igual). Na navegação dentro do site, o resultado já
+  // entra no primeiro desenho. Na primeira carga, o HTML do servidor manda.
+  const [inicial] = useState(() =>
+    typeof window !== 'undefined' && jaHidratou ? desserializar(window.location.search) : null,
+  )
+  const [etapa, setEtapa] = useState<Etapa>(inicial?.estado ? 'resultado' : 'medir')
   const [texto, setTexto] = useState('')
   const [doisPes, setDoisPes] = useState(false)
   const [textoEsq, setTextoEsq] = useState('')
   const [textoDir, setTextoDir] = useState('')
-  const [para, setPara] = useState<Para | undefined>()
+  const [para, setPara] = useState<Para | undefined>(inicial?.estado?.para)
   const [erro, setErro] = useState<{ campo: 'unico' | 'esq' | 'dir'; leitura: Exclude<Leitura, { ok: true }>; vez: number } | null>(null)
-  const [estado, setEstado] = useState<Estado | null>(null)
-  const [calcado, setCalcado] = useState<FamiliaOrigem | undefined>()
-  const [pes, setPes] = useState<{ esquerdo: number; direito: number } | null>(null)
+  const [estado, setEstado] = useState<Estado | null>(inicial?.estado ?? null)
+  const [calcado, setCalcado] = useState<FamiliaOrigem | undefined>(inicial?.calcado)
+  const [pes, setPes] = useState<{ esquerdo: number; direito: number } | null>(() => {
+    const e = inicial?.estado
+    return e && e.esquerdo !== undefined && e.direito !== undefined ? { esquerdo: e.esquerdo, direito: e.direito } : null
+  })
+  useEffect(() => {
+    jaHidratou = true
+  }, [])
   const titulo = useRef<HTMLHeadingElement>(null)
   const interagiu = useRef(false)
   const iniciou = useRef(false)
@@ -548,7 +569,8 @@ function Campo({
             // Com erro, o campo vai ao topo: centralizado, a mensagem e o
             // "Usar 26,4 cm" ficavam abaixo da tela com texto a 200% (até 279 px
             // a 320 px, QA de 17/12).
-            if (window.innerWidth < 768 || window.innerHeight < 500)
+            // 768 exatos (tablet em pé) ficava de fora (QA de 26/12).
+            if (window.innerWidth <= 768 || window.innerHeight < 500)
               setTimeout(() => {
                 const comErro = el.getAttribute('aria-invalid') === 'true'
                 const aviso = comErro ? document.getElementById(msg) : null
@@ -580,7 +602,7 @@ function Campo({
           autoFocus={autoFocus}
           className={`${CAMPO} ${erro ? 'border-tower-red' : ''}`}
         />
-        <span className="flex items-center border border-l-0 border-rule-strong bg-paper-2 px-[min(1rem,3vw)] font-display text-[min(1.25rem,5vw)] font-bold text-ink-2" aria-hidden="true">
+        <span className="flex items-center border border-l-0 border-rule-strong bg-paper-2 px-[min(1rem,3vw)] font-display text-[max(1rem,min(1.25rem,5vw))] font-bold text-ink-2" aria-hidden="true">
           cm
         </span>
       </div>

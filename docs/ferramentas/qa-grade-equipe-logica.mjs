@@ -309,6 +309,26 @@ for (const sep of [';', '\t']) {
 /* ---- entradas ---- */
 eq(['', '0', '12', '-1', '1.5', 'abc', '20001', ' 7 '].map((x) => g.lerQuantidade(x)), [0, 0, 12, null, null, null, null, 7], 'lerQuantidade')
 
+// Auditoria de 26/12/2026: "Maria não sei" e "(não sei)" eram recusados como
+// "sem numeração", embora a dica mande escrever "não sei".
+{
+  const r = g.interpretarLista('Maria não sei\nJoão (não sei)\nAna a confirmar\nPedro sem número\nLia ?\nRui 40\nBia 41 Expedição')
+  eq(r.pessoas.map((p) => [p.nome ?? '', p.numero, p.grupo ?? '']), [
+    ['Maria', null, ''], ['João', null, ''], ['Ana', null, ''], ['Pedro', null, ''], ['Lia', null, ''], ['Rui', 40, ''], ['Bia Expedição', 41, ''],
+  ], 'importação: pendente de duas palavras e entre parênteses')
+  eq(r.ignoradas.length, 0, 'importação: nenhuma linha de pendente recusada')
+}
+// QA de 26/12/2026: "?calcado=__proto__" derrubava a página, e "constructor"
+// punha "function Object()" na mensagem — o `in` aceitava chaves herdadas.
+for (const ruim of ['__proto__', 'constructor', 'toString', 'hasOwnProperty', 'valueOf']) {
+  const e = { ...g.ESTADO_INICIAL, contagem: { 40: 2 }, calcado: ruim }
+  const r = g.calcular(e)
+  const saidas = [g.mensagemWhatsApp(r, e), g.textoGrade(r, e)]
+  if (saidas.some((x) => /Tipo de calçado|function|native code|\[object/.test(x))) f(`calcado "${ruim}" chegou à mensagem`)
+  const salvo = g.lerSalvo(JSON.stringify({ ...JSON.parse(g.paraSalvar({ ...g.ESTADO_INICIAL, contagem: { 40: 2 } })), calcado: ruim }))
+  if (salvo && salvo.calcado !== undefined) f(`calcado "${ruim}" sobreviveu ao salvo: ${salvo.calcado}`)
+}
+
 console.log('# Lógica — calculadora de grade de numeração\n')
 console.log(`faixa: ${g.NUMERO_MIN} a ${g.NUMERO_MAX}`)
 console.log(`casos do briefing: 91–95, 58; 20.000 grades sorteadas; maior mensagem ${maiorMsg} caracteres`)

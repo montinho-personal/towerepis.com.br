@@ -355,6 +355,11 @@ Para testar antes disso, gerar o build de prévia:
   setor (no código anterior a linha virava cabeçalho e as seguintes perdiam
   nome e setor).
   Reprova a reserva calculada sobre pessoas e o arredondamento para baixo.
+  Desde 26/12/2026 também confere que `calcado` com chave herdada do objeto
+  ("__proto__", "constructor", "toString", "hasOwnProperty", "valueOf") não
+  chega à mensagem nem sobrevive ao salvo — "__proto__" derrubava a página —
+  e que "não sei", "a confirmar", "sem número" e "(não sei)" depois do nome
+  viram pendente na lista colada (12 falhas no código anterior).
 - `qa-grade-equipe.mjs` — navegador real, 34 percursos em 360, 390, 412 e
   1280 px: os mesmos casos, lista por pessoa com duplicado e linha fora da
   faixa, grade vazia, recarregar (recupera sem nomes), limpar com

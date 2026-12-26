@@ -1076,3 +1076,45 @@ especialistas.
   devolve a página 48–56 px acima (cabeçalho que compacta); Voltar para
   entrada "#" do sumário vai à âncora; "Recu-sar/Acei-tar" hifenizados.
   `docs/14-barra-contextual.html` está desatualizado (52 páginas com barra).
+
+**26/12/2026 — rodada 28: calculadora de tamanho de botina e grade da
+equipe.** Seis especialistas; abre a sexta volta da fila.
+
+- Botina: Voltar da grade (ou de outro link do resultado) deixava a página
+  800 a 900 px abaixo, com o resultado inteiro acima da tela (12 de 12). Não
+  era a ancoragem de rolagem — com ela desligada pulava igual, e duas
+  tentativas por esse caminho não resolveram: a ferramenta montava a etapa
+  "medir" e só depois trocava para o resultado, e a restauração de rolagem
+  do navegador se guiava pelo conteúdo de baixo. Na navegação dentro do site
+  o resultado entra no primeiro desenho (na primeira carga, o HTML do
+  servidor manda): 18 de 18 com o link de origem à vista. A frase da tabela
+  dizia "mostra os dois vizinhos" (lido como 38 e 40 para 39): "os dois
+  números entre os quais ela fica". O valor digitado e o "cm" tinham teto só
+  pela largura e não cresciam com o texto (WCAG 1.4.4): piso em rem (25,6 →
+  40 px a 200%). Tablet de 768 px exatos ficava fora da rolagem do campo com
+  erro.
+- Grade: `?calcado=__proto__` derrubava a página no Continuar, e o valor
+  salvo derrubava de novo depois de recarregar; "constructor" punha "function
+  Object()" na mensagem — o `in NOME_FAMILIA` aceitava chaves herdadas
+  (`ehFamilia` com hasOwnProperty, 0 de 5 depois). Os cartões do celular
+  mostravam "= 40000 · reserva +4000" sem milhar. "Maria não sei" e "(não
+  sei)" eram recusados como "sem numeração", embora a dica de 23/12 mande
+  escrever "não sei".
+- Contas conferidas: botina, 278 entradas e 1.788 comparações do auditor
+  mais 1.065 verificações do QA, 0 divergência; grade, 195 grades e 21.710
+  comparações (tela, CSV, WhatsApp, cópia, impressão), 0 divergência de conta;
+  27 casos decididos pelo desempate, todos certos.
+- Testes ajustados: `qa-grade-equipe-logica` com chaves herdadas em
+  `calcado` e pendente de duas palavras (12 falhas no código anterior).
+- Pendente: com texto a 200% pela raiz, o placar fixo da grade cobre o
+  título e o Remover, os totais passam da célula a 640–844 px e o nome da
+  lista fica com 9 px a 768 — o mesmo mecanismo das rodadas 25 e 27 (media
+  query em rem); a 200% em tela baixa o campo com erro da botina pode sair
+  quase todo da tela (AAA); os números grandes do resultado da botina têm
+  teto pela largura. Para o Renato: tabela de contagem ("40;12") colada no
+  modo lista vira uma pessoa por linha, sem aviso; "n.º 41", "Nº: 40" e "tam:
+  40" recusados; "39 1/2" entra como 39; "2620" e "341" com mensagem que não
+  ajuda. E uma decisão de método: o roteiro amplia o texto pela raiz
+  (`html.style.fontSize`), que não aciona as media queries em rem; pela
+  fonte do navegador, que é o que a pessoa usa, esses casos não aparecem.
+  Vale trocar o método do roteiro ou adaptar o site aos dois.

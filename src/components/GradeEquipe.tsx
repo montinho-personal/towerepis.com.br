@@ -43,7 +43,7 @@ import {
   type Resultado,
   type SabeModelo,
 } from '@/lib/grade-equipe'
-import { NOME_FAMILIA, type FamiliaOrigem } from '@/lib/tamanho-calcado'
+import { NOME_FAMILIA, ehFamilia, type FamiliaOrigem } from '@/lib/tamanho-calcado'
 
 /**
  * Calculadora de grade de numeração da equipe.
@@ -120,7 +120,7 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
       salvo = null
     }
     const calcado = new URLSearchParams(window.location.search).get('calcado')
-    const origem = calcado && calcado in NOME_FAMILIA ? (calcado as FamiliaOrigem) : undefined
+    const origem = ehFamilia(calcado) ? calcado : undefined
     if (salvo && temConteudo(salvo)) {
       setEstado({ ...salvo, calcado: origem ?? salvo.calcado })
       setTextos(Object.fromEntries(Object.entries(salvo.contagem).map(([k, v]) => [k, String(v)])))
@@ -1231,9 +1231,9 @@ function EtapaPedido({
         <legend className="font-display text-lg font-bold">
           Já sabe qual modelo precisa? <span className="text-sm font-normal text-ink-3">(opcional)</span>
         </legend>
-        {estado.calcado && (
+        {ehFamilia(estado.calcado) && (
           <p className="mt-2 text-sm text-ink-2">
-            Do teste de calçado: <strong>{NOME_FAMILIA[estado.calcado as FamiliaOrigem]}</strong>.
+            Do teste de calçado: <strong>{NOME_FAMILIA[estado.calcado]}</strong>.
           </p>
         )}
         <div className="mt-3 flex flex-wrap gap-2">
@@ -1491,8 +1491,9 @@ function ResultadoGrade({
             </div>
             <p className="mt-1 text-sm text-ink-2">
               {pessoas(l.pessoas)}
-              {r.paresPorPessoa > 1 ? ` × ${r.paresPorPessoa} = ${l.base}` : ''}
-              {l.reserva ? ` · reserva +${l.reserva}` : ''}
+              {/* Com milhar, como o resto da tela: "= 40000 · reserva +4000" (QA de 26/12). */}
+              {r.paresPorPessoa > 1 ? ` × ${r.paresPorPessoa} = ${mil(l.base)}` : ''}
+              {l.reserva ? ` · reserva +${mil(l.reserva)}` : ''}
             </p>
             <span className="mt-2 block h-2 bg-tower-red" style={{ width: `${(l.pedido / maior) * 100}%` }} aria-hidden="true" />
           </li>
@@ -1571,7 +1572,7 @@ function ResultadoGrade({
       <div className="mt-8 border border-rule bg-paper-2 p-5">
         <h3 className="font-display text-lg font-bold">Pedido sugerido</h3>
         <p className="mt-2 text-[0.95rem]">
-          Produto: <strong>{modelo || (estado.calcado ? NOME_FAMILIA[estado.calcado as FamiliaOrigem] : 'a definir')}</strong>
+          Produto: <strong>{modelo || (ehFamilia(estado.calcado) ? NOME_FAMILIA[estado.calcado] : 'a definir')}</strong>
         </p>
         <ul className="mt-2 columns-[9rem] gap-6 text-[0.95rem] tabular-nums">
           {r.linhas
@@ -1686,7 +1687,7 @@ function ResultadoGrade({
         <p style={{ fontSize: 11 }}>Tower EPI&rsquo;s · {data}</p>
         <h2 style={{ fontSize: 20, margin: '4px 0 12px' }}>GRADE DE CALÇADOS</h2>
         <p style={{ fontSize: 12 }}>
-          Produto: {modelo || (estado.calcado && estado.calcado in NOME_FAMILIA ? NOME_FAMILIA[estado.calcado as FamiliaOrigem] : 'a definir')} · Pessoas com numeração: {mil(r.pessoas)} · Pares por pessoa: {r.paresPorPessoa} · Reserva: {mil(r.reserva)}
+          Produto: {modelo || (ehFamilia(estado.calcado) ? NOME_FAMILIA[estado.calcado] : 'a definir')} · Pessoas com numeração: {mil(r.pessoas)} · Pares por pessoa: {r.paresPorPessoa} · Reserva: {mil(r.reserva)}
           {r.pendentes ? ` · Pendentes (fora do total): ${mil(r.pendentes)}` : ''}
         </p>
         <table style={{ borderCollapse: 'collapse', marginTop: 12, fontSize: 13 }}>
