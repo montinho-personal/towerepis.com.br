@@ -1,0 +1,76 @@
+{
+ "data": "2026-12-26",
+ "epi-no-esocial-o-que-entra-no-s-2240": {
+  "busca": "epi no esocial s-2240",
+  "autocompletar_de": "epi esocial",
+  "autocompletar": [
+   "esocial epi",
+   "evento esocial epi",
+   "epis esocial",
+   "tabela epi esocial"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Como informar o evento 2240 no eSocial?",
+   "O evento 2240 é obrigatório no eSocial?",
+   "Quais são os 4 tipos de EPI?",
+   "O que significa o erro 2240 no eSocial?"
+  ],
+  "outras_pesquisas": [
+   "Tabela S-2240 eSocial PDF",
+   "S-2240 quem envia",
+   "Evento s 2240 obrigatoriedade",
+   "S 2240 esocial prazo",
+   "S 2240 esocial o que é",
+   "Leiaute s 2240 esocial",
+   "S 2240 condições ambientais do trabalho fatores de risco",
+   "Layout evento s 2240 esocial",
+   "Esocial 2240 e 2220",
+   "Tabela 24 eSocial",
+   "S-2220 eSocial",
+   "2210 esocial"
+  ],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "gov.br",
+    "titulo": "S-2240 - Condições Ambientais do Trabalho - Fatores de Risco — eSocial - Portal Gov.br"
+   },
+   {
+    "pos": 2,
+    "fonte": "Alterdata",
+    "titulo": "eSocial - Erro no evento S-2240 - 8 - Grupo 'Equipamentos de Proteção Individual - EPI' deve ser preenchido. Verifique as condições de preenchimento no leiaute."
+   },
+   {
+    "pos": 3,
+    "fonte": "Smarapd",
+    "titulo": "Sistemas > Medicina e Segurança > Evento 2240 eSocial Completo"
+   },
+   {
+    "pos": 4,
+    "fonte": "SST Online",
+    "titulo": "S-2240 - Condições Ambientais do Trabalho - Agentes Nocivos"
+   },
+   {
+    "pos": 5,
+    "fonte": "Sistema ESO",
+    "titulo": "Informações obrigatórias no evento S-2240 do eSocial"
+   },
+   {
+    "pos": 6,
+    "fonte": "suporte.dominioatendimento.com",
+    "titulo": "Como cadastrar Condições Ambientais do Trabalho - Agentes Nocivos | S-2240? - Portal de Atendimento ao Cliente - CENTRAL DE SOLUÇÕES"
+   },
+   {
+    "pos": 7,
+    "fonte": "Prevenção Saúde e Segurança do Trabalho",
+    "titulo": "e-Social Evento S-2240: Guia Completo para Empresas e Profissionais de SST"
+   },
+   {
+    "pos": 8,
+    "fonte": "Senior Sistemas",
+    "titulo": "Condições Ambientais do Trabalho - Agentes Nocivos (S-2240) - Documentação - Senior"
+   }
+  ]
+ }
+}

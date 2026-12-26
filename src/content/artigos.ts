@@ -11968,8 +11968,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'O que o S-2240 do eSocial pede sobre EPI: agentes nocivos, CA de cada equipamento, eficácia e EPC. E por que ele não substitui a ficha de entrega.',
     publicado: '2026-10-24',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-26',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Normas',
     blocos: [
       {
@@ -11989,7 +11989,7 @@ export const ARTIGOS: Artigo[] = [
       {
         tipo: 'p',
         texto:
-          'É o evento em que a empresa informa a exposição do trabalhador aos agentes nocivos da Tabela 24 do eSocial, que reúne os agentes e atividades do Anexo IV do Decreto nº 3.048/1999, usados para a aposentadoria especial. Para empregados, o envio é obrigatório, exceto para doméstico, e deve acontecer mesmo quando não há exposição a risco.',
+          'É o evento em que a empresa informa a exposição do trabalhador aos agentes nocivos da Tabela 24 do eSocial, que reúne os agentes e atividades do Anexo IV do Decreto nº 3.048/1999, usados para a aposentadoria especial. Para empregados, o envio é obrigatório, exceto para doméstico, e deve acontecer mesmo quando não há exposição a risco. O prazo é o dia 15 do mês seguinte ao início da obrigatoriedade dos eventos de SST ou à admissão do trabalhador, e cada alteração das condições tem o mesmo prazo: dia 15 do mês seguinte à mudança, passando para o primeiro dia útil quando cai em dia não útil.',
       },
       {
         tipo: 'h2',
@@ -12002,6 +12002,7 @@ export const ARTIGOS: Artigo[] = [
           '<strong>Os requisitos da NR-6.</strong> Quem fornece EPI presta as informações sobre o atendimento aos requisitos das normas regulamentadoras, em especial a NR-6 (item 4.1 das orientações do evento).',
           '<strong>O CA de cada EPI.</strong> Para cada equipamento é informado o campo {docAval}, com o número do Certificado de Aprovação ou do documento de avaliação (item 4.2).',
           '<strong>A eficácia.</strong> O campo {eficEpi} é preenchido avaliando se os EPI usados para aquele risco são eficazes para neutralizar a exposição (item 4.4).',
+          '<strong>Sem agente nocivo, sem grupo de EPI.</strong> Quando o código informado é o 09.01.001 da Tabela 24, ausência de fator de risco, o grupo de EPC e EPI não é preenchido (item 1.5 das orientações do evento).',
           '<strong>Itens da NR-31 que não são EPI.</strong> Equipamentos listados na NR-31 e não incluídos na NR-6, como a perneira contra animais peçonhentos, não têm informação a prestar desde a versão S-1.1 do leiaute (item 4.3). A diferença está em <a href="/conhecimento/perneira-de-seguranca-quando-usar/">perneira de segurança</a>.',
         ],
       },
@@ -12080,6 +12081,16 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'O S-2240 substitui a ficha de entrega de EPI?',
         resposta:
           'Não. O próprio manual do eSocial diz que a informação sobre EPI não substitui a obrigatoriedade do registro de entrega, que a NR-6 exige em livro, ficha ou sistema eletrônico.',
+      },
+      {
+        pergunta: 'Qual o prazo para enviar o S-2240?',
+        resposta:
+          'Até o dia 15 do mês seguinte ao início da obrigatoriedade dos eventos de SST ou à admissão do trabalhador. Quando as condições mudam, um novo S-2240 vai até o dia 15 do mês seguinte à alteração. Se o dia 15 cair em dia não útil para fins fiscais, o prazo passa para o primeiro dia útil, segundo o Manual de Orientação do eSocial.',
+      },
+      {
+        pergunta: 'Precisa informar EPI no S-2240 quando não há agente nocivo?',
+        resposta:
+          'Não. Quando a empresa informa o código 09.01.001 da Tabela 24, que é a ausência de fator de risco ou de atividade do Anexo IV do Decreto nº 3.048/1999, o grupo de EPC e EPI não é preenchido. O evento continua obrigatório; a ficha de entrega do EPI fornecido, também.',
       },
       {
         pergunta: 'Se o EPI neutraliza o agente, ainda precisa informar a exposição?',
