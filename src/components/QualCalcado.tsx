@@ -213,10 +213,28 @@ function rolarAte(el: HTMLElement) {
   window.setTimeout(conferir, 900)
 }
 
+// Depois da primeira hidratação, a ferramenta monta de novo só por navegação
+// dentro do site (Voltar, link com o resultado), sem HTML de servidor a casar.
+let jaHidratou = false
+function lerDoLink(): Parcial | null {
+  if (typeof window === 'undefined' || !jaHidratou) return null
+  const qs = window.location.search.replace(/^\?/, '')
+  return qs ? (desserializar(qs) ?? null) : null
+}
+
 export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
-  const [r, setR] = useState<Parcial>({ incomodos: undefined })
+  // Voltar de um link do resultado montava a pergunta 1 e só depois trocava
+  // para o resultado; a restauração de rolagem do navegador deixava a página
+  // 1.800 a 2.800 px abaixo, com o resultado e o WhatsApp acima da tela (42 de
+  // 42, QA de 27/12; o mesmo defeito da botina na rodada 28). Na navegação
+  // dentro do site, o resultado entra no primeiro desenho.
+  const [inicial] = useState(lerDoLink)
+  const [r, setR] = useState<Parcial>(() => inicial ?? { incomodos: undefined })
   const [passo, setPasso] = useState(0)
-  const [pronto, setPronto] = useState(false)
+  const [pronto, setPronto] = useState(!!inicial)
+  useEffect(() => {
+    jaHidratou = true
+  }, [])
   const [outroTexto, setOutroTexto] = useState('')
   const [copiado, setCopiado] = useState(false)
   const iniciou = useRef(false)

@@ -205,8 +205,12 @@ export default function QualCalcadoUsar() {
               <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-2">
                 A primeira decisão é a categoria. Ela sai do risco de queda de objeto pesado sobre
                 o pé, com uma exceção: pé dentro de líquido leva à bota impermeável. Depois entram material perfurante,
-                piso, óleo, água, eletricidade, produto químico e calor, que ajustam solado,
-                proteção da sola, cabedal e cano. Por último, jornada e
+                piso, óleo, água, produto químico e calor, que ajustam solado,
+                proteção da sola, cabedal e cano. A eletricidade, quando há biqueira, leva à
+                biqueira sem metal, e traz o lembrete de que a especificação vem do responsável técnico.
+                {/* A frase punha a eletricidade entre o que ajusta solado e cano, e na
+                    prática ela só muda a biqueira e os alertas (auditoria de 24 e 27/12). */}
+                Por último, jornada e
                 incômodos, que decidem se o calçado vai continuar no pé. Onde a resposta é “não
                 sei”, o teste lista o que confirmar em vez de adivinhar.
               </p>

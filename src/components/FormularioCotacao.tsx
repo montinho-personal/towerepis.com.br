@@ -65,6 +65,8 @@ export function FormularioCotacao() {
   const [empresa, setEmpresa] = useState('')
   const [observacao, setObservacao] = useState('')
   const [iniciado, setIniciado] = useState(false)
+  const [pronto, setPronto] = useState(false)
+  useEffect(() => setPronto(true), [])
   const [copiado, setCopiado] = useState(false)
   const [falhaCopia, setFalhaCopia] = useState(false)
   const ultimoEnvio = useRef(0)
@@ -171,6 +173,11 @@ export function FormularioCotacao() {
 
   return (
     <div onFocus={marcarInicio}>
+      {/* Desativado até o React assumir a página: com rede lenta o formulário
+          ficava até 3,3 s na tela parecendo pronto, e o que a pessoa escolhia ou
+          digitava nesse intervalo se perdia sem aviso — a mensagem saía sem a
+          categoria e a cidade (9 de 9 no Pixel 7 com 3G, QA de 27/12). */}
+      <fieldset disabled={!pronto} aria-busy={!pronto} className="m-0 min-w-0 border-0 p-0">
       {/* ITENS */}
       <ol className="space-y-6">
         {itens.map((item, indice) => {
@@ -367,7 +374,14 @@ export function FormularioCotacao() {
           const novo = novoItem()
           setItens((l) => [...l, novo])
           // Foco na categoria do item novo, que é o próximo passo.
-          requestAnimationFrame(() => document.getElementById(`cat-${novo.id}`)?.focus())
+          // Com movimento reduzido, a margem do item anterior aparece um quadro
+          // depois do foco e empurrava o seletor 48 px para baixo da tela (8 de 8
+          // deitado a 200%, QA de 27/12): confere de novo no quadro seguinte.
+          requestAnimationFrame(() => {
+            const el = document.getElementById(`cat-${novo.id}`)
+            el?.focus()
+            requestAnimationFrame(() => el?.scrollIntoView({ block: 'nearest', behavior: 'instant' }))
+          })
         }}
         className="btn btn-ghost mt-5"
       >
@@ -566,6 +580,7 @@ export function FormularioCotacao() {
           </p>
         )}
       </div>
+      </fieldset>
     </div>
   )
 }
