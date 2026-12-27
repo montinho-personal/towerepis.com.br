@@ -4514,8 +4514,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'EPI para eletricista: por que a escolha muda, o que a aparência do equipamento não mostra e o que definir antes de pedir o orçamento.',
     publicado: '2026-09-05',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-27',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Proteção',
     blocos: [
       {
@@ -4604,6 +4604,11 @@ export const ARTIGOS: Artigo[] = [
         ],
       },
       {
+        tipo: 'p',
+        texto:
+          'Para quem procura "a lista de EPI do eletricista", o Anexo IV é o mais perto disso que a norma chega, e só vale nas condições de equipamento, corrente de falha, tempo de eliminação e distância que ele mesmo fixa. Na categoria 1, por exemplo, pede vestimenta com resistência ao arco de no mínimo 4 cal/cm², protetor facial ou capuz resistente ao arco, capacete, óculos de proteção, luvas (de couro espessas, resistentes ao arco ou isolantes de borracha com luva de cobertura; a de couro protege do calor do arco, não do choque) e calçado de couro ou equivalente, resistente ao calor e sem componentes metálicos expostos. Vestimenta e protetor facial contra arco não são da linha que a Tower distribui.',
+      },
+      {
         tipo: 'h2',
         texto: 'O que um distribuidor pode e não pode fazer',
       },
@@ -4651,6 +4656,10 @@ export const ARTIGOS: Artigo[] = [
         url: 'https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/arquivos/normas-regulamentadoras/nr-10.pdf',
       },
       {
+        titulo: 'NR-10 — redação vigente até 31/5/2027, texto da Portaria nº 598/2004 (PDF oficial)',
+        url: 'https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/arquivos/normas-regulamentadoras/nr-10-atualizada-2019-1.pdf',
+      },
+      {
         titulo: 'Portaria MTE nº 737/2026 — aprova a nova redação da NR-10 (PDF oficial)',
         url: 'https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/sst-portarias/2026-1/portaria-mte-no-737-nova-nr-10.pdf',
       },
@@ -4685,6 +4694,16 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'Quando a nova NR-10 entra em vigor?',
         resposta:
           'Em 1º de junho de 2027, um ano depois da publicação da Portaria MTE nº 737/2026. Até lá vale a redação atual. A nova versão exige permissão de trabalho para serviço não rotineiro, treinamento prático presencial e traz uma tabela de EPI contra arco elétrico no Anexo IV.',
+      },
+      {
+        pergunta: 'O que a NR-10 fala sobre EPI?',
+        resposta:
+          'Na redação em vigor até maio de 2027, o EPI entra quando a proteção coletiva é inviável ou insuficiente, e deve ser específico e adequado à atividade, conforme a NR-6 (item 10.2.9.1); a vestimenta deve considerar condutibilidade, inflamabilidade e influências eletromagnéticas (10.2.9.2); e adornos pessoais são proibidos (10.2.9.3). A nova redação mantém o EPI específico (10.11.1) e a proibição de adornos (10.7.8), e acrescenta a tabela de EPI contra arco elétrico do Anexo IV.',
+      },
+      {
+        pergunta: 'Quais são os EPIs de um eletricista?',
+        resposta:
+          'Depende da análise de risco da instalação, e por isso não existe uma lista única. A nova NR-10 dá a especificação mínima contra arco elétrico por categoria no Anexo IV: na categoria 1, vestimenta resistente ao arco de no mínimo 4 cal/cm², protetor facial ou capuz resistente ao arco, capacete, óculos, luvas (couro espessas, resistentes ao arco ou isolantes de borracha com cobertura; couro protege do calor do arco, não do choque) e calçado de couro sem componentes metálicos expostos. Fora das condições do anexo, vale o estudo de energia incidente.',
       },
       {
         pergunta: 'Luva de vaqueta serve para trabalho elétrico?',
