@@ -1118,3 +1118,37 @@ equipe.** Seis especialistas; abre a sexta volta da fila.
   (`html.style.fontSize`), que não aciona as media queries em rem; pela
   fonte do navegador, que é o que a pessoa usa, esses casos não aparecem.
   Vale trocar o método do roteiro ou adaptar o site aos dois.
+
+**27/12/2026 — rodada 29: qual calçado e orçamento.** Seis especialistas.
+Desde esta rodada, o texto a 200% é medido primeiro pela fonte do navegador
+(CDP `Page.setFontSizes`) e, à parte, pela raiz do `<html>`.
+
+- Qual calçado: Voltar depois de qualquer link do resultado deixava a página
+  1.800 a 2.800 px abaixo, no FAQ, com o resultado e o WhatsApp acima da tela
+  (42 de 42) — o mesmo defeito da botina na rodada 28, e pela mesma razão:
+  a ferramenta montava a pergunta 1 e só depois trocava para o resultado. Na
+  navegação dentro do site o resultado entra no primeiro desenho (42 de 42 e
+  6 de 6 com o resultado e o link à vista). "Como o teste decide" punha a
+  eletricidade entre o que ajusta solado e cano; ela só leva à biqueira sem
+  metal, quando há biqueira, e traz o lembrete do responsável técnico.
+- Orçamento: com rede lenta o formulário ficava até 3,3 s na tela parecendo
+  pronto antes da hidratação, e o que a pessoa escolhia nesse intervalo se
+  perdia sem aviso — a mensagem saía só com "1) Capacete", sem a categoria e
+  a cidade escolhidas (9 de 9 no Pixel 7 com 3G): os campos ficam
+  desativados até o React assumir. Com movimento reduzido, deitado e a 200%,
+  o seletor do item novo ficava 48 px abaixo da tela, porque a margem do item
+  anterior aparece um quadro depois do foco (8 de 8): confere de novo no
+  quadro seguinte, como o Remover (0 de 5 em todas as combinações).
+- Contas conferidas: qual calçado, 3.221 casos e 96.702 comparações, 0
+  divergência nova de regra; orçamento, 758 casos e 11.548 comparações do
+  auditor, que provou o teste com três erros plantados (9 casos acusados), e
+  1.620 verificações do QA, 0 divergência de conta.
+- Pendente: pelo Tab com rolagem suave o foco pode ficar parcialmente fora
+  da tela (AAA); "Mais alguma coisa?" no Tab mostra só a linha do cursor; o
+  Refazer cria a região viva de novo; o mesmo risco de digitar antes da
+  hidratação pode existir na botina, na grade e no qual calçado (não medido).
+  Para o Renato: o "por que" ainda diz "o calor pesa contra cano alto" com
+  botina (514 de 1.502 casos com calor); impacto "não sei" inclina a
+  categoria pela atividade; construção e agricultura saem sempre de botina;
+  no orçamento, "1.200" com ponto é recusado, zero vai para "Fora da conta",
+  o limite de 99.999 vale por numeração e o modo longo manda só uma frase fixa.
