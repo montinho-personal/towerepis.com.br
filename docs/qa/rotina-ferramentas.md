@@ -17,8 +17,8 @@ cada três dias.
 | 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-26 (c398be5) |
 | 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-27 (68cf0af) |
 | 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-27 (68cf0af) |
-| 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-25 (e6d66da) |
-| 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-25 (e6d66da) |
+| 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-28 (PEND) |
+| 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-28 (PEND) |
 
 ## Os especialistas
 
@@ -1152,3 +1152,34 @@ Desde esta rodada, o texto a 200% é medido primeiro pela fonte do navegador
   categoria pela atividade; construção e agricultura saem sempre de botina;
   no orçamento, "1.200" com ponto é recusado, zero vai para "Fora da conta",
   o limite de 99.999 vale por numeração e o modo longo manda só uma frase fixa.
+
+**28/12/2026 — rodada 30: barra contextual/WhatsApp e consentimento.** Seis
+especialistas. As correções da rodada 27 (anúncio "em outra aba", foco depois
+do "Apagar", impressão da barra só depois de 300 ms) se mantêm.
+
+- Barra: o link do sumário de "primeiro pedido de EPI" (única âncora de corpo
+  numa página com barra) deixava o título a 570 px, no pé da tela, em vez de
+  216 px (10 de 10 no computador e no Pixel 7): a barra entrava no meio da
+  rolagem suave e a proteção do foco contra a barra a interrompia. Alvo de
+  âncora (tabindex -1) fica fora dessa proteção (216 px, 10 de 10).
+- Cabeçalho: com CPU 6× no Pixel 7, o Shift+Tab até a trilha deixava o link
+  sob o cabeçalho que volta a crescer perto do topo (3 de 5, 1 todo coberto,
+  WCAG 2.4.11). Depois do crescimento, o foco do teclado coberto desce para
+  baixo dele (0 de 15, com CPU 6× e normal).
+- Consentimento: com o armazenamento cheio, recusar numa aba fazia o banner
+  abrir e fechar em 2 a 13 ms na outra, com foco roubado e anúncio, quando a
+  remoção do registro chegava antes do canal (6 de 28). A remoção agora espera
+  150 ms pelo canal (0 de 40, em qualquer ordem de chegada).
+- Contas conferidas: 1.226 links de WhatsApp nas 132 rotas, todos com o
+  número de `empresa.ts`, 4.430 comparações de mensagem e 0 divergência;
+  16.614 comparações de cookie, armazenamento e evento contra as políticas,
+  0 divergência; 1 `page_view` por carga e por navegação, inclusive no
+  Voltar ao resultado da botina e do "Qual calçado".
+- Pendente: links do corpo dos artigos são HTML puro e recarregam a página
+  inteira (o gtag.js é pedido de novo; a contagem está certa); `_ga*` com
+  caminho diferente de `/` sobrevive ao "Apagar" (o GA4 não cria); rótulos
+  de botão hifenizados a 200% ("orça-mento", "Recu-sar"), apesar do
+  comentário de `globals.css` dizer que quebram só entre palavras; o verde da
+  barra entra na área que rola a 320×568 com texto a 200%; "WhatsApp" duas
+  vezes no nome do verde a partir de 640 px; os pendentes de raiz a 200%
+  (banner a 85%) continuam.

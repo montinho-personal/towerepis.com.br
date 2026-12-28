@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Logo, REGUA_DA_MARCA } from './Logo'
 import { WhatsAppCta } from './WhatsAppCta'
 import { empresa } from '@/config/empresa'
@@ -89,6 +89,31 @@ export function Header() {
       preso.removeEventListener('change', aoRolar)
     }
   }, [])
+
+  // Ao voltar a crescer perto do topo, o cabeçalho preso empurra a página e o
+  // navegador compensa a rolagem: com CPU lenta, o Shift+Tab até a trilha
+  // deixava o link sob o cabeçalho (WCAG 2.4.11, 3 de 5 no Pixel 7 com CPU 6×,
+  // QA de 28/12). Depois do crescimento, o foco coberto desce para baixo dele.
+  const jaRolou = useRef(false)
+  useEffect(() => {
+    if (rolou) {
+      jaRolou.current = true
+      return
+    }
+    if (!jaRolou.current) return
+    // Espera a transição da fita (200 ms) terminar de mudar a altura. Só o
+    // foco do teclado (:focus-visible): quem rolou com o dedo não é puxado.
+    const relogio = window.setTimeout(() => {
+      const ativo = document.activeElement
+      const cab = document.querySelector('header')
+      if (!(ativo instanceof HTMLElement) || !cab || cab.contains(ativo) || ativo === document.body || !ativo.matches(':focus-visible')) return
+      const base = cab.getBoundingClientRect().bottom
+      if (base <= 0) return
+      const topo = ativo.getBoundingClientRect().top
+      if (topo < base + 4) window.scrollBy({ top: topo - base - 8, behavior: 'instant' })
+    }, 260)
+    return () => window.clearTimeout(relogio)
+  }, [rolou])
 
   // Menu aberto: Esc fecha e devolve o foco ao botão; o foco que sai do
   // cabeçalho também fecha, senão seguia pela página escondido atrás do

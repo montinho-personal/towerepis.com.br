@@ -198,7 +198,12 @@ export function BarraContextual() {
     // ficava embaixo dela (WCAG 2.4.11, QA de 07/12). Com a folga aplicada,
     // 'nearest' só rola se ele estiver coberto.
     const ativo = document.activeElement
-    if (ativo instanceof HTMLElement && ativo !== document.body && !ativo.closest('[aria-label="Atendimento rápido"]')) {
+    // Alvo de âncora (tabindex -1, foco posto pelo AjustesNavegacao) fica de
+    // fora: a barra entrava no meio da rolagem suave até ele, e o 'nearest'
+    // imediato a interrompia, deixando o título no pé da tela, logo acima da
+    // barra (10 de 10, QA de 28/12). A rolagem da âncora já o leva ao topo.
+    const alvoDeAncora = ativo instanceof HTMLElement && ativo.getAttribute('tabindex') === '-1'
+    if (ativo instanceof HTMLElement && ativo !== document.body && !alvoDeAncora && !ativo.closest('[aria-label="Atendimento rápido"]')) {
       const r = ativo.getBoundingClientRect()
       // Rolagem imediata: a suave (scroll-behavior do site) ainda corria quando
       // vinha o Tab seguinte, que perdia a própria rolagem e deixava o foco

@@ -167,22 +167,36 @@ export function ouvirConsentimento(fn: (estado: Estado | null, deOutraAba: boole
     canal = null
   }
   // Outra aba decidiu: respeita a decisão sem esperar recarregar.
+  let remocao = 0
   const aoStorage = (e: StorageEvent) => {
     // Com a cota cheia, recusar na outra aba manda o canal ("recusado") e
     // apaga o registro (evento storage). Se o canal chegava primeiro, o storage
     // zerava a memória e o banner voltava a perguntar (11 de 46, QA de 25/12):
     // a remoção logo depois do canal é a mesma decisão, já entregue por ele.
     if (e.key === CHAVE && e.newValue === null && Date.now() - canalEm < 1000) return
-    if (e.key === CHAVE) {
-      // Outra aba apagou ou mudou: a escolha guardada nesta aba não vale mais.
-      memoria = undefined
-      fn(lerConsentimento(), true)
+    if (e.key !== CHAVE) return
+    // A remoção também chegava ANTES do canal (6 de 28): valia como "não
+    // respondeu", o banner abria e fechava em 2 a 13 ms e roubava o foco
+    // (QA de 28/12). Remoção espera 150 ms; se o canal chegar, ele decide.
+    if (e.newValue === null) {
+      window.clearTimeout(remocao)
+      const pedidoEm = Date.now()
+      remocao = window.setTimeout(() => {
+        if (canalEm >= pedidoEm) return
+        memoria = undefined
+        fn(lerConsentimento(), true)
+      }, 150)
+      return
     }
+    // Outra aba mudou: a escolha guardada nesta aba não vale mais.
+    memoria = undefined
+    fn(lerConsentimento(), true)
   }
   window.addEventListener('storage', aoStorage)
   return () => {
     window.removeEventListener(EVENTO, aoMudar)
     window.removeEventListener('storage', aoStorage)
+    window.clearTimeout(remocao)
     canal?.close()
   }
 }
