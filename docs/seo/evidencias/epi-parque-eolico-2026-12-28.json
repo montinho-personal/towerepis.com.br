@@ -1,0 +1,64 @@
+{
+ "data": "2026-12-28",
+ "epi-para-parque-eolico-e-manutencao-de-aerogerador": {
+  "busca": "epi para parque eólico",
+  "autocompletar_de": "epi aerogerador",
+  "autocompletar": [
+   "epi aerossois",
+   "epi aerossóis",
+   "epi aerosol",
+   "epi aerossol"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Quais são os equipamentos de EPI e EPC?",
+   "Quais são 5 exemplos de itens de EPI?",
+   "Quais são os EPIs necessários para trabalhar com eletricidade?",
+   "Quais são os EPI para salvamento em altura?"
+  ],
+  "outras_pesquisas": [],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Instagram · casadosventos",
+    "titulo": "Seja para gravar, acompanhar a operação ou conhecer o projeto de perto, toda visita aos nossos parques eólicos segue o mesmo ritual"
+   },
+   {
+    "pos": 2,
+    "fonte": "towerepis.com.br",
+    "titulo": "EPI para parque eólico: a subida, a nacele e o resgate - Tower EPI's"
+   },
+   {
+    "pos": 3,
+    "fonte": "Nova EPI",
+    "titulo": "EPIs para Trabalhos em Altura em Turbinas de Energia Eólica"
+   },
+   {
+    "pos": 4,
+    "fonte": "Instituto Santa Catarina",
+    "titulo": "Como avaliar condições de segurança em usinas eólicas"
+   },
+   {
+    "pos": 5,
+    "fonte": "Leal - Equipamentos de Proteção",
+    "titulo": "Mercados - Eólica - EPI"
+   },
+   {
+    "pos": 6,
+    "fonte": "deltaplus.com.ar",
+    "titulo": "Manutenção de aerogeradores (170) - Trabalhos em altura - Riscos eólicos - Delta Plus"
+   },
+   {
+    "pos": 7,
+    "fonte": "Comantur",
+    "titulo": "EPIs imprescindibles para técnicos de mantenimiento en parques eólicos"
+   },
+   {
+    "pos": 8,
+    "fonte": "Scribd",
+    "titulo": "Checklist de EPI para Manutenção Eólica | PDF"
+   }
+  ],
+  "decisao": "sem mudança no texto: o artigo está em 2º na busca principal; intenções genéricas (5 exemplos de EPI, EPI e EPC) e o autocompletar de \"epi aerogerador\" não tem relação (aerossol)"
+ }
+}
