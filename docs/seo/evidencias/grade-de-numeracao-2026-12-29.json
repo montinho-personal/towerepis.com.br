@@ -1,0 +1,80 @@
+{
+ "data": "2026-12-29",
+ "grade-de-numeracao-como-definir-para-a-equipe": {
+  "busca": "grade de numeração de calçados",
+  "autocompletar_de": "grade de numeração",
+  "autocompletar": [
+   "grade de numeração havaianas",
+   "grade de numeração de calçados",
+   "grade de numeração de calçados infantil",
+   "grade de numeração de roupas",
+   "grade de canais vivo numeração",
+   "grade de numeracao",
+   "grade de número"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Como funciona a numeração dos calçados?",
+   "Qual o tamanho do pé de 24 cm?",
+   "Quem tem 27 cm de pé calça quanto?",
+   "Qual tamanho é 42 eu?"
+  ],
+  "outras_pesquisas": [
+   "Tabela tamanho sapato Brasil",
+   "Tabela de tamanhos EUA x Brasil",
+   "Tabela tamanho pé infantil cm",
+   "Tamanho sapato Infantil europeu para brasileiro",
+   "Tabela tamanho do pé em cm",
+   "Tamanho sapato eua x brasil",
+   "27 cm de pé qual tamanho",
+   "Eur 28 tamanho no brasil",
+   "Tamanho sapato europa infantil",
+   "Eur 22 tamanho no Brasil",
+   "Tamanho sapato Infantil eua x Brasil",
+   "Eur 24 tamanho no brasil"
+  ],
+  "visao_de_ia": "veio na busca comum: tabela BR/EUR/EUA de consumidor, \"dois números abaixo da europeia\", como medir o pé em casa; cita Significados e Diferença",
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Significados",
+    "titulo": "Tamanhos de sapato: Tabelas de conversão de tamanhos de calçado"
+   },
+   {
+    "pos": 2,
+    "fonte": "diferenca.com",
+    "titulo": "Tamanhos de sapato: Brasil, Europa e EUA - Diferença"
+   },
+   {
+    "pos": 3,
+    "fonte": "Sapato Show",
+    "titulo": "O tamanho ideal para seus pés!"
+   },
+   {
+    "pos": 4,
+    "fonte": "Usaflex",
+    "titulo": "Guia de Tamanhos"
+   },
+   {
+    "pos": 5,
+    "fonte": "Flavios",
+    "titulo": "Tabela de Medidas | Flávio's"
+   },
+   {
+    "pos": 6,
+    "fonte": "SENAI-RS",
+    "titulo": "Numeração técnica de calçados"
+   },
+   {
+    "pos": 7,
+    "fonte": "Decathlon",
+    "titulo": "Guia de tamanhos"
+   },
+   {
+    "pos": 8,
+    "fonte": "Palterm",
+    "titulo": "Blog: Entenda a lógica da numeração de calçados"
+   }
+  ],
+  "decisao": "sem mudança: intenção dominante é tabela de conversão de consumidor; o artigo já responde \"como funciona a numeração\", grade fechada do atacado e curvas prontas; a conversão por cm fica com /ferramentas/tamanho-de-botina/ (já linkada); a regra \"dois abaixo da europeia\" não tem fonte oficial no site"
+ }
+}
