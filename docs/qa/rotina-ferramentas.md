@@ -13,8 +13,8 @@ cada três dias.
 
 | # | Ferramenta | Rota | Testes próprios | Contas que precisam fechar | Última rodada |
 |---|---|---|---|---|---|
-| 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-26 (c398be5) |
-| 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-26 (c398be5) |
+| 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-30 (PEND) |
+| 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-30 (PEND) |
 | 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-27 (68cf0af) |
 | 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-27 (68cf0af) |
 | 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-28 (d02b590) |
@@ -1183,3 +1183,41 @@ do "Apagar", impressão da barra só depois de 300 ms) se mantêm.
   barra entra na área que rola a 320×568 com texto a 200%; "WhatsApp" duas
   vezes no nome do verde a partir de 640 px; os pendentes de raiz a 200%
   (banner a 85%) continuam.
+
+**30/12/2026 — rodada 31: calculadora de tamanho de botina e grade da
+equipe.** Seis especialistas. As contas fecham: botina, 791 entradas e 6.725
+comparações; grade, 327 entradas e 4.648 comparações (tela, cartões do
+celular, WhatsApp, cópia e CSV), 0 divergência nas duas.
+
+- Botina: o toque em "Já sei" ou "Começar" antes da hidratação se perdia
+  sem aviso (6 de 6 no Pixel 7 com 3G): os controles ficam desativados até o
+  React assumir, como no orçamento (0 perdido em 9). Com texto a 200%, o
+  erro dado pelo Enter ("Concluído" no celular) ficava abaixo da tela, porque
+  o foco já estava no campo e o ajuste de rolagem não rodava (0 de 23 com a
+  mensagem inteira): roda também nesse caso (15 de 15). Duplo toque em
+  "Compartilhar resultado" abria a folha e ainda copiava (6 de 6): trava de
+  1 s, e cancelar a folha não copia mais. A mensagem de formato agora diz
+  "com até duas casas depois da vírgula".
+- Grade: digitar antes da hidratação se perdia (40 de 40): mesma correção.
+  Uma aba só aberta apagava, ao sair, a grade salva por outra (24 de 24):
+  só grava quem mudou algo (18 de 18 preservadas). Com 3.000 a 5.000
+  pessoas, cada tecla no Nome ou na caixa de colar levava 0,5 a 1,3 s no
+  Pixel 7: a lista não é redesenhada a cada tecla e as linhas fora da tela
+  não entram no cálculo de layout (0,15 a 0,6 s; no computador, até 90 ms).
+  Duplo clique em Continuar ou Gerar deixava o foco no <body> (4 de 4): fica
+  no título. O + e o − dos pendentes não anunciavam nada (0 de 30, WCAG
+  4.1.3): anunciam. Quatro textos com teto em vw não cresciam com o texto a
+  200% (WCAG 1.4.4): têm piso em rem. Uma segunda pessoa incluída 0,3 a 0,6 s
+  depois da anterior era ignorada sem aviso: a trava contra duplo clique só
+  barra a cópia sem nome (5 de 5 a 350 ms). O cartão do celular é lido como
+  "Numeração 40".
+- Teste corrigido: `qa-grade-equipe` procurava o cartão por /^40/ (ver
+  LEIA-ME).
+- Pendente: o link compartilhado da botina mostra "Como medir" por cerca de
+  3 s com 3G antes do resultado (página estática; o resultado entra na
+  hidratação); a grade com milhares de pessoas ainda passa de 100 ms por
+  tecla no celular lento; "2 6" vira 26,0 cm sem aviso; os números de 27 a
+  33 e 47 a 51 não estão na tabela da página. Para o Renato: a grade por
+  setor vai na tela e no WhatsApp, mas não no CSV nem no texto copiado;
+  "1.200" com ponto é recusado no modo grade; "(não sei ainda)" vira
+  pendente com o nome "Rui ainda)".

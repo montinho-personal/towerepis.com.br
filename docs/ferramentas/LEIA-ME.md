@@ -366,4 +366,8 @@ Para testar antes disso, gerar o build de prévia:
   confirmação, copiar, CSV e impressão só da grade. Precisa do site no ar em
   :3000. Espera a rolagem suave terminar antes de clicar: clicar no meio da
   animação faz o Playwright rolar contra ela, e o erro seria do teste.
+  Desde 30/12 o cartão do celular começa com "Numeração" só para o leitor de
+  tela; o teste procurava o cartão por /^40/ e parou de achá-lo (falso
+  positivo, QA de 30/12). A expressão aceita o rótulo e recusa a linha
+  "Numeração 40 — 63 pares" da outra lista do resultado.
 

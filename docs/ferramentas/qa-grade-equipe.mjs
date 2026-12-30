@@ -93,7 +93,7 @@ async function rodar(vp) {
     if ((await total(p)) !== '210 pares') problemas.push(`${n}: total ${await total(p)}`)
     const linha40 = vp.width >= 768
       ? await p.locator('table:visible tbody tr', { hasText: /^40/ }).first().innerText()
-      : await p.locator('[data-resultado] ul li', { hasText: /^40/ }).first().innerText()
+      : await p.locator('[data-resultado] ul li', { hasText: /^(Numeração )?40(?! —)/ }).first().innerText()
     if (!/\+3|\t3\t63|3\s+63/.test(linha40)) problemas.push(`${n}: linha do 40 sem reserva 3 (${linha40.replace(/\s+/g, ' ')})`)
     await comum(n, p, erros, vp); percursos++; await ctx.close() }
 

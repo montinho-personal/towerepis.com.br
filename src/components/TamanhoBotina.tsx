@@ -71,7 +71,7 @@ const PAGINA_FAMILIA: Record<FamiliaOrigem, { href: string; rotulo: string }> = 
 
 const MENSAGEM_ERRO: Record<Exclude<Leitura, { ok: true }>['erro'], string> = {
   vazio: 'Digite o comprimento do pé em centímetros.',
-  formato: 'Confira a medida. Digite só o número, como 26,4.',
+  formato: 'Confira a medida. Digite só o número, com até duas casas depois da vírgula, como 26,4.',
   fora: 'Confira a medida. Digite o comprimento do pé em centímetros — num pé adulto, fica entre 18 e 34 cm.',
   mm: 'Parece que a medida está em milímetros.',
 }
@@ -112,8 +112,11 @@ export function TamanhoBotina() {
     const e = inicial?.estado
     return e && e.esquerdo !== undefined && e.direito !== undefined ? { esquerdo: e.esquerdo, direito: e.direito } : null
   })
+  // Na navegação dentro do site não há HTML do servidor: já nasce pronto.
+  const [pronto, setPronto] = useState(() => typeof window !== 'undefined' && jaHidratou)
   useEffect(() => {
     jaHidratou = true
+    setPronto(true)
   }, [])
   const titulo = useRef<HTMLHeadingElement>(null)
   const interagiu = useRef(false)
@@ -238,8 +241,14 @@ export function TamanhoBotina() {
     // fora da tela no celular deitado (QA de 08/12): foca sem rolar e rola
     // até ele.
     const el = document.getElementById(id)
+    // Pelo Enter (ou "Concluído" no celular) o foco já estava no campo, o
+    // focus() não disparava o onFocus que leva a mensagem à tela, e com texto
+    // a 200% o erro e o "Usar 26,4 cm" ficavam abaixo dela (0 de 23, QA de
+    // 30/12): o mesmo ajuste roda por um focusin sintético.
+    const jaFocado = document.activeElement === el
     el?.focus({ preventScroll: true })
     el?.scrollIntoView({ block: 'nearest', behavior: 'auto' })
+    if (jaFocado) el?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
   }
 
   function calcular(ev: React.FormEvent) {
@@ -308,6 +317,10 @@ export function TamanhoBotina() {
 
   return (
     <div ref={raiz} className="max-w-3xl hyphens-auto" data-ferramenta={FERRAMENTA}>
+      {/* Antes da hidratação, o toque em "Já sei" se perdia sem aviso (5 de 5
+          no Pixel 7 com 3G, QA de 30/12): os controles ficam desativados até
+          o React assumir, como no orçamento. */}
+      <fieldset disabled={!pronto} aria-busy={!pronto} className="m-0 min-w-0 border-0 p-0">
       {/* Três etapas. A lista é a navegação visual; o anúncio é o parágrafo. */}
       <ol className="mb-8 grid grid-cols-3 gap-2" aria-label="Etapas da calculadora">
         {ETAPAS.map((x, i) => (
@@ -517,6 +530,7 @@ export function TamanhoBotina() {
           }}
         />
       )}
+      </fieldset>
     </div>
   )
 }
@@ -659,6 +673,11 @@ function Resultado({
   }, [estado])
 
   async function compartilhar() {
+    // Duplo toque abria a folha de compartilhar e ainda copiava, anunciando
+    // "Resultado copiado." (6 de 6 no Pixel 7, QA de 30/12): trava de 1 s,
+    // como as outras saídas.
+    if (Date.now() - ultimoCompartilhar < 1000) return
+    ultimoCompartilhar = Date.now()
     rastrearCta('compartilhar-resultado', CAMINHO)
     const url = window.location.href
     const texto = textoCompartilhar(estado)
@@ -667,8 +686,12 @@ function Resultado({
         await navigator.share({ title: 'Meu tamanho de botina', text: texto, url })
         return
       }
-    } catch {
-      // cancelado pela pessoa: cai no copiar
+    } catch (e) {
+      // Cancelar a folha (AbortError) ou tocar de novo com ela aberta
+      // (InvalidStateError) não é pedido de cópia: copiava mesmo assim.
+      const nome = (e as { name?: string } | null)?.name
+      if (nome === 'AbortError' || nome === 'InvalidStateError') return
+      // Outro erro (navegador que recusa): cai no copiar.
     }
     try {
       await navigator.clipboard.writeText(`${texto} ${url}`)
@@ -932,3 +955,5 @@ function Resultado({
     </section>
   )
 }
+
+let ultimoCompartilhar = 0

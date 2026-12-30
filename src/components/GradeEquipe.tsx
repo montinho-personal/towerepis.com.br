@@ -138,23 +138,32 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
   useEffect(() => () => salvarJa.current(), [])
 
   // Salva a cada mudança, sem os nomes. Grade vazia não deixa rastro.
+  // Uma aba só aberta, sem mexer, apagava ao sair a grade salva por outra aba
+  // (24 de 24, QA de 30/12): só grava quem mudou algo, e ao sair só grava o
+  // que ainda não foi salvo.
+  const primeiraCarga = useRef(true)
   useEffect(() => {
     if (!carregado) return
-    const t = setTimeout(() => {
+    if (primeiraCarga.current) {
+      primeiraCarga.current = false
+      return
+    }
+    let pendente = true
+    const gravar = () => {
+      if (!pendente) return
+      pendente = false
       try {
         if (temConteudo(estado)) window.localStorage.setItem(CHAVE_LOCAL, paraSalvar(estado))
         else window.localStorage.removeItem(CHAVE_LOCAL)
       } catch {
         // navegador sem armazenamento: a ferramenta funciona igual, só não lembra
       }
-    }, 300)
+    }
+    const t = setTimeout(gravar, 300)
     // Recarregar ou fechar nos 300ms depois de digitar perdia a última edição.
     const agora = () => {
       clearTimeout(t)
-      try {
-        if (temConteudo(estado)) window.localStorage.setItem(CHAVE_LOCAL, paraSalvar(estado))
-        else window.localStorage.removeItem(CHAVE_LOCAL)
-      } catch {}
+      gravar()
     }
     window.addEventListener('pagehide', agora)
     salvarJa.current = agora
@@ -215,7 +224,14 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
     // 1,6 s desde 20/12: a 1,2–1,5 s a página já parou com uma opção sob o
     // dedo — "Ajustar" duas vezes virava 3 pares por pessoa (72 em vez de 24),
     // "Voltar" duas vezes trocava para o modo lista (14 de 14 no Pixel 7).
-    window.setTimeout(() => (document.body.style.pointerEvents = ''), 1600)
+    // O segundo clique de um duplo clique caía no <html>, sem alvo, e tirava
+    // o foco do título para o <body> (4 de 4, QA de 30/12).
+    const semFoco = (ev: MouseEvent) => ev.preventDefault()
+    window.addEventListener('mousedown', semFoco, true)
+    window.setTimeout(() => {
+      document.body.style.pointerEvents = ''
+      window.removeEventListener('mousedown', semFoco, true)
+    }, 1600)
   }
 
   function gerar() {
@@ -276,13 +292,17 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
 
   return (
     <div className="max-w-4xl hyphens-auto" data-ferramenta={FERRAMENTA}>
+      {/* Digitar antes da hidratação se perdia sem aviso: o React apagava o
+          campo ao assumir (40 de 40 no Pixel 7 com 3G, QA de 30/12). Até o
+          estado salvo ser lido, os controles ficam desativados. */}
+      <fieldset disabled={!carregado} aria-busy={!carregado} className="m-0 min-w-0 border-0 p-0">
       <ol className="mb-6 grid grid-cols-3 gap-2" aria-label="Etapas da calculadora">
         {ETAPAS.map((x, i) => (
           <li key={x.id} aria-current={i === indice ? 'step' : undefined}>
             <span className={`block h-1 ${i <= indice ? 'bg-tower-red' : 'bg-rule'}`} aria-hidden="true" />
             {/* Com texto a 200% "Equipe" virava "Equi|pe" (QA de 14/12): o
                 Chromium não hifeniza palavra curta, então a fonte tem teto. */}
-            <span className={`mt-2 block font-display text-[min(0.875rem,3.4vw)] font-bold ${i === indice ? 'text-ink' : 'text-ink-3'}`}>
+            <span className={`mt-2 block font-display text-[max(0.75rem,min(0.875rem,3.4vw))] font-bold ${i === indice ? 'text-ink' : 'text-ink-3'}`}>
               {i + 1}. {x.rotulo}
             </span>
           </li>
@@ -456,6 +476,7 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
           )}
         </div>
       )}
+      </fieldset>
     </div>
   )
 }
@@ -598,6 +619,14 @@ function ModoGrade({
     // Em 0 o "−" fica desabilitado e perdia o foco (QA de 03/12): vai ao campo.
     if (novo === 0) requestAnimationFrame(() => document.getElementById(`n-${n}`)?.focus())
   }
+  // O + e o − dos pendentes mudavam o campo em silêncio (0 de 30, WCAG 4.1.3,
+  // QA de 30/12): anunciam como os das numerações.
+  function passoPendente(d: number) {
+    const novo = Math.min(LIMITE_POR_NUMERO, Math.max(0, estado.pendentes + d))
+    mudar({ pendentes: novo })
+    setAnuncioPasso('')
+    window.setTimeout(() => setAnuncioPasso(`${novo === 1 ? '1 pessoa pendente' : `${novo.toLocaleString('pt-BR')} pessoas pendentes`}`), 100)
+  }
 
   return (
     <div className="mt-6">
@@ -663,7 +692,7 @@ function ModoGrade({
         </label>
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" className={BOTAO_PASSO} onKeyDown={semRepeticao} onClick={() => {
-              mudar({ pendentes: Math.max(0, estado.pendentes - 1) })
+              passoPendente(-1)
               if (estado.pendentes <= 1) requestAnimationFrame(() => document.getElementById('pendentes')?.focus())
             }} disabled={!estado.pendentes} aria-label="Menos uma pessoa pendente">
             −
@@ -681,7 +710,7 @@ function ModoGrade({
             }}
             className={CAMPO_NUM}
           />
-          <button type="button" className={BOTAO_PASSO} onKeyDown={semRepeticao} onClick={() => mudar({ pendentes: Math.min(LIMITE_POR_NUMERO, estado.pendentes + 1) })} aria-label="Mais uma pessoa pendente">
+          <button type="button" className={BOTAO_PASSO} onKeyDown={semRepeticao} onClick={() => passoPendente(1)} aria-label="Mais uma pessoa pendente">
             +
           </button>
         </div>
@@ -701,7 +730,10 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
   const [imp, setImp] = useState<Importacao | null>(null)
   const nomeRef = useRef<HTMLInputElement>(null)
   const impRef = useRef<HTMLDivElement>(null)
-  const dup = duplicados(estado.pessoas)
+  // Com milhares de pessoas, cada tecla no Nome ou na caixa de colar refazia a
+  // lista inteira (um <select> por pessoa) e a conta dos repetidos: 0,5 a 1,3 s
+  // por tecla no Pixel 7 (QA de 30/12). As duas só mudam com a lista.
+  const dup = useMemo(() => duplicados(estado.pessoas), [estado.pessoas])
   // Adicionar e Remover moviam o foco certo, mas nada confirmava a ação para
   // o leitor de tela (QA de 17/12). Limpa antes para repetir a mesma frase.
   const [acao, setAcao] = useState('')
@@ -715,8 +747,10 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
   function adicionar(ev: React.FormEvent) {
     ev.preventDefault()
     if (!numero) return
-    // Duplo clique em "Adicionar" criava a pessoa e uma cópia sem nome.
-    if (Date.now() - ultimoAdd.current < 700) return
+    // Duplo clique em "Adicionar" criava a pessoa e uma cópia sem nome. Só a
+    // cópia sem nome é barrada: quem digitava rápido perdia a pessoa seguinte,
+    // já com outro nome, sem aviso (0,3 a 0,6 s depois, auditoria de 30/12).
+    if (Date.now() - ultimoAdd.current < 700 && !nome.trim()) return
     ultimoAdd.current = Date.now()
     mudar({
       pessoas: [
@@ -777,6 +811,69 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
     rastrearCta('baixar-modelo-csv', CAMINHO)
     baixar('modelo-grade-equipe.csv', CSV_MODELO)
   }
+
+  // A lista só muda com as pessoas: sem isso, cada tecla no Nome ou na caixa
+  // de colar redesenhava um <select> por pessoa (0,5 a 1,3 s por tecla no
+  // Pixel 7 com 3.000 a 5.000 pessoas, QA de 30/12).
+  const linhas = useMemo(
+    () => (
+    <ul className="mt-3 divide-y divide-rule border-y border-rule">
+      {estado.pessoas.map((p, i) => (
+        <li key={p.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 [contain-intrinsic-size:auto_3.5rem] [content-visibility:auto]">
+          <span className="min-w-0 basis-full hyphens-auto break-words sm:basis-0 sm:flex-1">{p.nome || <span className="text-ink-3">Pessoa {i + 1}</span>}</span>
+          <label className="sr-only" htmlFor={`pn-${p.id}`}>
+            Numeração de {p.nome || `pessoa ${i + 1}`} (linha {i + 1})
+          </label>
+          <select
+            id={`pn-${p.id}`}
+            value={p.numero ?? 'pendente'}
+            onChange={(e) =>
+              mudar({
+                pessoas: estado.pessoas.map((x) => (x.id === p.id ? { ...x, numero: e.target.value === 'pendente' ? null : Number(e.target.value) } : x)),
+              })
+            }
+            className="min-h-11 border border-campo bg-paper px-2 font-display font-bold"
+          >
+            {NUMEROS.map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+            <option value="pendente">Pendente</option>
+          </select>
+          {p.grupo && <span className="text-sm text-ink-2">{p.grupo}</span>}
+          <button
+            type="button"
+            data-remover
+            // Enter ou Espaço segurado repetia o clique e apagava várias
+            // pessoas (QA de 08/12).
+            onKeyDown={(e) => e.repeat && e.preventDefault()}
+            onClick={() => {
+              // Duplo toque: a linha de baixo subia para baixo do dedo e o
+              // segundo toque apagava outra pessoa (QA de 05/12).
+              if (Date.now() - ultimoRemover < 700) return
+              ultimoRemover = Date.now()
+              mudar({ pessoas: estado.pessoas.filter((x) => x.id !== p.id) })
+              anunciar(`Saiu da lista: ${p.nome || `pessoa ${i + 1}`}. ${contar(estado.pessoas.length - 1)}`)
+              // O botão sumia com a linha e o foco caía no <body> (QA de 03/12):
+              // vai para o Remover seguinte, o anterior ou o campo do nome.
+              requestAnimationFrame(() => {
+                const bs = document.querySelectorAll<HTMLElement>('[data-remover]')
+                focarVisivel(bs[i] ?? bs[i - 1] ?? document.getElementById('p-nome'))
+              })
+            }}
+            className="inline-flex min-h-11 items-center px-2 text-sm underline underline-offset-4 hover:text-tower-red"
+            aria-label={`Remover ${p.nome || `pessoa ${i + 1}`} (linha ${i + 1})`}
+          >
+            Remover
+          </button>
+        </li>
+      ))}
+    </ul>
+    ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [estado.pessoas],
+  )
 
   return (
     <div className="mt-6">
@@ -896,59 +993,7 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
               </p>
             )}
           </div>
-          <ul className="mt-3 divide-y divide-rule border-y border-rule">
-            {estado.pessoas.map((p, i) => (
-              <li key={p.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
-                <span className="min-w-0 basis-full hyphens-auto break-words sm:basis-0 sm:flex-1">{p.nome || <span className="text-ink-3">Pessoa {i + 1}</span>}</span>
-                <label className="sr-only" htmlFor={`pn-${p.id}`}>
-                  Numeração de {p.nome || `pessoa ${i + 1}`} (linha {i + 1})
-                </label>
-                <select
-                  id={`pn-${p.id}`}
-                  value={p.numero ?? 'pendente'}
-                  onChange={(e) =>
-                    mudar({
-                      pessoas: estado.pessoas.map((x) => (x.id === p.id ? { ...x, numero: e.target.value === 'pendente' ? null : Number(e.target.value) } : x)),
-                    })
-                  }
-                  className="min-h-11 border border-campo bg-paper px-2 font-display font-bold"
-                >
-                  {NUMEROS.map((n) => (
-                    <option key={n} value={n}>
-                      {n}
-                    </option>
-                  ))}
-                  <option value="pendente">Pendente</option>
-                </select>
-                {p.grupo && <span className="text-sm text-ink-2">{p.grupo}</span>}
-                <button
-                  type="button"
-                  data-remover
-                  // Enter ou Espaço segurado repetia o clique e apagava várias
-                  // pessoas (QA de 08/12).
-                  onKeyDown={(e) => e.repeat && e.preventDefault()}
-                  onClick={() => {
-                    // Duplo toque: a linha de baixo subia para baixo do dedo e o
-                    // segundo toque apagava outra pessoa (QA de 05/12).
-                    if (Date.now() - ultimoRemover < 700) return
-                    ultimoRemover = Date.now()
-                    mudar({ pessoas: estado.pessoas.filter((x) => x.id !== p.id) })
-                    anunciar(`Saiu da lista: ${p.nome || `pessoa ${i + 1}`}. ${contar(estado.pessoas.length - 1)}`)
-                    // O botão sumia com a linha e o foco caía no <body> (QA de 03/12):
-                    // vai para o Remover seguinte, o anterior ou o campo do nome.
-                    requestAnimationFrame(() => {
-                      const bs = document.querySelectorAll<HTMLElement>('[data-remover]')
-                      focarVisivel(bs[i] ?? bs[i - 1] ?? document.getElementById('p-nome'))
-                    })
-                  }}
-                  className="inline-flex min-h-11 items-center px-2 text-sm underline underline-offset-4 hover:text-tower-red"
-                  aria-label={`Remover ${p.nome || `pessoa ${i + 1}`} (linha ${i + 1})`}
-                >
-                  Remover
-                </button>
-              </li>
-            ))}
-          </ul>
+          {linhas}
         </div>
       )}
     </div>
@@ -1333,7 +1378,7 @@ function Dado({ rotulo, valor }: { rotulo: string; valor: string }) {
   return (
     <div>
       <dt className="hyphens-auto text-xs uppercase tracking-wide text-ink-2">{rotulo}</dt>
-      <dd className="mt-1 font-display text-[min(1.5rem,6vw)] font-bold tabular-nums [overflow-wrap:normal]">{valor}</dd>
+      <dd className="mt-1 font-display text-[max(1rem,min(1.5rem,6vw))] font-bold tabular-nums [overflow-wrap:normal]">{valor}</dd>
     </div>
   )
 }
@@ -1449,7 +1494,7 @@ function ResultadoGrade({
           // fonte com teto menor pela largura.
           <div key={k} className="border-b border-r border-rule px-4 py-3">
             <dt className="hyphens-auto text-xs uppercase tracking-wide text-ink-2">{k}</dt>
-            <dd className="mt-1 font-display text-[min(1.5rem,4.5vw)] font-bold tabular-nums [overflow-wrap:normal]">{Number(v).toLocaleString('pt-BR')}</dd>
+            <dd className="mt-1 font-display text-[max(1rem,min(1.5rem,4.5vw))] font-bold tabular-nums [overflow-wrap:normal]">{Number(v).toLocaleString('pt-BR')}</dd>
           </div>
         ))}
         {/* O total ocupa a linha inteira em toda largura: numa quinta coluna,
@@ -1459,7 +1504,7 @@ function ResultadoGrade({
           <dt className="text-xs uppercase tracking-wide text-paper/75">Total do pedido</dt>
           {/* "172.048 pares" a 320 px com texto a 200% saía 43 px da tela
               (QA de 14/12): fonte com teto pela largura. */}
-          <dd className="mt-1 font-display text-[min(1.875rem,8vw)] font-bold tabular-nums [overflow-wrap:normal]" data-total>
+          <dd className="mt-1 font-display text-[max(1.25rem,min(1.875rem,8vw))] font-bold tabular-nums [overflow-wrap:normal]" data-total>
             {pares(r.pedido)}
           </dd>
         </div>
@@ -1486,7 +1531,7 @@ function ResultadoGrade({
         {r.linhas.map((l) => (
           <li key={l.numero} className="border border-rule px-4 py-3">
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-display text-2xl font-bold">{l.numero}</span>
+              <span className="font-display text-2xl font-bold"><span className="sr-only">Numeração </span>{l.numero}</span>
               <span className="min-w-0 text-right font-display text-lg font-bold [overflow-wrap:anywhere]">{pares(l.pedido)}</span>
             </div>
             <p className="mt-1 text-sm text-ink-2">
