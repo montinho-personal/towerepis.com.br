@@ -1,0 +1,96 @@
+{
+ "data": "2026-12-30",
+ "palmilha-em-botina-de-seguranca-e-botina-ortopedica": {
+  "busca": "palmilha para botina de segurança",
+  "autocompletar_de": "palmilha botina",
+  "autocompletar": [
+   "palmilha botina marluvas",
+   "palmilha botina conforto",
+   "palmilha botina zebu",
+   "palmilha botina bracol",
+   "palmilha botina 42",
+   "palmilha botina estival",
+   "palmilha botina caterpillar",
+   "palmilha botina 41",
+   "palmilha botina new holland",
+   "botina palmilha gel",
+   "botina palmilha de aço",
+   "botina palmilha antiperfurante",
+   "botina palmilha ortopedica",
+   "palmilha para botina de trabalho",
+   "palmilha para botina de segurança"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Qual a melhor palmilha para trabalhar em pé?",
+   "Qual a melhor palmilha para usar com coturno?",
+   "Que tipo de palmilha usar?",
+   "O que é palmilha de bota?"
+  ],
+  "outras_pesquisas": [
+   "Melhor palmilha para bota de segurança",
+   "Palmilha para Botina de trabalho",
+   "Palmilha de Gel para bota de segurança",
+   "Palmilha confortável para bota"
+  ],
+  "visao_de_ia": "veio na busca comum",
+  "visao_de_ia_fontes": [
+   "Mercado Livre",
+   "Loja Estival",
+   "Net Suprimentos",
+   "Super EPI",
+   "Safetline",
+   "COPE EPIS",
+   "Google",
+   "Google"
+  ],
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Loja Estival",
+    "titulo": "Palmilha para Bota de Segurança: Gel e PU | Estival Calçados"
+   },
+   {
+    "pos": 2,
+    "fonte": "Mercado Livre",
+    "titulo": "Palmilha Bota Seguranca"
+   },
+   {
+    "pos": 3,
+    "fonte": "COPE EPIS",
+    "titulo": "Conforto e Proteção: Palmilha Anatômica em Gel PU para Botas"
+   },
+   {
+    "pos": 4,
+    "fonte": "Net Suprimentos",
+    "titulo": "Palmilhas para Calçados de Segurança"
+   },
+   {
+    "pos": 5,
+    "fonte": "Shopee Brasil",
+    "titulo": "Palmilha ortopédica em gel macia para bota botina de segurança sapato promoção"
+   },
+   {
+    "pos": 6,
+    "fonte": "Safetline",
+    "titulo": "Palmilha de Segurança e Antiperfuro Safetline | Proteção EPI"
+   },
+   {
+    "pos": 7,
+    "fonte": "Segurança Total",
+    "titulo": "Palmilha Ortopédica"
+   }
+  ],
+  "decisao": {
+   "entrou": [
+    "FAQ: palmilha antiperfurante avulsa (autocompletar \"botina palmilha antiperfurante/de aço\", visão de IA)",
+    "FAQ: melhor palmilha para quem trabalha em pé (PAA)"
+   ],
+   "fora": [
+    "marcas (Marluvas, Bracol, Estival, Caterpillar, Zebu, New Holland): não citamos fabricante em pauta de busca",
+    "preço (visão de IA traz faixas): o site não publica preço",
+    "coturno: fora do que a Tower atende",
+    "numeração da palmilha (41, 42): coberto pela calculadora de tamanho"
+   ]
+  }
+ }
+}

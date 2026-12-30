@@ -11412,8 +11412,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'Trocar a palmilha da botina de segurança, usar palmilha ortopédica e adaptar o calçado para quem precisa: o que a NR-6 diz e o que conferir no manual e no CA.',
     publicado: '2026-10-24',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2026-12-30',
+    atualizadoExibicao: 'dezembro de 2026',
     cluster: 'Calçados',
     blocos: [
       {
@@ -11517,6 +11517,16 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'A adaptação do calçado para pessoa com deficiência perde o CA?',
         resposta:
           'Não, quando é feita pelo fabricante ou importador que detém o certificado. O item 6.9.5 da NR-6 diz que essa adaptação não invalida o CA já emitido e dispensa a emissão de um novo.',
+      },
+      {
+        pergunta: 'Palmilha antiperfurante avulsa deixa a botina à prova de perfuração?',
+        resposta:
+          'Não muda o que o calçado é. A proteção contra perfuração da sola, quando existe, faz parte do calçado que foi ensaiado e aprovado, e aparece no CA dele. Uma palmilha comprada à parte e colocada dentro de uma botina sem essa proteção não acrescenta nada ao CA da botina. Quando o posto tem risco de prego ou caco, o caminho é um modelo que já traga a proteção declarada.',
+      },
+      {
+        pergunta: 'Qual a melhor palmilha para quem trabalha em pé?',
+        resposta:
+          'A que o manual do calçado indica como reposição. Antes de trocar, vale conferir número e largura: palmilha de gel não compensa um calçado que aperta ou que é pesado para a jornada. Dor que continua com o calçado certo é caso para um profissional de saúde, e o pedido de adaptação vai ao fabricante.',
       },
     ],
   },
