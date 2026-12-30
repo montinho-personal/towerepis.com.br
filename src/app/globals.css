@@ -95,6 +95,27 @@
        "fim da página" no caminho e aparecia já no topo (QA de 28/11). */
     scroll-behavior: smooth;
   }
+  /* Pelo teclado, a rolagem até o foco é imediata: com a suave, Tab e
+     Shift+Tab rápidos deixavam a animação do primeiro levar o foco inteiro
+     para fora da tela (30 de 30 a 100 ms, WCAG 2.4.7, QA de 30/12). A classe
+     entra no Tab e sai no primeiro toque ou clique (AjustesNavegacao). */
+  html.teclado {
+    scroll-behavior: auto;
+  }
+  /* Ferramenta ainda sem React (rede lenta): os controles estão desativados
+     (fieldset aria-busy) e, sem sinal, o toque parecia ignorado (QA de
+     30/12). Só esmaece se passar de 0,5 s, para não piscar em rede rápida. */
+  fieldset[aria-busy='true'] {
+    cursor: progress;
+  }
+  fieldset[aria-busy='true'] :is(button, input, select, textarea) {
+    animation: ocupado 0s linear 0.5s forwards;
+  }
+  @keyframes ocupado {
+    to {
+      opacity: 0.5;
+    }
+  }
   /* Âncora dentro do texto: o cabeçalho é sticky e cobriria o título. A folga
      cobre também o encolhimento da página durante a rolagem suave (~50px). */
   h2[id] {

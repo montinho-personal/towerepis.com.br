@@ -373,6 +373,14 @@ export function FormularioCotacao() {
           if (Date.now() - ultimoRemover.current < 700) return
           const novo = novoItem()
           setItens((l) => [...l, novo])
+          // O item novo empurra este botão para baixo: o segundo clique de um
+          // duplo clique caía na área do item e tirava o foco do seletor para
+          // o <body> (66 de 66, QA de 30/12). Por 600 ms, clique não move foco.
+          const semFoco = (ev: MouseEvent) => {
+            if (!(ev.target as Element | null)?.closest?.('select, input, textarea, button, a')) ev.preventDefault()
+          }
+          window.addEventListener('mousedown', semFoco, true)
+          window.setTimeout(() => window.removeEventListener('mousedown', semFoco, true), 600)
           // Foco na categoria do item novo, que é o próximo passo.
           // Com movimento reduzido, a margem do item anterior aparece um quadro
           // depois do foco e empurrava o seletor 48 px para baixo da tela (8 de 8

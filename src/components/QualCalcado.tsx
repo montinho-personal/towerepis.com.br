@@ -232,8 +232,11 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
   const [r, setR] = useState<Parcial>(() => inicial ?? { incomodos: undefined })
   const [passo, setPasso] = useState(0)
   const [pronto, setPronto] = useState(!!inicial)
+  // Na navegação dentro do site não há HTML do servidor: já nasce hidratado.
+  const [hidratado, setHidratado] = useState(() => typeof window !== 'undefined' && jaHidratou)
   useEffect(() => {
     jaHidratou = true
+    setHidratado(true)
   }, [])
   const [outroTexto, setOutroTexto] = useState('')
   const [copiado, setCopiado] = useState(false)
@@ -369,6 +372,10 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
   /* ------------------------------------------------------------ perguntas */
   return (
     <div className="max-w-2xl hyphens-auto [overflow-wrap:anywhere]" data-ferramenta={FERRAMENTA}>
+      {/* Antes da hidratação o toque numa opção se perdia sem aviso (6 de 6 no
+          Pixel 7 com 3G, QA de 30/12): desativado até o React assumir, como na
+          botina, na grade e no orçamento. */}
+      <fieldset disabled={!hidratado} aria-busy={!hidratado} className="m-0 min-w-0 border-0 p-0">
       {/* Progresso: goal gradient. O contador é anunciado; a barra é decorativa. */}
       <div className="mb-8">
         <p className="eyebrow" aria-live="polite" aria-atomic="true">
@@ -665,6 +672,7 @@ export function QualCalcado({ tamanho = false }: { tamanho?: boolean }) {
           <span className="text-sm text-ink-3">Leva menos de 1 minuto. Resultado gratuito, sem cadastro.</span>
         )}
       </div>
+      </fieldset>
     </div>
   )
 }
@@ -797,6 +805,10 @@ function Resultado({
 
   const relogioCopia = useRef(0)
   async function compartilhar() {
+    // Duplo toque abria a folha e ainda copiava, anunciando "Link do resultado
+    // copiado." (5 de 5, QA de 30/12): trava de 1 s, como na botina.
+    if (Date.now() - ultimoCompartilhar < 1000) return
+    ultimoCompartilhar = Date.now()
     rastrearCta('compartilhar-resultado', CAMINHO)
     const url = window.location.href
     try {
@@ -804,8 +816,11 @@ function Resultado({
         await navigator.share({ title: 'Meu perfil de calçado profissional', url })
         return
       }
-    } catch {
-      /* cancelado pela pessoa: cai no copiar */
+    } catch (e) {
+      // Cancelar a folha (AbortError) ou tocar de novo com ela aberta
+      // (InvalidStateError) não é pedido de cópia; outra recusa cai no copiar.
+      const nome = (e as { name?: string } | null)?.name
+      if (nome === 'AbortError' || nome === 'InvalidStateError') return
     }
     try {
       await navigator.clipboard.writeText(url)
@@ -1062,3 +1077,5 @@ function semAncora() {
   relogioAncora = window.setTimeout(() => (html.style.overflowAnchor = ''), 300)
 }
 let relogioAncora = 0
+
+let ultimoCompartilhar = 0

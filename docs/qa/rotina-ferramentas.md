@@ -15,8 +15,8 @@ cada três dias.
 |---|---|---|---|---|---|
 | 1 | Calculadora de tamanho de botina | `/ferramentas/tamanho-de-botina/` | `qa-tamanho-botina-logica`, `qa-tamanho-botina` (build de prévia se a trava estiver ativa) | medida em cm → numeração, pela tabela de `src/content/tabelas-numeracao.json`, de 18 a 34 cm de décimo em décimo; pés diferentes; tabela da página = resultado da calculadora | 2026-12-30 (af24d3a) |
 | 2 | Grade de numeração da equipe | `/ferramentas/grade-de-numeracao/` | `qa-grade-equipe-logica`, `qa-grade-equipe` | soma por número, total de pares, reserva calculada sobre pares e arredondada para cima, distribuição da reserva pelos maiores restos, CSV = tela = mensagem | 2026-12-30 (af24d3a) |
-| 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-27 (68cf0af) |
-| 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-27 (68cf0af) |
+| 3 | Qual calçado usar | `/ferramentas/qual-calcado-usar/` | `qa-qual-calcado-logica`, `qa-qual-calcado` | cada combinação de resposta leva à categoria que as regras de `src/lib/qual-calcado.ts` mandam (biqueira só com impacto, impermeável com líquido etc.) | 2026-12-30 (PEND) |
+| 4 | Formulário de orçamento | `/orcamento/` | `qa-navegador` (parte do orçamento) + percurso próprio do especialista | soma da numeração por item, total de pares na mensagem, nenhum item perdido, limite de tamanho do link do WhatsApp | 2026-12-30 (PEND) |
 | 5 | Barra contextual e botões de WhatsApp | todas as rotas | `qa-barra`, `qa-navegador` | mensagem de cada página corresponde ao contexto; número do WhatsApp = `empresa.ts` em todas as rotas | 2026-12-28 (d02b590) |
 | 6 | Consentimento e medição | todas as rotas | `qa-privacidade` | zero cookie e zero host externo antes do aceite e depois da recusa | 2026-12-28 (d02b590) |
 
@@ -1221,3 +1221,33 @@ celular, WhatsApp, cópia e CSV), 0 divergência nas duas.
   setor vai na tela e no WhatsApp, mas não no CSV nem no texto copiado;
   "1.200" com ponto é recusado no modo grade; "(não sei ainda)" vira
   pendente com o nome "Rui ainda)".
+
+**30/12/2026 — rodada 32: qual calçado e orçamento.** Seis especialistas. As
+contas e regras fecham: qual calçado, 7.270 casos (todas as combinações de
+risco, de atividade e de incômodo) e 0 divergência nova, com o verificador
+provado por 10 erros plantados; orçamento, 705 casos distintos e 20.753
+comparações (tela, link do WhatsApp e texto copiado), 0 divergência, com 4
+erros plantados acusados.
+
+- Qual calçado: o toque numa opção antes da hidratação se perdia sem aviso
+  (6 de 6 no Pixel 7 com 3G): os controles ficam desativados até o React
+  assumir, como na botina e na grade. Duplo toque em "Compartilhar meu
+  resultado" abria a folha e ainda copiava (5 de 5): trava de 1 s, e
+  cancelar a folha não copia mais (0 de 5 nos dois casos), alinhado à botina.
+- Orçamento: duplo clique em "+ Adicionar outro item" deixava o foco no
+  <body> (66 de 66), porque o item novo empurra o botão e o segundo clique
+  cai na área dele: por 600 ms o clique fora de controle não move o foco.
+- Site inteiro: Tab e Shift+Tab rápidos deixavam a rolagem suave do primeiro
+  levar o foco inteiro para fora da tela (30 de 30 a 100 ms no orçamento,
+  WCAG 2.4.7): pelo teclado a rolagem até o foco é imediata (classe
+  `teclado` no <html>, tirada no primeiro toque ou clique); 0 de 30 e 0 de
+  64 depois.
+- Ferramentas com controles desativados até a hidratação (as quatro): sem
+  sinal, o toque parecia ignorado; se a espera passar de 0,5 s, os controles
+  esmaecem (4 de 4 com rede lenta; com rede rápida não aparece).
+- Pendente: o link compartilhado do qual calçado mostra a pergunta 1 por
+  cerca de 6 s com 3G antes do resultado (como na botina); o limite de 1.400
+  do orçamento mede o texto, não o link (7.553 a 11.849 caracteres de link
+  com "ç", emoji ou "€"); o título da pergunta cresce só 1,5× a 200% em telas
+  de 640 px ou mais; a pergunta pode ser lida duas vezes pelo leitor de tela
+  (legend com o título, não verificado em leitor real).

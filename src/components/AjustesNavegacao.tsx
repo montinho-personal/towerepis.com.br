@@ -38,6 +38,22 @@ import { rastrearWhatsApp } from '@/lib/analytics'
 export function AjustesNavegacao() {
   const caminho = usePathname()
   const destino = useRef<string | null>(null)
+  // Navegação pelo teclado: rolagem imediata até o foco (ver html.teclado em
+  // globals.css).
+  useEffect(() => {
+    const raiz = document.documentElement
+    const tecla = (ev: KeyboardEvent) => {
+      if (ev.key === 'Tab') raiz.classList.add('teclado')
+    }
+    const ponteiro = () => raiz.classList.remove('teclado')
+    window.addEventListener('keydown', tecla, true)
+    window.addEventListener('pointerdown', ponteiro, true)
+    return () => {
+      window.removeEventListener('keydown', tecla, true)
+      window.removeEventListener('pointerdown', ponteiro, true)
+    }
+  }, [])
+
   useEffect(() => {
     if (destino.current !== caminho) return
     destino.current = null
