@@ -65,7 +65,7 @@ CA do EPI e NCM da botina (outubro e novembro de 2026).
 | 54 | `epi-para-parque-eolico-e-manutencao-de-aerogerador` | 2026-10-24 | 2026-12-28 (d1c04de, sem mudança) |
 | 55 | `grade-de-numeracao-como-definir-para-a-equipe` | 2026-10-24 | 2026-12-29 (8215f2d, sem mudança) |
 | 56 | `palmilha-em-botina-de-seguranca-e-botina-ortopedica` | 2026-10-24 | 2026-12-30 (7bd2d6f) |
-| 57 | `qual-a-melhor-botina-de-seguranca` | 2026-10-24 | |
+| 57 | `qual-a-melhor-botina-de-seguranca` | 2026-10-24 | 2026-12-31 (6fa82b1, sem mudança) |
 | 58 | `solado-antiderrapante-o-que-significa` | 2026-10-24 | |
 | 59 | `uniforme-e-epi-qual-a-diferenca` | 2026-10-24 | |
 | 60 | `validade-e-descarte-de-epi` | 2026-10-24 | |
