@@ -413,7 +413,9 @@ const POR_ARTIGO: Record<string, { chamada: string; rotulo: string }> = {
   },
   'fiscalizacao-de-epi-o-que-o-auditor-pede': {
     chamada: 'Precisa do CA de cada item na nota?',
-    rotulo: 'Pedir orçamento com CA',
+    // A mensagem do artigo não pede orçamento: pede ajuda para deixar o EPI
+    // em ordem com o CA na nota (QA de 31/12).
+    rotulo: 'Deixar o EPI em ordem',
   },
   'capa-de-chuva-e-epi-trabalho-na-chuva': {
     chamada: 'Sua equipe trabalha na rua na quadra chuvosa?',

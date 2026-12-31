@@ -58,6 +58,11 @@ export function Medicao() {
         const tinhaFoco = banner.contains(document.activeElement)
         anunciar(novo, ' em outra aba')
         if (tinhaFoco) requestAnimationFrame(focarDepoisDoBanner)
+      } else if (!respondeuAqui.current) {
+        // Escolha mudada fora do banner (política, outra aba): o "medição
+        // aceita" antigo ficava na região e o leitor de tela o achava depois
+        // da recusa (24 de 24, QA de 31/12). A política anuncia a sua.
+        setAviso('')
       }
       respondeuAqui.current = false
       setEstado(novo)
@@ -84,15 +89,21 @@ export function Medicao() {
     document.head.appendChild(s)
 
     window.gtag!('js', new Date())
-    window.gtag!('config', GA_ID, {
-      // O App Router troca de página sem recarregar; a visualização é enviada
-      // à mão no efeito abaixo, senão o GA4 registraria só a primeira.
-      send_page_view: false,
+    // Endereço e referenciador vão pelo `set`, não pela `config`: no gtag o
+    // parâmetro da `config` vale mais que o do `set`, e depois de uma troca de
+    // página sem recarregar os eventos das ferramentas saíam com o endereço e
+    // o referenciador da primeira página (auditoria de 31/12).
+    window.gtag!('set', {
       // Sem os parâmetros do link: a calculadora de botina guarda a medida do pé
       // na URL compartilhada (?pe=26.3), e o GA4 manda a URL inteira em todo
       // envio. QA de 28/11. O mesmo vale para o referenciador interno.
       page_location: enderecoSemParametros(),
       page_referrer: referenciadorSemParametros(),
+    })
+    window.gtag!('config', GA_ID, {
+      // O App Router troca de página sem recarregar; a visualização é enviada
+      // à mão no efeito abaixo, senão o GA4 registraria só a primeira.
+      send_page_view: false,
       // O GA4 anonimiza o IP por padrão, mas declarar deixa a intenção no
       // código, onde quem revisar a política vai procurar.
       anonymize_ip: true,
@@ -143,6 +154,7 @@ export function Medicao() {
       window.gtag?.('event', 'page_view', {
         page_path: caminho,
         page_location: local,
+        page_referrer: referenciador,
         page_title: document.title,
       })
     }
@@ -179,8 +191,13 @@ export function Medicao() {
     // um toque a 470ms ainda atravessava (QA de 13/12); 700ms é a trava da barra.
     const raiz = document.documentElement
     raiz.style.pointerEvents = 'none'
+    // O segundo clique caía no <html> e tirava o foco para o <body> (72 de 72,
+    // QA de 31/12): durante a trava, clique não move o foco.
+    const semFoco = (ev: MouseEvent) => ev.preventDefault()
+    window.addEventListener('mousedown', semFoco, true)
     window.setTimeout(() => {
       raiz.style.pointerEvents = ''
+      window.removeEventListener('mousedown', semFoco, true)
     }, 700)
     anunciar(novo)
   }, [anunciar])
@@ -220,7 +237,10 @@ function focarDepoisDoBanner() {
     return
   }
   const main = document.getElementById('conteudo')
-  const rodape = document.querySelector('footer')
+  // O rodapé do site, não a citação em <footer> dentro do <main> da home e de
+  // /a-tower/: o foco ia para 3.500 a 22.000 px acima da tela (60 de 60, QA de
+  // 31/12).
+  const rodape = document.querySelector<HTMLElement>('footer:not(main footer)')
   const alvo = main && main.getBoundingClientRect().bottom <= 0 && rodape ? rodape : main
   if (!alvo) return
   if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1')

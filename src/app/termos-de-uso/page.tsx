@@ -26,7 +26,9 @@ export const metadata: Metadata = {
 const SECOES = [
   { id: 'objetivo', rotulo: 'Para que este site serve' },
   { id: 'aceitacao', rotulo: 'Aceitação' },
-  { id: 'conteudo', rotulo: 'O conteúdo é informativo' },
+  // "conteudo" é o id do <main> (pular para o conteúdo): o sumário levava ao
+  // topo da página (QA de 31/12).
+  { id: 'conteudo-informativo', rotulo: 'O conteúdo é informativo' },
   { id: 'orcamento', rotulo: 'Orçamento e preço' },
   { id: 'whatsapp', rotulo: 'Atendimento por WhatsApp' },
   { id: 'propriedade', rotulo: 'Propriedade do material' },
@@ -75,7 +77,7 @@ export default function TermosDeUso() {
             ponto.
           </p>
 
-          <h2 id="conteudo">O conteúdo é informativo</h2>
+          <h2 id="conteudo-informativo">O conteúdo é informativo</h2>
           <p>
             Os textos técnicos deste site são escritos e revisados por técnico de
             segurança do trabalho, e citam fonte oficial quando tratam de norma. Ainda

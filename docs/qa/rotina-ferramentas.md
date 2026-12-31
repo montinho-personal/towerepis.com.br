@@ -1251,3 +1251,41 @@ erros plantados acusados.
   com "ç", emoji ou "€"); o título da pergunta cresce só 1,5× a 200% em telas
   de 640 px ou mais; a pergunta pode ser lida duas vezes pelo leitor de tela
   (legend com o título, não verificado em leitor real).
+
+**31/12/2026 — rodada 33: barra contextual e WhatsApp; consentimento e
+medição.** Seis especialistas. O número do WhatsApp fecha: 264 páginas, 1.226
+links e 19.619 comparações com `empresa.ts`, com 1 divergência de texto (o
+rótulo da barra em "fiscalização de EPI" falava em CA, que a página não trata)
+e 10 de 10 erros plantados acusados. A privacidade fecha nas duas builds: 0
+cookie e 0 host externo antes do aceite e depois da recusa, 1 page_view por
+página vista, 6 de 6 erros plantados acusados.
+
+- Barra: o rótulo da página de fiscalização virou "Deixar o EPI em ordem". Em
+  /termos-de-uso/ a seção "Conteúdo" repetia o id do <main> e o sumário levava
+  ao lugar errado: virou `conteudo-informativo` (0 de 5 errado; nenhum id
+  repetido nas 132 rotas). O clique do meio duplo abria duas abas (corpo,
+  rodapé e barra): 0 de 5 em cada. O título de destino da âncora ficava sob a
+  barra com texto a 200% ou tela baixa (16 de 36 combinações): em tela baixa a
+  folga vira 1rem, e caiu para 8 de 36 (6 só com a fonte da raiz a 200%, que a
+  media query em rem não enxerga, e 2 a 320 px, onde o título tem 322 px e
+  sobram 250 acima da barra). O contorno de foco das tabelas que rolam era
+  cortado: fica para dentro (50 de 50 com contorno visível a 360 px).
+- Consentimento: duplo clique em Aceitar ou Recusar deixava o foco no <body>
+  (72 de 72): por 700 ms o clique fora de controle não move o foco (40 de 40).
+  Recusar depois de aceitar em outra aba deixava "medição aceita" na região de
+  status (24 de 24): é limpa (18 de 18). Depois do banner o foco ia para a
+  citação com <footer> dentro do <main> em / e /a-tower/ (60 de 60): vai para
+  o rodapé do site (0 falha em 70; 12 de 12 com resposta vinda de outra aba).
+  Os eventos depois de trocar de página levavam o endereço e a origem da
+  primeira página (`config` passava na frente): endereço e origem vão por
+  `set` e o page_view leva a origem dele; os eventos levam a página atual.
+- Pendente: cookie `_ga` gravado em caminho diferente de `/` sobrevive a
+  Recusar e a Apagar; link no corpo do artigo recarrega a página; com a raiz a
+  200% o banner ocupa 85% e a âncora fica sob a barra; botões com hífen
+  ("Recu-sar", "Acei-tar", "Apagar mi-nha resposta"); verde da barra em parte
+  na área de rolagem a 200%; links de WhatsApp do cabeçalho e do rodapé com 17
+  a 21 px de altura; "WhatsApp" duas vezes no nome acessível do WhatsAppCta;
+  Voltar para 48 a 56 px fora; corrida entre abas abaixo de 10 ms com
+  armazenamento cheio ou bloqueado; bfcache não medido; possível evento
+  duplicado no dataLayer. Para o Renato: texto do segundo botão das cidades;
+  utm não enviado ao GA.

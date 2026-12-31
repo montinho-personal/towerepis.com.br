@@ -94,6 +94,9 @@ export function AjustesNavegacao() {
     // Um relógio por destino: todo WhatsApp conta como um só; os demais, por endereço.
     const ultimo = new Map<string, number>()
     const aoClicar = (ev: MouseEvent) => {
+      // Botão do meio abre nova aba pelo auxclick, que passava pela trava:
+      // dois cliques, duas abas (5 de 5, QA de 31/12).
+      if (ev.type === 'auxclick' && ev.button !== 1) return
       const a = (ev.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
       // WhatsApp e qualquer link que abre em nova aba (política de
       // privacidade no orçamento abria duas abas, QA de 06/12).
@@ -142,10 +145,12 @@ export function AjustesNavegacao() {
       alvo.focus({ preventScroll: true })
     }
     document.addEventListener('click', aoClicar, true)
+    document.addEventListener('auxclick', aoClicar, true)
     document.addEventListener('click', aoAncora)
     window.addEventListener('popstate', aoVoltar)
     return () => {
       document.removeEventListener('click', aoClicar, true)
+      document.removeEventListener('auxclick', aoClicar, true)
       document.removeEventListener('click', aoAncora)
       window.removeEventListener('popstate', aoVoltar)
       window.clearTimeout(relogio)

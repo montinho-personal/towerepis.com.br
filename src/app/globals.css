@@ -121,6 +121,12 @@
   h2[id] {
     scroll-margin-top: 8.5rem;
   }
+  /* Sem cabeçalho fixo (tela baixa ou texto a 200%) a folga sobrava: o link
+     do sumário deixava o título embaixo da barra (36 de 36 deitado e a 320,
+     QA de 31/12). */
+  @media not all and (min-height: 40rem) {
+    h2[id] { scroll-margin-top: 1rem; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after {
@@ -393,6 +399,11 @@
      O resto destas regras existe porque não existia nenhuma: as tabelas das
      páginas legais vinham com o estilo padrão do navegador, fora da régua
      tipográfica do resto do texto. */
+  /* Tabela que rola entra no Tab; o contorno por fora era cortado pelo
+     overflow do pai e o foco ficava invisível (WCAG 2.4.7, QA de 31/12). */
+  .prose-tower table:focus-visible {
+    outline-offset: -3px;
+  }
   .prose-tower table {
     display: block;
     width: 100%;
