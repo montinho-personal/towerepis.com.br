@@ -1,0 +1,65 @@
+{
+ "data": "2026-12-31",
+ "qual-a-melhor-botina-de-seguranca": {
+  "busca": "qual a melhor botina de segurança",
+  "autocompletar_de": "qual a melhor botina de segurança",
+  "autocompletar": [
+   "qual a melhor botina de segurança para trabalho",
+   "qual a melhor botina de segurança masculina",
+   "qual a melhor botina de segurança para eletricista",
+   "qual a melhor marca de botina de segurança",
+   "qual a botina de segurança mais confortável"
+  ],
+  "pessoas_tambem_perguntam": [
+   "Qual é o melhor calçado de segurança?",
+   "Quais são as melhores marcas de botinas?",
+   "Qual é melhor, Bracol ou marluvas?",
+   "Qual a durabilidade de uma botina de segurança?"
+  ],
+  "outras_pesquisas": [
+   "Bota de Segurança EPI",
+   "Bota de segurança confortável",
+   "Bota de Segurança masculina",
+   "Bota de Segurança masculina confortável"
+  ],
+  "visao_de_ia": "só com page_token (segunda chamada); fora do teto de 2 buscas",
+  "visao_de_ia_fontes": [],
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "Loja Estival",
+    "titulo": "Bota de Segurança com CA Direto da Fábrica | Estival Calçados"
+   },
+   {
+    "pos": 2,
+    "fonte": "Mercado Livre",
+    "titulo": "Melhor Bota De Seguranca"
+   },
+   {
+    "pos": 3,
+    "fonte": "Loja do Mecânico",
+    "titulo": "Qual A Melhor Bota De Seguranca"
+   },
+   {
+    "pos": 4,
+    "fonte": "YouTube · Obramax | Atacado de materiais de construção",
+    "titulo": "Qual melhor bota de segurança para o trabalho?"
+   },
+   {
+    "pos": 5,
+    "fonte": "segurancadotrabalhoacz.com.br",
+    "titulo": "Melhores Botas de Segurança Confortáveis: Veja as Top 10 do Mercado de 2026"
+   },
+   {
+    "pos": 6,
+    "fonte": "Reddit · r/Boots",
+    "titulo": "Quais são as melhores botas de segurança confortáveis para um trabalho em armazém? : r/Boots"
+   },
+   {
+    "pos": 7,
+    "fonte": "Astro Distribuidora",
+    "titulo": "Botinas de Segurança | Calçado Confortável e Protetor"
+   }
+  ]
+ }
+}
