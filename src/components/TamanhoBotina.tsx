@@ -88,6 +88,8 @@ const suave = (): ScrollBehavior =>
 // Depois da primeira hidratação, a ferramenta monta de novo só por navegação
 // dentro do site (Voltar, link com ?pe=), sem HTML de servidor para casar.
 let jaHidratou = false
+// Foco dado pela troca de etapa (não pelo toque): ver o efeito do título.
+let focoDaEtapa = false
 
 export function TamanhoBotina() {
   // Voltar de outra página montava a etapa "medir" e só depois trocava para o
@@ -150,7 +152,14 @@ export function TamanhoBotina() {
     // o que digitar, e quem usa teclado não precisa de um Tab a mais para
     // começar. Nas outras, vai ao título da etapa.
     const campo = etapa === 'informar' ? document.querySelector<HTMLInputElement>('#medida, #medida-esq') : null
+    // Este foco é da troca de etapa, não do toque: o campo não centraliza.
+    // Centralizado 250ms depois, ele desfazia a rolagem até o título, que
+    // ficava parte acima da tela com texto a 200% a 320 e 360 px e no iPhone
+    // 13 (9 de 42, QA de 01/01). O teclado só sobe com o toque no campo, e
+    // aí o onFocus centraliza como antes.
+    focoDaEtapa = true
     ;(campo ?? el).focus({ preventScroll: true })
+    focoDaEtapa = false
     requestAnimationFrame(() => el.scrollIntoView({ block: 'start', behavior: suave() }))
   }, [etapa])
 
@@ -578,6 +587,7 @@ function Campo({
             // No celular o teclado sobe por cima da metade de baixo da tela.
             // Centralizar o campo deixa o botão de calcular à vista.
             const el = e.currentTarget
+            if (focoDaEtapa) return
             // Celular deitado passa de 768 px de largura e ficava de fora: o
             // campo com o erro saía 13 px abaixo da tela (QA de 14/12).
             // Com erro, o campo vai ao topo: centralizado, a mensagem e o

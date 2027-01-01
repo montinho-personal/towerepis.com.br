@@ -316,6 +316,9 @@ Para testar antes disso, gerar o build de prévia:
   Desde 14/12/2026: marcas de direção (U+200E/F, U+202A–E, U+2066–9) e hífen
   invisível, vírgula no fim ("26,") e milímetro com decimal ("274,2" sugere
   27,42 cm).
+  Desde 01/01/2027: "2640" (número com quatro ou mais algarismos) espera o
+  erro de faixa, não o de formato: a mensagem de formato mandava "digitar só
+  o número" para quem já tinha digitado só o número (auditoria de cálculo).
 - `qa-tamanho-botina.mjs` — navegador real, os cinco casos do briefing (só
   26 cm; dois pés diferentes; pé largo; modelo sem tabela; equipe) mais erros
   de digitação e chegada pelo teste de calçado, em 360, 390, 412 e 1280 px.

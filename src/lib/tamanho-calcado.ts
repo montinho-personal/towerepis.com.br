@@ -111,6 +111,9 @@ export function lerMedida(texto: string): Leitura {
   const emMm = /\s*mm$/.test(limpo)
   const t = limpo.replace(/\s*(cm|mm)$/, '').replace(/\s/g, '')
   if (!t) return { ok: false, erro: 'vazio' }
+  // "2640" é só número, e a mensagem de formato mandava "digitar só o
+  // número" (auditoria de 01/01): número longo é medida fora da faixa.
+  if (/^\d{4,}([.,]\d{1,2})?$/.test(t)) return { ok: false, erro: 'fora' }
   if (!/^\d{1,3}([.,]\d{1,2})?$/.test(t)) return { ok: false, erro: 'formato' }
   const v = Number(t.replace(',', '.'))
   if (emMm) {

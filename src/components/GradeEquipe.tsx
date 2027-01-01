@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { IconeSeta, IconeWhatsApp } from '@/components/Icones'
 import { linkWhatsApp, LIMITE_MENSAGEM } from '@/lib/whatsapp'
@@ -96,6 +96,7 @@ const pares = (n: number) => `${n.toLocaleString('pt-BR')} ${n === 1 ? 'par' : '
 const mil = (n: number) => n.toLocaleString('pt-BR')
 // "37 e 38 e 39 e 40" com empate (auditoria de 14/12): vírgulas e um "e" só no fim.
 const listaPt = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} e ${xs[xs.length - 1]}`)
+const LIMITE_EQUIPE = 100000
 const pessoas = (n: number) => `${n.toLocaleString('pt-BR')} ${n === 1 ? 'pessoa' : 'pessoas'}`
 
 export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
@@ -173,6 +174,38 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
     }
   }, [estado, carregado])
 
+  // Duas abas: o que uma gravava sumia quando a outra editava de novo, sem
+  // aviso (5 de 5, QA de 01/01). Esta aba passa a acompanhar a outra. Se ela
+  // tem nomes (que não ficam salvos), não troca sozinha: avisa e deixa
+  // escolher. Sem isto, a última aba a gravar apagava a mudança da outra.
+  const estadoAtual = useRef(estado)
+  estadoAtual.current = estado
+  const [outraAba, setOutraAba] = useState<'' | 'atualizada' | 'conflito'>('')
+  const adotar = useCallback((salvo: Estado | null) => {
+    const novo = salvo ?? { ...ESTADO_INICIAL, calcado: estadoAtual.current.calcado }
+    setEstado(novo)
+    setTextos(Object.fromEntries(Object.entries(novo.contagem).map(([k, v]) => [k, String(v)])))
+    setOutraAba('atualizada')
+  }, [])
+  const versaoOutraAba = useRef<string | null>(null)
+  useEffect(() => {
+    if (!carregado) return
+    const aoMudar = (ev: StorageEvent) => {
+      if (ev.key !== CHAVE_LOCAL || ev.storageArea !== window.localStorage) return
+      // A mesma grade (eco da própria gravação) não muda nada.
+      if (ev.newValue === paraSalvar(estadoAtual.current)) return
+      const salvo = lerSalvo(ev.newValue)
+      if (estadoAtual.current.pessoas.some((p) => p.nome)) {
+        versaoOutraAba.current = ev.newValue
+        setOutraAba('conflito')
+        return
+      }
+      adotar(salvo)
+    }
+    window.addEventListener('storage', aoMudar)
+    return () => window.removeEventListener('storage', aoMudar)
+  }, [carregado, adotar])
+
   useEffect(() => {
     if (!interagiu.current) return
     const el = titulo.current
@@ -183,6 +216,8 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
 
   const resultado = useMemo(() => calcular(estado), [estado])
   const conf = conferir(estado, resultado)
+  const textoEquipe = textos.equipe ?? (estado.equipeInformada ? String(estado.equipeInformada) : '')
+  const avisoEquipe = avisoQuantidade(textoEquipe, LIMITE_EQUIPE)
 
   function mudar(parcial: Partial<Estado>) {
     if (!iniciou.current) {
@@ -319,6 +354,29 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
         </p>
       )}
       <div role="status">{aviso && <p className="mb-6 text-sm text-ink-2">{aviso}</p>}</div>
+      <div role="status">
+        {outraAba === 'atualizada' && (
+          <p className="mb-6 border-l-4 border-ink bg-paper-2 px-4 py-3 text-[0.92rem]">
+            A grade foi mudada em outra aba deste navegador e esta aba foi atualizada.
+          </p>
+        )}
+      </div>
+      {outraAba === 'conflito' && (
+        <div role="alert" className="mb-6 border-l-4 border-tower-red bg-paper-2 px-4 py-3 text-[0.92rem]">
+          <p>
+            A grade foi mudada em outra aba deste navegador. Se continuar aqui, a mudança da outra aba se perde.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <button type="button" className="btn btn-ink" onClick={() => adotar(lerSalvo(versaoOutraAba.current))}>
+              Usar a versão da outra aba
+            </button>
+            <button type="button" className="btn btn-ghost" onClick={() => setOutraAba('')}>
+              Continuar com esta
+            </button>
+          </div>
+          <p className="mt-2 text-sm text-ink-3">A versão da outra aba não traz os nomes: eles não ficam salvos.</p>
+        </div>
+      )}
 
       {etapa !== 'resultado' && <Placar r={resultado} estado={estado} />}
 
@@ -375,15 +433,24 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
               type="text"
               inputMode="numeric"
               autoComplete="off"
-              value={estado.equipeInformada ?? ''}
+              value={textoEquipe}
               onChange={(e) => {
-                const q = lerQuantidade(e.target.value, 100000)
-                if (q !== null) mudar({ equipeInformada: q || undefined })
+                const v = e.target.value
+                setTextos((t) => ({ ...t, equipe: v }))
+                mudar({ equipeInformada: lerQuantidade(v, LIMITE_EQUIPE) || undefined })
               }}
+              aria-invalid={avisoEquipe ? true : undefined}
+              aria-describedby={avisoEquipe ? 'equipe-informada-msg' : undefined}
               onBlur={() => estado.equipeInformada && rastrearFerramenta('equipe-informada', faixaEquipe(estado.equipeInformada), FERRAMENTA)}
-              className={`${CAMPO_TXT} mt-2 max-w-40 font-display text-lg font-bold tabular-nums`}
+              className={`${CAMPO_TXT} mt-2 max-w-40 font-display text-lg font-bold tabular-nums ${avisoEquipe ? 'border-tower-red' : ''}`}
             />
-            <Conferencia conf={conf} />
+            {avisoEquipe && (
+              <p id="equipe-informada-msg" className="mt-1 text-sm font-semibold text-tower-red-deep">
+                {avisoEquipe}
+              </p>
+            )}
+            <AvisoCalmo texto={avisoEquipe} />
+            {!avisoEquipe && <Conferencia conf={conf} />}
           </div>
 
           {vazio && tentouVazio && (
@@ -396,10 +463,12 @@ export function GradeEquipe({ tamanho = false }: { tamanho?: boolean }) {
           <button
             type="button"
             onClick={() => {
-              const errado = estado.modo === 'grade' ? Object.keys(textos).find((n) => lerQuantidade(textos[n]) === null) : undefined
+              const errado = Object.keys(textos)
+                .filter((k) => k === 'equipe' || estado.modo === 'grade')
+                .find((k) => lerQuantidade(textos[k], k === 'equipe' ? LIMITE_EQUIPE : undefined) === null)
               if (errado) {
                 setTentouVazio(false)
-                return document.getElementById(`n-${errado}`)?.focus()
+                return document.getElementById(errado === 'equipe' ? 'equipe-informada' : errado === 'pendentes' ? 'pendentes' : `n-${errado}`)?.focus()
               }
               if (vazio) return setTentouVazio(true)
               setTentouVazio(false)
@@ -564,6 +633,15 @@ function Conferencia({ conf }: { conf: ReturnType<typeof conferir> }) {
  * role="alert", "12345" no 40 gerava "Confira: 1.234…" e depois "12.345…", e
  * a grade grande chegava a 32 alertas (QA de 17/12). A região fica montada.
  */
+// Campo de quantidade digitado: o caractere recusado sumia sem aviso ("2,5"
+// virava 25, "12a" virava 12) nos pendentes e na equipe (QA de 01/01), como
+// já acontecia nas numerações antes de 20/12. O texto fica como digitado e o
+// valor inválido sai da conta, com mensagem.
+function avisoQuantidade(texto: string, max: number) {
+  if (lerQuantidade(texto, max) !== null) return ''
+  return /^\d+$/.test(texto.trim()) ? `Até ${max.toLocaleString('pt-BR')}.` : 'Use só números inteiros, como 12.'
+}
+
 function AvisoCalmo({ texto }: { texto: string }) {
   const anuncio = useAnuncioCalmo(texto)
   return <span role="status" className="sr-only">{anuncio}</span>
@@ -621,8 +699,11 @@ function ModoGrade({
   }
   // O + e o − dos pendentes mudavam o campo em silêncio (0 de 30, WCAG 4.1.3,
   // QA de 30/12): anunciam como os das numerações.
+  const textoPend = textos.pendentes ?? (estado.pendentes ? String(estado.pendentes) : '')
+  const avisoPend = avisoQuantidade(textoPend, LIMITE_POR_NUMERO)
   function passoPendente(d: number) {
     const novo = Math.min(LIMITE_POR_NUMERO, Math.max(0, estado.pendentes + d))
+    setTextos((t) => ({ ...t, pendentes: novo ? String(novo) : '' }))
     mudar({ pendentes: novo })
     setAnuncioPasso('')
     window.setTimeout(() => setAnuncioPasso(`${novo === 1 ? '1 pessoa pendente' : `${novo.toLocaleString('pt-BR')} pessoas pendentes`}`), 100)
@@ -703,17 +784,27 @@ function ModoGrade({
             inputMode="numeric"
             autoComplete="off"
             placeholder="0"
-            value={estado.pendentes || ''}
+            value={textoPend}
             onChange={(e) => {
-              const q = lerQuantidade(e.target.value)
-              if (q !== null) mudar({ pendentes: q })
+              const v = e.target.value
+              setTextos((t) => ({ ...t, pendentes: v }))
+              mudar({ pendentes: lerQuantidade(v) ?? 0 })
             }}
-            className={CAMPO_NUM}
+            onFocus={(e) => e.currentTarget.select()}
+            aria-invalid={avisoPend ? true : undefined}
+            aria-describedby={avisoPend ? 'pendentes-msg' : undefined}
+            className={`${CAMPO_NUM} ${avisoPend ? 'border-tower-red' : ''}`}
           />
           <button type="button" className={BOTAO_PASSO} onKeyDown={semRepeticao} onClick={() => passoPendente(1)} aria-label="Mais uma pessoa pendente">
             +
           </button>
         </div>
+        {avisoPend && (
+          <p id="pendentes-msg" className="w-full text-sm font-semibold text-tower-red-deep">
+            {avisoPend}
+          </p>
+        )}
+        <AvisoCalmo texto={avisoPend} />
         <p className="w-full text-sm text-ink-3">Não sabe o número de alguém? Marque como pendente. Pendente não entra no pedido.</p>
       </div>
     </div>
@@ -728,6 +819,9 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
   const [grupo, setGrupo] = useState('')
   const [colado, setColado] = useState('')
   const [imp, setImp] = useState<Importacao | null>(null)
+  // O aviso do teto (linha 0) não é linha da lista: "Uma linha ficou de fora"
+  // aparecia em cima de "1.000 pessoas" (QA de 01/01).
+  const foraLinhas = imp ? imp.ignoradas.filter((x) => !x.motivo.startsWith('a grade aceita até')).length : 0
   const nomeRef = useRef<HTMLInputElement>(null)
   const impRef = useRef<HTMLDivElement>(null)
   // Com milhares de pessoas, cada tecla no Nome ou na caixa de colar refazia a
@@ -744,6 +838,11 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
   }
 
   const ultimoAdd = useRef(0)
+  const [cheio, setCheio] = useState(false)
+  const lotada = estado.pessoas.length >= LIMITE_PESSOAS
+  useEffect(() => {
+    if (!lotada) setCheio(false)
+  }, [lotada])
   function adicionar(ev: React.FormEvent) {
     ev.preventDefault()
     if (!numero) return
@@ -751,6 +850,12 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
     // cópia sem nome é barrada: quem digitava rápido perdia a pessoa seguinte,
     // já com outro nome, sem aviso (0,3 a 0,6 s depois, auditoria de 30/12).
     if (Date.now() - ultimoAdd.current < 700 && !nome.trim()) return
+    // O teto valia só na importação: com 5.000 pessoas, "Adicionar" seguia
+    // aceitando, e o excedente sumia ao recarregar sem aviso (QA de 01/01).
+    if (estado.pessoas.length >= LIMITE_PESSOAS) {
+      setCheio(true)
+      return
+    }
     ultimoAdd.current = Date.now()
     mudar({
       pessoas: [
@@ -919,6 +1024,13 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
           Adicionar
         </button>
       </form>
+      <div role="alert">
+        {cheio && lotada && (
+          <p className="mt-2 font-semibold text-tower-red-deep">
+            A grade aceita até {LIMITE_PESSOAS.toLocaleString('pt-BR')} pessoas. Para incluir mais alguém, remova uma pessoa da lista.
+          </p>
+        )}
+      </div>
 
       <details className="mt-5 border border-rule p-4">
         <summary className="flex min-h-11 cursor-pointer items-center font-display font-bold">Colar uma lista ou importar planilha</summary>
@@ -961,7 +1073,9 @@ function ModoLista({ estado, mudar }: { estado: Estado; mudar: (p: Partial<Estad
             {imp.ignoradas.length > 0 && (
               <>
                 <p className="mt-2 text-tower-red-deep">
-                  {imp.ignoradas.length === 1 ? 'Uma linha ficou de fora' : `${imp.ignoradas.length} linhas ficaram de fora`} — confira e adicione à mão:
+                  {foraLinhas === 0
+                    ? 'Parte da lista ficou de fora:'
+                    : `${foraLinhas === 1 ? 'Uma linha ficou de fora' : `${foraLinhas.toLocaleString('pt-BR')} linhas ficaram de fora`} — confira e adicione à mão:`}
                 </p>
                 <ul className="mt-1 list-disc pl-5 text-sm">
                   {imp.ignoradas.slice(0, 10).map((x) => (
@@ -1531,7 +1645,7 @@ function ResultadoGrade({
         {r.linhas.map((l) => (
           <li key={l.numero} className="border border-rule px-4 py-3">
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-display text-2xl font-bold"><span className="sr-only">Numeração </span>{l.numero}</span>
+              <span className="font-display text-2xl font-bold"><span className="sr-only">Numeração </span>{l.numero}<span className="sr-only">:</span></span>
               <span className="min-w-0 text-right font-display text-lg font-bold [overflow-wrap:anywhere]">{pares(l.pedido)}</span>
             </div>
             <p className="mt-1 text-sm text-ink-2">

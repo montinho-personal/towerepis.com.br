@@ -1289,3 +1289,37 @@ página vista, 6 de 6 erros plantados acusados.
   armazenamento cheio ou bloqueado; bfcache não medido; possível evento
   duplicado no dataLayer. Para o Renato: texto do segundo botão das cidades;
   utm não enviado ao GA.
+
+**01/01/2027 — rodada 34: calculadora de tamanho de botina e grade da
+equipe.** Seis especialistas. As contas fecham: botina, 2.191 entradas
+distintas e 27.124 comparações (tela, WhatsApp, link compartilhado e tabela da
+página), 0 divergência de número, com 16 de 16 erros plantados acusados;
+grade, 263 entradas e 22.693 comparações (tabela, cartões, CSV, WhatsApp,
+impressão e cópia), 0 divergência, com 17 de 17 erros plantados acusados.
+
+- Botina: com texto a 200% a 320 e 360 px e no iPhone 13, o título da etapa
+  "Quanto mede o seu maior pé?" ficava parte acima da tela (9 de 42): o foco
+  da troca de etapa disparava a centralização do campo, feita para o teclado,
+  que desfazia a rolagem até o título. O foco da troca de etapa não
+  centraliza mais; o toque no campo centraliza como antes (14 de 14 com o
+  título à vista). "2640" dava a mensagem de formato ("digite só o número"):
+  dá a de faixa, de 18 a 34 cm.
+- Grade: o teto de 5.000 pessoas valia só na importação; "Adicionar" seguia
+  aceitando, e o excedente sumia ao recarregar sem aviso (3 de 3): o
+  Adicionar para no teto, com mensagem (0 de 3). Duas abas: a mudança de uma
+  sumia quando a outra editava de novo (5 de 5): a aba acompanha a outra, e,
+  se tem nomes (que não ficam salvos), avisa e deixa escolher (0 de 5).
+  "Numeração a confirmar" e "Quantas pessoas tem a equipe?" descartavam o
+  caractere recusado ("2,5" virava 25, "12a" virava 12; 10 de 10): o texto
+  fica como digitado, com erro e aria-invalid, e o valor sai da conta (0 de
+  10). Com 6.000 pessoas coladas, o resumo dizia "Uma linha ficou de fora"
+  sobre "1.000 pessoas": diz "Parte da lista ficou de fora". O cartão do
+  celular é lido "Numeração 40: 2 pares" (antes sem separador).
+- Teste corrigido: `qa-tamanho-botina-logica` esperava o erro de formato
+  para "2640" (ver LEIA-ME).
+- Pendente: com 320 px e texto a 200%, no erro, o rótulo do campo fica parte
+  acima da tela, porque a mensagem tem prioridade (já conhecido);
+  "1.200" com ponto agora dá erro também no campo do tamanho da equipe,
+  como no modo grade (antes virava 1200 por acaso; decisão do Renato, junto
+  com o modo grade); leitor de tela real, Safari e a folha nativa de
+  compartilhar não foram testados; os pendentes da rodada 31 seguem.

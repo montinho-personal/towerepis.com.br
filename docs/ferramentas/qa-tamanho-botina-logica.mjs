@@ -46,7 +46,7 @@ const CASOS = [
   ['5', { ok: false, erro: 'fora' }], ['80', { ok: false, erro: 'fora' }], ['0', { ok: false, erro: 'fora' }],
   ['17,9', { ok: false, erro: 'fora' }], ['34,1', { ok: false, erro: 'fora' }], ['', { ok: false, erro: 'vazio' }],
   ['   ', { ok: false, erro: 'vazio' }], ['abc', { ok: false, erro: 'formato' }], ['-26', { ok: false, erro: 'formato' }],
-  ['26,,4', { ok: false, erro: 'formato' }], ['26,456', { ok: false, erro: 'formato' }], ['2640', { ok: false, erro: 'formato' }],
+  ['26,,4', { ok: false, erro: 'formato' }], ['26,456', { ok: false, erro: 'formato' }], ['2640', { ok: false, erro: 'fora' }], ['26400', { ok: false, erro: 'fora' }],
   ['26 4', { ok: false, erro: 'mm', sugestaoCm: 26.4 }],
   // Texto colado (QA de 11/12/2026): unidade mm, ponto final, espaço invisível.
   ['264 mm', { ok: false, erro: 'mm', sugestaoCm: 26.4 }], ['264,5mm', { ok: false, erro: 'mm', sugestaoCm: 26.45 }],
