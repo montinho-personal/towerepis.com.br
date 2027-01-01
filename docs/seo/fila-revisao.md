@@ -66,7 +66,7 @@ CA do EPI e NCM da botina (outubro e novembro de 2026).
 | 55 | `grade-de-numeracao-como-definir-para-a-equipe` | 2026-10-24 | 2026-12-29 (8215f2d, sem mudança) |
 | 56 | `palmilha-em-botina-de-seguranca-e-botina-ortopedica` | 2026-10-24 | 2026-12-30 (7bd2d6f) |
 | 57 | `qual-a-melhor-botina-de-seguranca` | 2026-10-24 | 2026-12-31 (6fa82b1, sem mudança) |
-| 58 | `solado-antiderrapante-o-que-significa` | 2026-10-24 | |
+| 58 | `solado-antiderrapante-o-que-significa` | 2026-10-24 | 2027-01-01 (808187c, sem mudança) |
 | 59 | `uniforme-e-epi-qual-a-diferenca` | 2026-10-24 | |
 | 60 | `validade-e-descarte-de-epi` | 2026-10-24 | |
 | 61 | `epi-para-pintor-o-que-muda` | 2026-10-26 | |
