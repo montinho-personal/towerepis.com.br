@@ -11695,8 +11695,8 @@ export const ARTIGOS: Artigo[] = [
     descricaoSeo:
       'Uniforme, vestimenta de trabalho e EPI são três coisas na lei: quem define, quem paga, quem lava e quando a roupa de trabalho vira EPI. E o jaleco.',
     publicado: '2026-10-24',
-    atualizado: '2026-10-24',
-    atualizadoExibicao: 'outubro de 2026',
+    atualizado: '2027-01-02',
+    atualizadoExibicao: 'janeiro de 2027',
     cluster: 'Normas',
     blocos: [
       {
@@ -11806,6 +11806,11 @@ export const ARTIGOS: Artigo[] = [
         pergunta: 'Jaleco é EPI?',
         resposta:
           'O jaleco comum, sem Certificado de Aprovação, não é EPI: é vestimenta de trabalho. Em serviço de saúde, a NR-32 manda fornecê-lo sem custo a quem pode se expor a agente biológico e proíbe sair do local de trabalho com ele. Só é EPI a peça com CA para um risco listado no Anexo I da NR-6.',
+      },
+      {
+        pergunta: 'Avental é EPI ou uniforme?',
+        resposta:
+          'Depende do risco. O Anexo I da NR-6 lista a vestimenta para proteção do tronco contra agentes térmicos, mecânicos e químicos e contra umidade de operações com água: o avental com CA para um desses riscos é EPI. O avental comum, sem CA, usado para padronizar ou proteger a roupa da sujeira, é uniforme ou vestimenta de trabalho.',
       },
       {
         pergunta: 'Quem lava o uniforme de trabalho?',

@@ -1,0 +1,87 @@
+{
+ "data": "2027-01-02",
+ "uniforme-e-epi-qual-a-diferenca": {
+  "busca": "uniforme é epi",
+  "autocompletar_de": "uniforme é epi",
+  "autocompletar": [
+   "uniforme é epi ou epc",
+   "uniforme é epi nr 6",
+   "uniforme é considerado epi",
+   "uniforme não é epi",
+   "uniforme refletivo é epi",
+   "uniforme epi nr10",
+   "uniforme epiceno",
+   "uniforme epi perto de mim",
+   "uniforme epi personalizado",
+   "uniforme epi azul",
+   "uniforme epi eletricista",
+   "uniforme epi laranja",
+   "uniforme epi rf",
+   "uniforme epi cozinha",
+   "uniforme epi cinza"
+  ],
+  "pessoas_tambem_perguntam": [
+   "O que a NR diz sobre uniformes?",
+   "O que pode ser considerado EPI?",
+   "O avental é considerado EPI ou uniforme?",
+   "Como se chama o uniforme de trabalho?"
+  ],
+  "outras_pesquisas": [
+   "Uniforme epi nr10",
+   "Uniforme com faixa refletiva é epi",
+   "Epi uniformes profissionais",
+   "Uniforme segurança do trabalho feminino",
+   "Botina é epi",
+   "Camisa EPI",
+   "Loja de EPI",
+   "NR 6",
+   "Loja de EPI próximo a mim",
+   "Calça EPI",
+   "Colete EPI",
+   "Uniforme Brim"
+  ],
+  "visao_de_ia": "veio na busca comum",
+  "visao_de_ia_fontes": [
+   "MWT Uniformes",
+   "www.serfer.com.br",
+   "cscuniformes.com.br",
+   "UniAlpha",
+   "www.gov.br",
+   "Guardian WP",
+   "YouTube",
+   "www.1000marcasbrasil.com.br"
+  ],
+  "organicos": [
+   {
+    "pos": 1,
+    "fonte": "serfer.com.br",
+    "titulo": "Uniforme é EPI? Entenda as Diferenças e Normas - Serfer"
+   },
+   {
+    "pos": 2,
+    "fonte": "MWT Uniformes",
+    "titulo": "Uniforme é EPI? O que a lei realmente diz sobre isso"
+   },
+   {
+    "pos": 3,
+    "fonte": "Loja do EPI",
+    "titulo": "Uniformes"
+   },
+   {
+    "pos": 4,
+    "fonte": "Instagram · multisegjf",
+    "titulo": "Uniforme e EPI andam juntos, mas não são a mesma coisa. 👕🦺 O uniforme identifica ..."
+   },
+   {
+    "pos": 5,
+    "fonte": "UniAlpha",
+    "titulo": "Uniforme e Segurança do Trabalho: O Que a NR Exige"
+   },
+   {
+    "pos": 6,
+    "fonte": "Revista DCS",
+    "titulo": "Entre a farda e o EPI: uma análise jurídico-documental do potencial protetivo do uniforme operacional da Polícia Militar de Rondônia"
+   }
+  ]
+ }
+}
